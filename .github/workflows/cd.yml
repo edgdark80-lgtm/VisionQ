@@ -73,7 +73,7 @@ jobs:
           for i in $(seq 1 30); do curl -sf localhost:8000/api/v1/health && break; sleep 1; done
       - name: Verificación post-despliegue
         run: |
-          bash scripts/smoke_test.sh http://localhost:8000
+          SMOKE_OUT=reports/runtime/smoke bash scripts/smoke_test.sh http://localhost:8000
           curl -s localhost:8000/api/v1/models | python3 -m json.tool | head -40
       - name: Despliegue real en Render (si existe el secreto RENDER_DEPLOY_HOOK_STAGING)
         env:

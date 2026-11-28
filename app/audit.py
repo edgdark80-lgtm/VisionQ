@@ -36,7 +36,7 @@ class AuditLog:
 
     # ------------------------------------------------------------ escritura
     def write(self, event: dict) -> dict:
-        event = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **event}
+        event = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **event}
         with self._lock:
             if event.get("event") == "feedback":
                 self.feedback.append(event)
@@ -84,9 +84,14 @@ class AuditLog:
                 "mean_probability": round(float(np.mean([e["failure_probability"] for e in fail])), 4),
                 "out_of_range_rate": round(sum(bool(e["out_of_training_range"]) for e in fail) / len(fail), 4),
             }
-        judged = [f for f in fb if f.get("agreed") is not None]
+        # La concordancia humano–IA se mide solo sobre decisiones AUTOMÁTICAS (auditoría ciega):
+        # en las piezas enviadas a revisión manual la IA no decidió, así que no cuentan (corrección B-08).
+        judged = [f for f in fb if f.get("agreed") is not None and f.get("original_decision") != "REVISION_MANUAL"]
+        reviewed = [f for f in fb if f.get("original_decision") == "REVISION_MANUAL" and f.get("agreed") is not None]
         out["feedback"] = {
             "n": len(fb),
             "human_ai_agreement": round(sum(f["agreed"] for f in judged) / len(judged), 4) if judged else None,
+            "n_blind_audit": len(judged),
+            "manual_review_class_hint_accuracy": round(sum(f["agreed"] for f in reviewed) / len(reviewed), 4) if reviewed else None,
         }
         return out

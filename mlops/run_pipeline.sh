@@ -51,7 +51,7 @@ if [ -z "${SKIP_DOCKER:-}" ]; then
      $DOCKER run -d --name visionq-pipeline -p 8000:8000 --read-only --tmpfs /tmp \
      -e VISIONQ_AUDIT_LOG_PATH=/audit/audit.jsonl -v \"$PWD/reports/runtime:/audit\" $IMAGE && \
      for i in \$(seq 1 40); do curl -sf localhost:8000/api/v1/health && exit 0; sleep 1; done; exit 1"
-  stage "9 Prueba de humo E2E"                 "bash scripts/smoke_test.sh http://localhost:8000"
+  stage "9 Prueba de humo E2E"                 "SMOKE_OUT=reports/runtime/smoke bash scripts/smoke_test.sh http://localhost:8000"
   stage "10 Tráfico simulado (nominal+sensores)" "python -m mlops.simulate_traffic --scenario nominal --n 150 > reports/runtime/sim_nominal.json && \
      python -m mlops.simulate_traffic --scenario sensores --n 300 > reports/runtime/sim_sensores.json"
   stage "11 Monitoreo de deriva"               "python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix nom- --name pipeline_nominal && \

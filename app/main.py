@@ -316,6 +316,7 @@ async def feedback(body: FeedbackRequest):
         agreed = body.reviewer_label == predicted
     AUDIT.write({"event": "feedback", "request_id": body.request_id, "model_version": original.get("model_version"),
                  "predicted": original.get("defect_class") or original.get("prediction"),
+                 "original_decision": original.get("decision") or original.get("prediction"),
                  "reviewer_label": body.reviewer_label, "reviewer_decision": body.reviewer_decision,
                  "reviewer": body.reviewer, "comment": body.comment, "agreed": agreed})
     return {"request_id": body.request_id, "agreed": agreed, "stored": True}

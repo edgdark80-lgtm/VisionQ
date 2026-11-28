@@ -77,7 +77,9 @@ def status_for(value, rule: dict) -> str:
 
 def vision_signals(events: list[dict], ref: dict) -> dict:
     vis = [e for e in events if e.get("event") == "inspection"]
-    fb = [e for e in events if e.get("event") == "feedback" and e.get("agreed") is not None]
+    # Concordancia solo sobre decisiones automáticas auditadas a ciegas (B-08)
+    fb = [e for e in events if e.get("event") == "feedback" and e.get("agreed") is not None
+          and e.get("original_decision") != "REVISION_MANUAL"]
     if not vis:
         return {}
     q = [e["quality"] for e in vis]
