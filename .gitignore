@@ -8,3 +8,7 @@ venv*/
 .DS_Store
 # Datos de entrenamiento voluminosos (se descargan con training/download_data.sh)
 data/neu_det/
+mlruns/
+models/candidates/
+data/neu_det/
+reports/tmp/
