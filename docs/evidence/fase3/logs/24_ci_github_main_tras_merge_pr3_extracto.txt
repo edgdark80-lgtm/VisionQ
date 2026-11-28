@@ -1,0 +1,37 @@
+CI en main tras fusionar el PR #3 — run 46170844416, commit 3cc1156 (2026-11-28 17:30 UTC)
+https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46170844416
+
+  Using cached databricks_sdk-0.171.0-py3-none-any.whl.metadata (44 kB)
+Using cached databricks_sdk-0.171.0-py3-none-any.whl (1.3 MB)
+68 passed, 1 warning in 5.36s
+GitOps: consistente (10 ok, 0 errores)
+COMPUERTA APROBADA: 6/6 chequeos  -> reports/gate/vision_gate.json
+COMPUERTA APROBADA: 5/5 chequeos  -> reports/gate/failure_gate.json
+== VisionQ smoke test contra http://localhost:8000 (2026-11-28T17:32:40Z)
+  [OK]    GET  /api/v1/health -> HTTP 200
+  [OK]    GET  /api/v1/models -> HTTP 200
+  [OK]    GET  /ui/ (frontend) -> HTTP 200
+  [OK]    GET  /openapi.json -> HTTP 200
+  [OK]    POST /api/v1/inspect (scratches) -> HTTP 200
+  [OK]    POST /api/v1/inspect/batch (3 img) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (normal) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (riesgo) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (inválido -> 422) -> HTTP 422
+  [OK]    POST /api/v1/inspect (texto -> 415) -> HTTP 415
+  [OK]    GET  /api/v1/metrics -> HTTP 200
+== Resultado: 11 OK, 0 fallas
+  Using cached databricks_sdk-0.171.0-py3-none-any.whl.metadata (44 kB)
+Using cached databricks_sdk-0.171.0-py3-none-any.whl (1.3 MB)
+Listo: 1770 imágenes de entrenamiento, 30 de validación externa
+[OK       ] psi_mean_intensity           valor=0.022  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_dynamic_range            valor=0.0311  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_noise_sigma              valor=0.0205  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_confidence               valor=0.0514  (aviso 0.1 / crítico 0.25)  -> Líder IA
+[OK       ] psi_predicted_class          valor=0.0247  (aviso 0.1 / crítico 0.25)  -> Calidad
+ESTADO GLOBAL [ci_nominal]: OK  (170 eventos)  -> reports/monitoring/ci_nominal
+[OK       ] psi_air_temperature_k        valor=0.0137  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_process_temperature_k    valor=0.0396  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_rotational_speed_rpm     valor=0.0461  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_torque_nm                valor=0.0536  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_tool_wear_min            valor=0.0194  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+ESTADO GLOBAL [ci_sensores]: OK  (200 eventos)  -> reports/monitoring/ci_sensores
