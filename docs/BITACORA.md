@@ -21,13 +21,14 @@ es parte de la trazabilidad del proyecto.
 | B-14 | 2026-11-28 | Al fusionar el PR #1, `cd.yml` corrió en `main` (cambió `deploy/environments/`) e intentó desplegar `v3.0.0` **antes** de que existiera el tag: `docker pull` → *not found* (run 46168316268). | Se publicó el release `v3.0.0` (CD en verde: GHCR → staging → producción) y se agregó a `cd.yml` una verificación explícita de que la imagen declarada ya está publicada. Lección GitOps: primero se publica el artefacto y después se declara en el estado deseado. | Despliegue de `v3.0.0` completo; el error futuro da un mensaje claro. | `logs/21_cd_github_main_FAIL_B14_*`, `logs/20_cd_github_tag_v3.0.0_*` |
 | B-12 | 2026-11-27 | Las capturas de MLflow fallaban por *timeout* (la UI intenta telemetría externa) y Swagger UI depende de un CDN bloqueado en el sandbox. | Capturas con espera `load` y cierre de diálogos; Swagger se documenta con `openapi.json` y la UI propia. | 8 capturas reales de MLflow y del frontend. | `capturas/` |
 
-## Ejecuciones reales en GitHub tras la fusión (28/11/2026)
+## Ejecuciones reales en GitHub tras la fusión de los PR #1 y #3 (28/11/2026)
 
 | Workflow | Run | Resultado | Qué demuestra |
 |---|---|---|---|
 | CT · Entrenamiento continuo | 46168316265 (12 min 51 s) | ✅ compuertas 10/10 y 6/6 | Reentrenamiento en un runner limpio con **métricas idénticas** a las locales (F1 0.9717, peor perturbación 0.8418, PR-AUC 0.9012): el pipeline es reproducible |
 | CD · Release y despliegue | 46168782443 (tag `v3.0.0`, 2 min 6 s) | ✅ | Imagen `ghcr.io/edgdark80-lgtm/visionq:v3.0.0` (digest `sha256:143335d4…`), staging con smoke 11/11 sirviendo 3.0-aug2 y 2.0-hgb-mono, registro de producción |
 | CD en `main` | 46168316268 | ❌ (B-14) | El orden publicar → declarar importa |
+| CI en `main` tras el PR #3 | 46170844416 (3 min 31 s) | ✅ | Con la verificación B-14 de `cd.yml` ya en `main`: 68 pruebas, GitOps consistente, compuertas 6/6 y 5/5, smoke 11/11 (`logs/24_*`) |
 | Monitoreo programado | 46169625176 (escenario iluminación) | ✅ + issue #2 | Alerta crítica real abierta por `github-actions[bot]` con señales, dueños y runbooks |
 
 ## Decisiones de diseño relevantes (trade-offs)

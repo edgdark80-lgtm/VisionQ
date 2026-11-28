@@ -1,0 +1,22 @@
+
+✓ main CI · 46170844416
+Triggered via push about 18 minutes ago
+
+JOBS
+✓ 1 · Lint, datos, pruebas y compuerta in 1m7s (ID 141058693760)
+✓ 2 · Imagen Docker, smoke E2E y operación simulada in 2m24s (ID 141059026201)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+1 · Lint, datos, pruebas y compuerta: .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2 · Imagen Docker, smoke E2E y operación simulada: .github#2
+
+
+ARTIFACTS
+operacion-simulada
+reportes-calidad
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46170844416
