@@ -32,6 +32,8 @@ class ImageQuality(BaseModel):
     height: int
     mean_intensity: float
     std_intensity: float
+    noise_sigma: float | None = None
+    dynamic_range: float | None = None
     flags: list[str]
 
 
@@ -46,6 +48,8 @@ class InspectionResult(BaseModel):
     out_of_distribution: bool
     ood_score: float
     quality: ImageQuality
+    model_version: str | None = None
+    request_id: str | None = None
     latency_ms: float
 
 
@@ -91,6 +95,8 @@ class FailurePrediction(BaseModel):
     risk_indicators: list[RiskIndicator]
     out_of_training_range: list[str] = Field(
         description="Variables fuera del rango observado en entrenamiento (extrapolación)")
+    model_version: str | None = None
+    request_id: str | None = None
     latency_ms: float
 
 
@@ -103,3 +109,24 @@ class BatchFailureResponse(BaseModel):
     n_failures_predicted: int
     results: list[FailurePrediction]
     latency_ms: float
+
+
+# ---------- Fase III: retroalimentación humana y auditoría ----------
+class FeedbackRequest(BaseModel):
+    """Corrección o confirmación del revisor humano sobre una predicción previa."""
+    model_config = ConfigDict(json_schema_extra={"example": {
+        "request_id": "a1b2c3d4e5f6", "reviewer_label": "scratches",
+        "reviewer_decision": "RETRABAJO", "reviewer": "rev-turno-2"}})
+
+    request_id: str = Field(min_length=4, max_length=64)
+    reviewer_label: str | None = Field(default=None, description="Clase o resultado real según el revisor")
+    reviewer_decision: str | None = Field(default=None, description="Disposición final del revisor")
+    reviewer: str | None = Field(default=None, max_length=40,
+                                 description="Seudónimo del revisor (no se guardan datos personales)")
+    comment: str | None = Field(default=None, max_length=300)
+
+
+class FeedbackResponse(BaseModel):
+    request_id: str
+    agreed: bool | None
+    stored: bool
