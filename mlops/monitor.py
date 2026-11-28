@@ -117,13 +117,20 @@ def failure_signals(events: list[dict], ref: dict) -> dict:
     return out
 
 
-def evaluate_rules(signals: dict, rules: dict) -> list[dict]:
+def evaluate_rules(signals: dict, rules: dict, min_samples: dict | None = None) -> list[dict]:
+    min_samples = min_samples or {}
     alerts = []
     for name, rule in rules.items():
         if name not in signals:
             continue
         v = signals[name]
         st = status_for(v, rule)
+        if name == "human_ai_agreement":
+            enough = signals.get("n_feedback", 0) >= min_samples.get("feedback", 0)
+        else:
+            enough = signals.get("n", 0) >= min_samples.get("window", 0)
+        if not enough and st != "SIN_DATOS":
+            st = "MUESTRA_INSUFICIENTE"
         alerts.append({"signal": name, "value": None if v is None else round(float(v), 4), "status": st,
                        "warning": rule["warning"], "critical": rule["critical"], "owner": rule["owner"],
                        "runbook": rule["runbook"]})
@@ -140,7 +147,8 @@ def panel(report: dict, ref_v: dict | None, ref_f: dict | None, path: Path) -> N
     fig, axes = plt.subplots(1, 2 if has_series else 1, figsize=(12 if has_series else 7, 4.2))
     axes = np.atleast_1d(axes)
     ax = axes[0]
-    colors = {"OK": "#0aac23", "WARNING": "#fbb315", "CRITICAL": "#dc3c3d", "SIN_DATOS": "#9e9e9e"}
+    colors = {"OK": "#0aac23", "WARNING": "#fbb315", "CRITICAL": "#dc3c3d", "SIN_DATOS": "#9e9e9e",
+              "MUESTRA_INSUFICIENTE": "#9e9e9e"}
     names = [a["signal"].replace("psi_", "") for a in psi]
     vals = [0 if a["value"] is None else a["value"] for a in psi]
     ax.barh(names, vals, color=[colors[a["status"]] for a in psi])
@@ -169,7 +177,7 @@ def panel(report: dict, ref_v: dict | None, ref_f: dict | None, path: Path) -> N
 
 
 def to_md(rep: dict) -> str:
-    icon = {"OK": "🟢", "WARNING": "🟡", "CRITICAL": "🔴", "SIN_DATOS": "⚪"}
+    icon = {"OK": "🟢", "WARNING": "🟡", "CRITICAL": "🔴", "SIN_DATOS": "⚪", "MUESTRA_INSUFICIENTE": "⚪"}
     lines = [f"# Monitoreo VisionQ — escenario «{rep['name']}»", "",
              f"Eventos analizados: {rep['n_events']} · estado global: **{rep['overall']}**", "",
              "| Señal | Valor | Umbral aviso / crítico | Estado | Dueño | Runbook |", "|---|---|---|---|---|---|"]
@@ -196,10 +204,10 @@ def main() -> int:
     rep: dict = {"name": args.name, "n_events": len(events), "alerts": []}
     if ref_v:
         rep["vision"] = vision_signals(events, ref_v)
-        rep["alerts"] += evaluate_rules(rep["vision"], rules["vision"])
+        rep["alerts"] += evaluate_rules(rep["vision"], rules["vision"], rules.get("min_samples"))
     if ref_f:
         rep["failure"] = failure_signals(events, ref_f)
-        rep["alerts"] += evaluate_rules(rep["failure"], rules["failure"])
+        rep["alerts"] += evaluate_rules(rep["failure"], rules["failure"], rules.get("min_samples"))
     sts = [a["status"] for a in rep["alerts"]]
     rep["overall"] = "CRITICAL" if "CRITICAL" in sts else "WARNING" if "WARNING" in sts else "OK"
     out = Path(args.out_dir) / args.name

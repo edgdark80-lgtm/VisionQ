@@ -71,9 +71,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-mlops.txt
+      - name: Descargar NEU-DET (imágenes de prueba para el tráfico simulado)
+        run: bash training/download_data.sh
       - name: Tráfico simulado + monitoreo de deriva
         run: |
-          python -m mlops.simulate_traffic --scenario nominal --n 30 > reports/runtime/sim_nominal.json
+          python -m mlops.simulate_traffic --scenario nominal --n 150 > reports/runtime/sim_nominal.json
           python -m mlops.simulate_traffic --scenario sensores --n 200 > reports/runtime/sim_sensores.json
           python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix nom- --name ci_nominal
           python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix sen- --name ci_sensores

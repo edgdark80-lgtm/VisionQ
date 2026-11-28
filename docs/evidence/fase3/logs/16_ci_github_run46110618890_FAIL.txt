@@ -1,0 +1,26 @@
+﻿2026-11-28T05:09:57.7974378Z ##[group]Run python -m mlops.simulate_traffic --scenario nominal --n 30 > reports/runtime/sim_nominal.json
+2026-11-28T05:09:57.7975155Z [36;1mpython -m mlops.simulate_traffic --scenario nominal --n 30 > reports/runtime/sim_nominal.json[0m
+2026-11-28T05:09:57.7975958Z [36;1mpython -m mlops.simulate_traffic --scenario sensores --n 200 > reports/runtime/sim_sensores.json[0m
+2026-11-28T05:09:57.7976593Z [36;1mpython -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix nom- --name ci_nominal[0m
+2026-11-28T05:09:57.7977204Z [36;1mpython -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix sen- --name ci_sensores[0m
+2026-11-28T05:09:57.7977748Z [36;1mcat reports/monitoring/ci_*/monitoring_report.md >> "$GITHUB_STEP_SUMMARY"[0m
+2026-11-28T05:09:57.8011624Z shell: /usr/bin/bash -e {0}
+2026-11-28T05:09:57.8011891Z env:
+2026-11-28T05:09:57.8012156Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T05:09:57.8012569Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-28T05:09:57.8013017Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T05:09:57.8013384Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T05:09:57.8013750Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T05:09:57.8014105Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-28T05:09:57.8014424Z ##[endgroup]
+2026-11-28T05:10:02.1981559Z [WARNING  ] psi_mean_intensity           valor=0.191  (aviso 0.1 / crítico 0.25)  -> MLOps
+2026-11-28T05:10:02.1982550Z [WARNING  ] psi_dynamic_range            valor=0.1817  (aviso 0.1 / crítico 0.25)  -> MLOps
+2026-11-28T05:10:02.1983427Z [WARNING  ] psi_noise_sigma              valor=0.2057  (aviso 0.1 / crítico 0.25)  -> MLOps
+2026-11-28T05:10:02.1984264Z [CRITICAL ] psi_confidence               valor=0.9053  (aviso 0.1 / crítico 0.25)  -> Líder IA
+2026-11-28T05:10:02.1985133Z [OK       ] psi_predicted_class          valor=0.0124  (aviso 0.1 / crítico 0.25)  -> Calidad
+2026-11-28T05:10:02.1985982Z [OK       ] manual_review_rate           valor=0.0  (aviso 0.05 / crítico 0.1)  -> Calidad
+2026-11-28T05:10:02.1986751Z [OK       ] ood_rate                     valor=0.0  (aviso 0.02 / crítico 0.05)  -> MLOps
+2026-11-28T05:10:02.1987478Z [OK       ] latency_p95_ms               valor=30.42  (aviso 200 / crítico 300)  -> TI/OT
+2026-11-28T05:10:02.1988279Z [CRITICAL ] human_ai_agreement           valor=0.75  (aviso 0.95 / crítico 0.9)  -> Calidad
+2026-11-28T05:10:02.1989038Z ESTADO GLOBAL [ci_nominal]: CRITICAL  (34 eventos)  -> reports/monitoring/ci_nominal
+2026-11-28T05:10:02.2586343Z ##[error]Process completed with exit code 2.

@@ -131,6 +131,18 @@ def test_alert_status_both_directions():
     assert alerts[0]["status"] == "WARNING"
 
 
+def test_small_windows_do_not_alert():
+    """B-13: 30 eventos y 4 auditorías no bastan para declarar deriva ni baja concordancia."""
+    rules = {"psi_confidence": {"warning": 0.1, "critical": 0.25, "owner": "x", "runbook": "y"},
+             "human_ai_agreement": {"warning": 0.95, "critical": 0.90, "lower_is_worse": True, "owner": "x", "runbook": "y"}}
+    sig = {"n": 30, "n_feedback": 4, "psi_confidence": 0.9, "human_ai_agreement": 0.75}
+    st = {a["signal"]: a["status"] for a in evaluate_rules(sig, rules, {"window": 50, "feedback": 15})}
+    assert st == {"psi_confidence": "MUESTRA_INSUFICIENTE", "human_ai_agreement": "MUESTRA_INSUFICIENTE"}
+    sig.update(n=200, n_feedback=40)
+    st = {a["signal"]: a["status"] for a in evaluate_rules(sig, rules, {"window": 50, "feedback": 15})}
+    assert st == {"psi_confidence": "CRITICAL", "human_ai_agreement": "CRITICAL"}
+
+
 # ---------------------------------------------------------------- versionado / compuerta
 def test_data_manifest_matches_ai4i():
     from mlops.tracking import sha256_file

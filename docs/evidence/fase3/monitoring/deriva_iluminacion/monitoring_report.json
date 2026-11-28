@@ -93,7 +93,7 @@
     "psi_dynamic_range": 1.9053411604677726,
     "psi_noise_sigma": 1.7634556952877734,
     "psi_confidence": 0.27894328604753194,
-    "psi_predicted_class": 0.09359456536340022,
+    "psi_predicted_class": 0.09359456536340023,
     "manual_review_rate": 0.1067,
     "ood_rate": 0.0333,
     "latency_p95_ms": 25.85,

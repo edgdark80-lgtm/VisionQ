@@ -2,6 +2,12 @@
 # PSI (Population Stability Index): < 0.10 estable · 0.10–0.25 cambio moderado · > 0.25 cambio significativo
 # (convención usual en riesgo de crédito; Yurdakul, 2018).
 # Cada alerta tiene un dueño y una acción en el runbook (docs/RUNBOOK.md).
+# Tamaño mínimo de muestra (B-13): con ventanas pequeñas el PSI y la concordancia dan falsas alarmas
+# (la primera CI en GitHub marcó CRÍTICO con 30 imágenes y 4 auditorías). Debajo del mínimo la señal
+# se reporta como MUESTRA_INSUFICIENTE y no dispara alertas.
+min_samples:
+  window: 50      # eventos de inferencia en la ventana
+  feedback: 15    # auditorías ciegas para la concordancia humano–IA
 vision:
   psi_mean_intensity:     {warning: 0.10, critical: 0.25, owner: "MLOps",   runbook: "RB-01 Deriva de captura"}
   psi_dynamic_range:      {warning: 0.10, critical: 0.25, owner: "MLOps",   runbook: "RB-01 Deriva de captura"}
