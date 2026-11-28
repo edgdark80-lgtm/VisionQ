@@ -5,7 +5,7 @@ services:
       context: .
       args:
         BASE_IMAGE: ${BASE_IMAGE:-python:3.11-slim}
-    image: visionq:2.0.0
+    image: visionq:3.0.0
     container_name: visionq
     ports:
       - "8000:8000"
