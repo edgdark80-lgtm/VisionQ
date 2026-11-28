@@ -4,7 +4,7 @@
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/edgdark80-lgtm/VisionQ/blob/main/notebooks/VisionQ_Colab.ipynb)
 
 **Proyecto académico — Gestión de proyectos de inteligencia artificial · Fase III: MLOps/GitOps (v3.0.0).**
-Fase II (v2.0.0): solución desplegable. Fase III (v3.0.0): solución **operable y demostrable** — pipeline CI/CT/CD,
+Fase II (v2.0.0): solución desplegable. Fase III (v3.0.0): solución **operable y demostrable** — pipeline CI/CT/CD (ejecutado en GitHub Actions; imagen `ghcr.io/edgdark80-lgtm/visionq:v3.0.0`),
 MLflow, compuertas de calidad, monitoreo de deriva, auditoría y GitOps. Ver [Fase III](#fase-iii--mlops-y-gitops).
 VisionQ es una solución desplegable para una línea de manufactura (contexto automotriz simulado) que integra dos modelos de IA detrás de una API REST y un frontend web, empaquetados en un único contenedor Docker.
 

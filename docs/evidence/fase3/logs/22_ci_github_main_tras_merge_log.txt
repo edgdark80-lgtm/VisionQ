@@ -1,0 +1,516 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {02e276cb-aa71-46dd-8904-f8b5a83cbfef}
+Region: us-west-2
+Cloud: AWS
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: 1 · Lint, datos, pruebas y compuerta
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+3f2686c27508f651c2f627d8150297ed770ce0d0
+with:
+  python-version: 3.11
+  cache-dependency-path: requirements*.txt
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+(node:2356) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Successfully set up CPython (3.11.18)
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 277.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 339.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 173.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 319.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 219.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 310.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 328.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 294.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 257.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 215.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 118.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 245.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 264.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 270.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 230.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 314.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 286.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 319.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 273.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 260.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 281.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 247.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 246.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.7/822.7 kB 192.1 MB/s  0:00:00
+ruff check app tests scripts training mlops
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+All checks passed!
+python -m mlops.validate_data
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[PASS] ai4i     columnas_esperadas                     {"faltantes": []}
+[PASS] ai4i     tipos_numericos                        {"columnas": []}
+[PASS] ai4i     sin_nulos                              {"nulos": 0}
+[PASS] ai4i     udi_unico                              {"duplicados": 0}
+[PASS] ai4i     tipo_en_LMH                            {"valores": ["H", "L", "M"]}
+[PASS] ai4i     rangos_fisicos                         {"Air temperature [K]": 0, "Process temperature [K]": 0, "Rotational speed [rpm]": 0, "Tor
+[PASS] ai4i     coherencia_T_proceso>=T_aire           {"filas": 0}
+[PASS] ai4i     tasa_positivos_2-5%                    {"tasa": 0.0339}
+[WARN] ai4i     coherencia_etiqueta_vs_modos           {"falla_sin_modo": 9, "modo_sin_falla": 18, "nota": "inconsistencia documentada del datase
+[PASS] ai4i     huella_coincide_con_manifest           {"sha256": "59db4f1d9c34c581", "esperado": "59db4f1d9c34c581"}
+[PASS] neu_det  dataset_presente                       "NEU-DET no descargado: se omiten chequeos de imágenes"
+Resultado: APROBADO (11 chequeos, 0 críticos fallidos, 1 advertencias)
+pytest -q --junitxml=reports/junit.xml
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+....................................................................     [100%]
+=============================== warnings summary ===============================
+../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- generated xml file: /home/runner/work/VisionQ/VisionQ/reports/junit.xml ----
+68 passed, 1 warning in 4.11s
+python -m mlops.gitops_check
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[PASS] vision: sha256 registry ↔ artefacto (d9d0cb6d7d75)
+[PASS] failure: sha256 registry ↔ artefacto (87c0bcc52abd)
+[PASS] production.yaml: umbral de confianza 0.6
+[PASS] production.yaml: vision 3.0-aug2 existe en el registro
+[PASS] production.yaml: failure 2.0-hgb-mono existe en el registro
+[PASS] production.yaml: vision 3.0-aug2 == campeón 3.0-aug2
+[PASS] production.yaml: failure 2.0-hgb-mono == campeón 2.0-hgb-mono
+[PASS] staging.yaml: umbral de confianza 0.6
+[PASS] staging.yaml: vision 3.0-aug2 existe en el registro
+[PASS] staging.yaml: failure 2.0-hgb-mono existe en el registro
+GitOps: consistente (10 ok, 0 errores)
+python -m mlops.quality_gate --kind vision --candidate models --mode ci
+python -m mlops.quality_gate --kind failure --candidate models
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[PASS] f1_macro_prueba                    valor=0.9717  umbral >= 0.95
+[PASS] recall_minimo_por_clase            valor=0.9153  umbral >= 0.9
+[PASS] brecha_recall_entre_clases         valor=0.0847  umbral <= 0.1
+[PASS] exactitud_holdout_externo          valor=0.9667  umbral >= 0.85
+[PASS] deteccion_entradas_ajenas          valor=1.0  umbral >= 1.0
+[PASS] latencia_p95                       valor=21.68  umbral <= 300 ms
+COMPUERTA APROBADA: 6/6 chequeos  -> reports/gate/vision_gate.json
+[PASS] roc_auc                            valor=0.9835  umbral >= 0.95
+[PASS] recall                             valor=0.8382  umbral >= 0.75
+[PASS] brecha_recall_por_tipo_producto    valor={"brecha": 0.0421, "recall": {"L": 0.8421, "M": 0.84, "H": 0.8}, "positivos": {"  umbral <= 0.15
+[PASS] monotonia_desgaste                 valor=0  umbral 0 violaciones
+[PASS] latencia_media                     valor=5.26  umbral <= 100 ms
+COMPUERTA APROBADA: 5/5 chequeos  -> reports/gate/failure_gate.json
+echo "## Compuertas de calidad" >> "$GITHUB_STEP_SUMMARY"
+cat reports/gate/*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+with:
+  name: reportes-calidad
+  path: reports/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+(node:2491) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+With the provided path, there will be 6 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:2491) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 5409
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is eab74beacb53351645a47c951c3fdc36b1f6d0685f51bc0a7a01009a31286170
+Finalizing artifact upload
+Artifact reportes-calidad.zip successfully finalized. Artifact ID 15272606872
+Artifact reportes-calidad has been successfully uploaded! Final size is 5409 bytes. Artifact ID is 15272606872
+Artifact download URL: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46168317359/artifacts/15272606872
+Post job cleanup.
+(node:2503) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2503) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Sent 0 of 242441679 (0.0%), 0.0 MBs/sec
+Sent 41115087 of 242441679 (17.0%), 19.6 MBs/sec
+Sent 242441679 of 242441679 (100.0%), 86.8 MBs/sec
+Post job cleanup.
+git version 2.56.1
+Cleaning up orphan processes
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {65bab1b0-d59b-414e-994f-b2858f550d1e}
+Region: eastus
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: 2 · Imagen Docker, smoke E2E y operación simulada
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+3f2686c27508f651c2f627d8150297ed770ce0d0
+docker build -t visionq:ci --label org.opencontainers.image.revision=3f2686c27508f651c2f627d8150297ed770ce0d0 .
+shell: /usr/bin/bash -e {0}
+#0 building with "default" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.37kB done
+#2 [auth] library/python:pull token for registry-1.docker.io
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#4 [internal] load .dockerignore
+#4 transferring context: 286B done
+#5 [internal] load build context
+#5 transferring context: 12.36MB 0.1s done
+#6 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#6 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 [runtime 2/7] RUN useradd --create-home --uid 1000 visionq
+#8 [builder 2/4] RUN python -m venv /opt/venv
+#8 ...
+#9 [runtime 3/7] WORKDIR /app
+#8 [builder 2/4] RUN python -m venv /opt/venv
+#10 [builder 3/4] COPY requirements.txt .
+#11 0.612    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 205.7 MB/s eta 0:00:00
+#11 4.279    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 611.2 MB/s  0:00:00
+#11 4.353    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 521.1 MB/s  0:00:00
+#11 4.457    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 137.4 MB/s  0:00:00
+#11 4.478    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 620.5 MB/s  0:00:00
+#11 4.570    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 173.5 MB/s  0:00:00
+#11 4.588    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 593.5 MB/s  0:00:00
+#11 4.609    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 288.8 MB/s  0:00:00
+#11 4.660    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 855.1 MB/s  0:00:00
+#11 4.680    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 960.9 MB/s  0:00:00
+#11 4.727    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 280.7 MB/s  0:00:00
+#11 19.25 
+#12 [runtime 4/7] COPY --from=builder /opt/venv /opt/venv
+#13 [runtime 5/7] COPY --chown=visionq:visionq app/ ./app/
+#14 [runtime 6/7] COPY --chown=visionq:visionq models/ ./models/
+#15 [runtime 7/7] COPY --chown=visionq:visionq frontend/ ./frontend/
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 15.2s done
+#16 exporting manifest sha256:2117f0e8df9fdb4b7c8ecd1c1d58eab1719079ab9d778d0b953c769a0cb94191 done
+#16 exporting config sha256:c65bad2cbda195fcfe7d3b5cf960c2ad68d2658ab54c697aedeb725d81ffcf0f done
+#16 exporting attestation manifest sha256:a3336b1d1696fd40644ad411f10eca114bbe023563c10264171d42420d16a022 done
+#16 exporting manifest list sha256:f9327c1ba03001d4436aea3e1390d7d1cf1bd54c25a983c8762674ab51695078 done
+#16 naming to docker.io/library/visionq:ci done
+#16 unpacking to docker.io/library/visionq:ci
+#16 unpacking to docker.io/library/visionq:ci 3.3s done
+mkdir -p reports/runtime && chmod 777 reports/runtime
+docker run -d --name visionq -p 8000:8000 --read-only --tmpfs /tmp \
+  -e VISIONQ_AUDIT_LOG_PATH=/audit/audit.jsonl -v "$PWD/reports/runtime:/audit" visionq:ci
+for i in $(seq 1 30); do curl -sf localhost:8000/api/v1/health && break; sleep 1; done
+shell: /usr/bin/bash -e {0}
+779cfe5ddd0fac4c55d20b201b4ae25ca4f730f6524174e78867414de60ff171
+{"status":"ok","version":"3.0.0","environment":"container","uptime_s":0.6,"models":{"vision":true,"failure":true}}
+SMOKE_OUT=reports/runtime/smoke bash scripts/smoke_test.sh http://localhost:8000
+shell: /usr/bin/bash -e {0}
+== VisionQ smoke test contra http://localhost:8000 (2026-11-28T17:04:45Z)
+  [OK]    GET  /api/v1/health -> HTTP 200
+  [OK]    GET  /api/v1/models -> HTTP 200
+  [OK]    GET  /ui/ (frontend) -> HTTP 200
+  [OK]    GET  /openapi.json -> HTTP 200
+  [OK]    POST /api/v1/inspect (scratches) -> HTTP 200
+  [OK]    POST /api/v1/inspect/batch (3 img) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (normal) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (riesgo) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (inválido -> 422) -> HTTP 422
+  [OK]    POST /api/v1/inspect (texto -> 415) -> HTTP 415
+  [OK]    GET  /api/v1/metrics -> HTTP 200
+== Resultado: 11 OK, 0 fallas
+with:
+  python-version: 3.11
+  cache-dependency-path: requirements*.txt
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+(node:2687) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Successfully set up CPython (3.11.18)
+(node:2687) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Received 242441679 of 242441679 (100.0%), 282.0 MBs/sec
+Cache Size: ~231 MB (242441679 B)
+Cache restored successfully
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+bash training/download_data.sh
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Cloning into '/tmp/tmp.8VCM4Hm9ry/neu'...
+Updating files:  97% (3564/3657)
+Updating files:  98% (3584/3657)
+Updating files:  99% (3621/3657)
+Updating files: 100% (3657/3657)
+Updating files: 100% (3657/3657), done.
+Filtering content:  25% (1/4)
+Filtering content:  50% (2/4)
+Filtering content:  75% (3/4), 546.21 MiB | 366.08 MiB/s
+Filtering content: 100% (4/4), 546.21 MiB | 366.08 MiB/s
+Filtering content: 100% (4/4), 1.28 GiB | 96.41 MiB/s   
+Filtering content: 100% (4/4), 1.28 GiB | 53.29 MiB/s, done.
+Listo: 1770 imágenes de entrenamiento, 30 de validación externa
+python -m mlops.simulate_traffic --scenario nominal --n 150 > reports/runtime/sim_nominal.json
+python -m mlops.simulate_traffic --scenario sensores --n 200 > reports/runtime/sim_sensores.json
+python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix nom- --name ci_nominal
+python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix sen- --name ci_sensores
+cat reports/monitoring/ci_*/monitoring_report.md >> "$GITHUB_STEP_SUMMARY"
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[OK       ] psi_mean_intensity           valor=0.022  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_dynamic_range            valor=0.0311  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_noise_sigma              valor=0.0205  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_confidence               valor=0.0514  (aviso 0.1 / crítico 0.25)  -> Líder IA
+[OK       ] psi_predicted_class          valor=0.0247  (aviso 0.1 / crítico 0.25)  -> Calidad
+[OK       ] manual_review_rate           valor=0.0  (aviso 0.05 / crítico 0.1)  -> Calidad
+[OK       ] ood_rate                     valor=0.0  (aviso 0.02 / crítico 0.05)  -> MLOps
+[OK       ] latency_p95_ms               valor=25.02  (aviso 200 / crítico 300)  -> TI/OT
+[OK       ] human_ai_agreement           valor=1.0  (aviso 0.95 / crítico 0.9)  -> Calidad
+ESTADO GLOBAL [ci_nominal]: OK  (170 eventos)  -> reports/monitoring/ci_nominal
+[OK       ] psi_air_temperature_k        valor=0.0137  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_process_temperature_k    valor=0.0396  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_rotational_speed_rpm     valor=0.0461  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_torque_nm                valor=0.0536  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_tool_wear_min            valor=0.0194  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] out_of_range_rate            valor=0.0  (aviso 0.02 / crítico 0.05)  -> Mantenimiento
+[OK       ] predicted_failure_rate       valor=0.03  (aviso 0.08 / crítico 0.15)  -> Mantenimiento
+ESTADO GLOBAL [ci_sensores]: OK  (200 eventos)  -> reports/monitoring/ci_sensores
+docker logs visionq > reports/runtime/container.log 2>&1; tail -n 20 reports/runtime/container.log
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0191", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 4.99}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0192", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 5.12}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0193", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 5.03}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0194", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 5.11}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0195", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 4.98}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0196", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 5.0}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0197", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 5.0}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0198", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 5.01}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "sen-0199", "method": "POST", "path": "/api/v1/failure/predict", "status": 200, "latency_ms": 5.07}
+INFO:     172.17.0.1:43478 - "POST /api/v1/failure/predict HTTP/1.1" 200 OK
+{"ts": "2026-11-28T17:06:05", "level": "INFO", "logger": "visionq", "msg": "request", "request_id": "2b70bf418aab", "method": "GET", "path": "/api/v1/monitoring/summary", "status": 200, "latency_ms": 0.79}
+INFO:     172.17.0.1:43478 - "GET /api/v1/monitoring/summary HTTP/1.1" 200 OK
+with:
+  name: operacion-simulada
+  path: reports/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+(node:2934) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+With the provided path, there will be 21 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:2934) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 143807
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is cbad4c952a8222bb2d0ad1edc15892bd245c88a40d38d2bd4193b422d4fba2f0
+Finalizing artifact upload
+Artifact operacion-simulada.zip successfully finalized. Artifact ID 15273080778
+Artifact operacion-simulada has been successfully uploaded! Final size is 143807 bytes. Artifact ID is 15273080778
+Artifact download URL: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46168317359/artifacts/15273080778
+Post job cleanup.
+(node:2946) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Post job cleanup.
+git version 2.56.1
+Cleaning up orphan processes

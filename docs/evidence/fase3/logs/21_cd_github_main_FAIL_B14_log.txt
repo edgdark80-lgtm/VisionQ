@@ -1,0 +1,113 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {b0ee0ead-ce37-4d3b-880a-9ca219e1b153}
+Region: westus
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Packages: write
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: Desplegar en staging (estado deseado: deploy/environments/staging.yaml)
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+3f2686c27508f651c2f627d8150297ed770ce0d0
+TAG=$(grep -E '^\s*tag:' deploy/environments/staging.yaml | awk '{print $2}' | tr -d '"')
+echo "tag=$TAG" >> "$GITHUB_OUTPUT"; echo "Etiqueta deseada en staging: $TAG"
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Etiqueta deseada en staging: v3.0.0
+with:
+  registry: ghcr.io
+  username: edgdark80-lgtm
+  password: ***
+  logout: true
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Logging into ghcr.io...
+(node:2412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Login Succeeded!
+docker pull ghcr.io/edgdark80-lgtm/visionq:v3.0.0
+mkdir -p reports/runtime && chmod 777 reports/runtime
+docker run -d --name visionq -p 8000:8000 --read-only --tmpfs /tmp -e VISIONQ_ENVIRONMENT=staging \
+  -e VISIONQ_AUDIT_LOG_PATH=/audit/audit.jsonl -v "$PWD/reports/runtime:/audit" ghcr.io/edgdark80-lgtm/visionq:v3.0.0
+for i in $(seq 1 30); do curl -sf localhost:8000/api/v1/health && break; sleep 1; done
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Error response from daemon: failed to resolve reference "ghcr.io/edgdark80-lgtm/visionq:v3.0.0": ghcr.io/edgdark80-lgtm/visionq:v3.0.0: not found
+##[error]Process completed with exit code 1.
+with:
+  name: despliegue-staging
+  path: reports/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+(node:2442) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+##[warning]No files were found with the provided path: reports/. No artifacts will be uploaded.
+Post job cleanup.
+(node:2454) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Removing login credentials for ghcr.io
+State not set
+Post job cleanup.
+git version 2.56.1
+Cleaning up orphan processes

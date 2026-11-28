@@ -1,0 +1,311 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {5ba4f3fe-b2e2-4511-908c-ce5ecdb5d935}
+Region: westus
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: write
+Metadata: read
+PullRequests: write
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Download action repository 'peter-evans/create-pull-request@v7' (SHA:22a9089034f40e5a961c8808d113e2c98fb63676)
+Complete job name: train
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+3f2686c27508f651c2f627d8150297ed770ce0d0
+with:
+  python-version: 3.11
+  cache-dependency-path: requirements*.txt
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+(node:2399) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Successfully set up CPython (3.11.18)
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 205.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 179.7 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 126.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 185.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 51.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 318.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 242.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 201.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 88.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 216.7 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 185.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 149.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 274.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 342.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 174.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 197.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 205.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 308.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 204.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 102.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 211.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 191.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 173.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.7/822.7 kB 54.8 MB/s  0:00:00
+bash training/download_data.sh
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Cloning into '/tmp/tmp.4ndn3crrrz/neu'...
+Updating files:  97% (3564/3657)
+Updating files:  98% (3584/3657)
+Updating files:  99% (3621/3657)
+Updating files: 100% (3657/3657)
+Updating files: 100% (3657/3657), done.
+Filtering content:  25% (1/4)
+Filtering content:  50% (2/4)
+Filtering content:  75% (3/4), 531.53 MiB | 458.79 MiB/s
+Filtering content: 100% (4/4), 811.45 MiB | 317.36 MiB/s
+Filtering content: 100% (4/4), 1.28 GiB | 36.29 MiB/s   
+Filtering content: 100% (4/4), 1.28 GiB | 20.86 MiB/s, done.
+Listo: 1770 imágenes de entrenamiento, 30 de validación externa
+python -m mlops.validate_data
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[PASS] ai4i     columnas_esperadas                     {"faltantes": []}
+[PASS] ai4i     tipos_numericos                        {"columnas": []}
+[PASS] ai4i     sin_nulos                              {"nulos": 0}
+[PASS] ai4i     udi_unico                              {"duplicados": 0}
+[PASS] ai4i     tipo_en_LMH                            {"valores": ["H", "L", "M"]}
+[PASS] ai4i     rangos_fisicos                         {"Air temperature [K]": 0, "Process temperature [K]": 0, "Rotational speed [rpm]": 0, "Tor
+[PASS] ai4i     coherencia_T_proceso>=T_aire           {"filas": 0}
+[PASS] ai4i     tasa_positivos_2-5%                    {"tasa": 0.0339}
+[WARN] ai4i     coherencia_etiqueta_vs_modos           {"falla_sin_modo": 9, "modo_sin_falla": 18, "nota": "inconsistencia documentada del datase
+[PASS] ai4i     huella_coincide_con_manifest           {"sha256": "59db4f1d9c34c581", "esperado": "59db4f1d9c34c581"}
+[PASS] neu_det  300_imagenes_por_clase                 {"crazing": 300, "inclusion": 300, "patches": 300, "pitted_surface": 300, "rolled-in_scale
+[WARN] neu_det  holdout_externo_balanceado             {"crazing": 5, "inclusion": 4, "patches": 5, "pitted_surface": 6, "rolled-in_scale": 5, "s
+[PASS] neu_det  imagenes_decodificables                {"corruptas": []}
+[PASS] neu_det  tamano_200x200                         {"(200, 200)": 1800}
+[PASS] neu_det  contenido_en_escala_de_grises          {"RGB_gris": 1800}
+[WARN] neu_det  sin_duplicados_exactos                 {"grupos": 1, "ejemplos": [["patches_101.jpg", "patches_105.jpg"]]}
+[PASS] neu_det  sin_fuga_entrenamiento_vs_externa      {"pares": [], "nota": "Validation_Images comparte nombres con IMAGES; se verifica por cont
+Resultado: APROBADO (17 chequeos, 0 críticos fallidos, 3 advertencias)
+python training/train_vision.py --mlflow --register --model-version "3.1-ct1" --out models/candidates/vision --run-name ct-1
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Imágenes encontradas: 1770
+Entrenamiento: (7080, 374) (1416 originales + aumentos); prueba: (354, 374); 137.6s
+2026/11/28 17:08:44 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/11/28 17:08:44 INFO mlflow.store.db.utils: Updating database tables
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: Add type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.
+  color_warning(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: Add type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.
+  color_warning(
+2026/11/28 17:08:45 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Successfully registered model 'visionq-vision'.
+Created version '1' of model 'visionq-vision'.
+Mejores hiperparámetros: {'clf__estimator__C': 3, 'clf__estimator__gamma': 'scale'} CV f1_macro: 0.9036
+max|z| entrenamiento: p50=2.39 p99.5=7.84 -> umbral 11.76
+Registrado visionq-vision v1 (alias candidate)
+{
+  "test_accuracy": 0.9718,
+  "test_f1_macro": 0.9717,
+  "cv_f1_macro": 0.9036
+}
+mlflow_run_id=3356e78154b4404b9e1fa21d9552f549
+python -m mlops.quality_gate --kind vision --candidate models/candidates/vision --champion models --mode full --mlflow
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[PASS] f1_macro_prueba                    valor=0.9717  umbral >= 0.95
+[PASS] sin_regresion_f1                   valor={"candidato": 0.9717, "campeon": 0.9717}  umbral caída <= 0.01
+[PASS] recall_minimo_por_clase            valor=0.9153  umbral >= 0.9
+[PASS] brecha_recall_entre_clases         valor=0.0847  umbral <= 0.1
+[PASS] exactitud_holdout_externo          valor=0.9667  umbral >= 0.85
+[PASS] deteccion_entradas_ajenas          valor=1.0  umbral >= 1.0
+[PASS] latencia_p95                       valor=30.87  umbral <= 300 ms
+[PASS] robustez_peor_perturbacion         valor={"exactitud": 0.8418, "perturbacion": "Ruido gaussiano σ=30"}  umbral >= 0.8
+[PASS] sin_regresion_robustez_media       valor={"candidato": 0.9284, "campeon": 0.9284}  umbral caída <= 0.01
+[PASS] reproducibilidad_metricas          valor=0.0  umbral <= 0.005
+COMPUERTA APROBADA: 10/10 chequeos  -> reports/gate/vision_gate.json
+python training/train_failure.py --mlflow --register --model-version "2.1-ct1" --out models/candidates/failure --run-name ct-1
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: Add type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.
+  color_warning(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: Add type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.
+  color_warning(
+2026/11/28 17:14:53 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Successfully registered model 'visionq-failure'.
+Created version '1' of model 'visionq-failure'.
+Registrado visionq-failure v1 (alias candidate)
+mlflow_run_id=01c3ad8075794ceeb7f2c3b62f620ece
+{
+  "decision_threshold": 0.84,
+  "test_roc_auc": 0.9835,
+  "test_pr_auc": 0.9012,
+  "test_precision": 0.95,
+  "test_recall": 0.8382,
+  "test_f1": 0.8906
+}
+python -m mlops.quality_gate --kind failure --candidate models/candidates/failure --champion models --mlflow
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[PASS] roc_auc                            valor=0.9835  umbral >= 0.95
+[PASS] recall                             valor=0.8382  umbral >= 0.75
+[PASS] sin_regresion_pr_auc               valor={"candidato": 0.9012, "campeon": 0.9012}  umbral caída <= 0.01
+[PASS] brecha_recall_por_tipo_producto    valor={"brecha": 0.0421, "recall": {"L": 0.8421, "M": 0.84, "H": 0.8}, "positivos": {"  umbral <= 0.15
+[PASS] monotonia_desgaste                 valor=0  umbral 0 violaciones
+[PASS] latencia_media                     valor=9.48  umbral <= 100 ms
+COMPUERTA APROBADA: 6/6 chequeos  -> reports/gate/failure_gate.json
+cat reports/gate/*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+shell: /usr/bin/bash -e {0}
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+with:
+  name: mlflow-y-candidatos
+  path: mlruns/
+train	Run actions/upload-artifact@v4	models/candidates/
+train	Run actions/upload-artifact@v4	reports/
+train	Run actions/upload-artifact@v4	
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  MLFLOW_DISABLE_AGENT_HINT: 1
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+(node:2913) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Multiple search paths detected. Calculating the least common ancestor of all paths
+The least common ancestor is /home/runner/work/VisionQ/VisionQ. This will be the root directory of the artifact
+With the provided path, there will be 77 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:2913) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 8388608
+Uploaded bytes 16777216
+Uploaded bytes 23656032
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 142d76e09bcaca636bebd040193294034d0b8d057c981ee9af6ca5cd6906b021
+Finalizing artifact upload
+Artifact mlflow-y-candidatos.zip successfully finalized. Artifact ID 15272449945
+Artifact mlflow-y-candidatos has been successfully uploaded! Final size is 23656032 bytes. Artifact ID is 15272449945
+Artifact download URL: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46168316265/artifacts/15272449945
+Post job cleanup.
+(node:2926) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Post job cleanup.
+git version 2.56.1
+Cleaning up orphan processes

@@ -64,6 +64,15 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verificar que la etiqueta deseada ya esté publicada
+        # B-14: al fusionar el PR de la Fase III, deploy/environments declaró v3.0.0 antes de que
+        # existiera el tag; el despliegue falló en «docker pull». En GitOps primero se publica el
+        # artefacto y después se declara en el estado deseado.
+        run: |
+          if ! docker manifest inspect ${{ env.IMAGE }}:${{ steps.desired.outputs.tag }} > /dev/null 2>&1; then
+            echo "::error::La imagen ${{ env.IMAGE }}:${{ steps.desired.outputs.tag }} no está publicada. Cree el tag/release antes de declararla en deploy/environments."
+            exit 1
+          fi
       - name: Desplegar la imagen publicada (entorno efímero en el runner)
         run: |
           docker pull ${{ env.IMAGE }}:${{ steps.desired.outputs.tag }}
