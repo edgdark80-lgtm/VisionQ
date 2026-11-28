@@ -1,0 +1,23 @@
+# Reglas de alerta del monitoreo de VisionQ (las evalúa mlops/monitor.py).
+# PSI (Population Stability Index): < 0.10 estable · 0.10–0.25 cambio moderado · > 0.25 cambio significativo
+# (convención usual en riesgo de crédito; Yurdakul, 2018).
+# Cada alerta tiene un dueño y una acción en el runbook (docs/RUNBOOK.md).
+vision:
+  psi_mean_intensity:     {warning: 0.10, critical: 0.25, owner: "MLOps",   runbook: "RB-01 Deriva de captura"}
+  psi_dynamic_range:      {warning: 0.10, critical: 0.25, owner: "MLOps",   runbook: "RB-01 Deriva de captura"}
+  psi_noise_sigma:        {warning: 0.10, critical: 0.25, owner: "MLOps",   runbook: "RB-01 Deriva de captura"}
+  psi_confidence:         {warning: 0.10, critical: 0.25, owner: "Líder IA", runbook: "RB-02 Deriva de predicción"}
+  psi_predicted_class:    {warning: 0.10, critical: 0.25, owner: "Calidad",  runbook: "RB-02 Deriva de predicción"}
+  manual_review_rate:     {warning: 0.05, critical: 0.10, owner: "Calidad",  runbook: "RB-03 Carga del revisor"}
+  ood_rate:               {warning: 0.02, critical: 0.05, owner: "MLOps",   runbook: "RB-01 Deriva de captura"}
+  latency_p95_ms:         {warning: 200,  critical: 300,  owner: "TI/OT",   runbook: "RB-04 Latencia"}
+  # menor es peor: se alerta cuando cae POR DEBAJO del umbral
+  human_ai_agreement:     {warning: 0.95, critical: 0.90, lower_is_worse: true, owner: "Calidad", runbook: "RB-05 Concordancia humano-IA (R5)"}
+failure:
+  psi_air_temperature_k:      {warning: 0.10, critical: 0.25, owner: "Mantenimiento", runbook: "RB-06 Deriva de sensores"}
+  psi_process_temperature_k:  {warning: 0.10, critical: 0.25, owner: "Mantenimiento", runbook: "RB-06 Deriva de sensores"}
+  psi_rotational_speed_rpm:   {warning: 0.10, critical: 0.25, owner: "Mantenimiento", runbook: "RB-06 Deriva de sensores"}
+  psi_torque_nm:              {warning: 0.10, critical: 0.25, owner: "Mantenimiento", runbook: "RB-06 Deriva de sensores"}
+  psi_tool_wear_min:          {warning: 0.10, critical: 0.25, owner: "Mantenimiento", runbook: "RB-06 Deriva de sensores"}
+  out_of_range_rate:          {warning: 0.02, critical: 0.05, owner: "Mantenimiento", runbook: "RB-06 Deriva de sensores"}
+  predicted_failure_rate:     {warning: 0.08, critical: 0.15, owner: "Mantenimiento", runbook: "RB-07 Tasa de alarmas"}
