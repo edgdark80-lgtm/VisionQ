@@ -1,0 +1,26 @@
+$ python training/train_failure.py --mlflow --register --out models/candidates/failure_v1.1 --run-name train-v1.1-rf
+2026-11-27T22:49:29-06:00
+/home/claude/venv/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+/home/claude/venv/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+Registered model 'visionq-failure' already exists. Creating a new version of this model...
+Created version '2' of model 'visionq-failure'.
+Registrado visionq-failure v2 (alias candidate)
+mlflow_run_id=7a523a58dc4748ad8f1dfb0fe229aea8
+{
+  "decision_threshold": 0.36,
+  "test_roc_auc": 0.9839,
+  "test_pr_auc": 0.8748,
+  "test_precision": 0.8769,
+  "test_recall": 0.8382,
+  "test_f1": 0.8571
+}
+
+$ python -m mlops.quality_gate --kind failure --candidate models/candidates/failure_v1.1 --champion models --mlflow
+[PASS] roc_auc                            valor=0.9839  umbral >= 0.95
+[PASS] recall                             valor=0.8382  umbral >= 0.75
+[PASS] sin_regresion_pr_auc               valor={"candidato": 0.8748, "campeon": 0.8748}  umbral caída <= 0.01
+[PASS] brecha_recall_por_tipo_producto    valor={"brecha": 0.0421, "recall": {"L": 0.8421, "M": 0.84, "H": 0.8}, "positivos": {"  umbral <= 0.15
+[FAIL] monotonia_desgaste                 valor=1  umbral 0 violaciones
+[PASS] latencia_media                     valor=16.34  umbral <= 100 ms
+COMPUERTA RECHAZADA: 5/6 chequeos  -> reports/gate/failure_gate.json
+exit_code=1

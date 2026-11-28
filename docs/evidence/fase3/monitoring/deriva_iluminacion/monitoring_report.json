@@ -1,0 +1,105 @@
+{
+  "name": "deriva_iluminacion",
+  "n_events": 184,
+  "alerts": [
+    {
+      "signal": "psi_mean_intensity",
+      "value": 0.6503,
+      "status": "CRITICAL",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "psi_dynamic_range",
+      "value": 1.9053,
+      "status": "CRITICAL",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "psi_noise_sigma",
+      "value": 1.7635,
+      "status": "CRITICAL",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "psi_confidence",
+      "value": 0.2789,
+      "status": "CRITICAL",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Líder IA",
+      "runbook": "RB-02 Deriva de predicción"
+    },
+    {
+      "signal": "psi_predicted_class",
+      "value": 0.0936,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Calidad",
+      "runbook": "RB-02 Deriva de predicción"
+    },
+    {
+      "signal": "manual_review_rate",
+      "value": 0.1067,
+      "status": "CRITICAL",
+      "warning": 0.05,
+      "critical": 0.1,
+      "owner": "Calidad",
+      "runbook": "RB-03 Carga del revisor"
+    },
+    {
+      "signal": "ood_rate",
+      "value": 0.0333,
+      "status": "WARNING",
+      "warning": 0.02,
+      "critical": 0.05,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "latency_p95_ms",
+      "value": 25.85,
+      "status": "OK",
+      "warning": 200,
+      "critical": 300,
+      "owner": "TI/OT",
+      "runbook": "RB-04 Latencia"
+    },
+    {
+      "signal": "human_ai_agreement",
+      "value": 0.8889,
+      "status": "CRITICAL",
+      "warning": 0.95,
+      "critical": 0.9,
+      "owner": "Calidad",
+      "runbook": "RB-05 Concordancia humano-IA (R5)"
+    }
+  ],
+  "vision": {
+    "n": 150,
+    "model_versions": {
+      "3.0-aug2": 150
+    },
+    "psi_mean_intensity": 0.6503334443716365,
+    "psi_dynamic_range": 1.9053411604677726,
+    "psi_noise_sigma": 1.7634556952877734,
+    "psi_confidence": 0.27894328604753194,
+    "psi_predicted_class": 0.09359456536340023,
+    "manual_review_rate": 0.1067,
+    "ood_rate": 0.0333,
+    "latency_p95_ms": 25.85,
+    "human_ai_agreement": 0.8889,
+    "n_feedback": 18
+  },
+  "failure": {},
+  "overall": "CRITICAL"
+}

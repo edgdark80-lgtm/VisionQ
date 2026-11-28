@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "vision": {
+    "champion": {
+      "registry_version": 3,
+      "model_version": "3.0-aug2",
+      "mlflow_run_id": "b7db6888114d445593d5110361fcf1e8",
+      "sha256": "d9d0cb6d7d75f33c0878878335237110572fd065e4ddb663c8cb96b131abcc7e",
+      "metrics": {
+        "cv_f1_macro": 0.9036,
+        "test_accuracy": 0.9718,
+        "test_f1_macro": 0.9717
+      },
+      "gate_report": "reports/gate/vision_gate_v3b.json",
+      "promoted_at": "2026-11-27T22:51:08",
+      "approved_by": "Rene (dueño del modelo)",
+      "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+      "git_branch": "fase3-mlops",
+      "git_dirty": true
+    },
+    "history": [
+      {
+        "registry_version": "1",
+        "model_version": "2.0-aug",
+        "mlflow_run_id": "7c8166488d574ac3a066dc5f4c04e8aa",
+        "sha256": "bdf9680baae9cdee5ef21c519620e6fa25f94805ac8047c677bd5de4286f5360",
+        "metrics": {
+          "test_accuracy": 0.9774,
+          "test_f1_macro": 0.9773,
+          "cv_f1_macro": 0.9166
+        },
+        "registered_at": "2026-11-27T22:27:37",
+        "source": "import",
+        "note": "Registro retroactivo del modelo desplegado en la Fase II (v2.0.0)",
+        "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true,
+        "event": "import"
+      },
+      {
+        "registry_version": 3,
+        "model_version": "3.0-aug2",
+        "mlflow_run_id": "b7db6888114d445593d5110361fcf1e8",
+        "sha256": "d9d0cb6d7d75f33c0878878335237110572fd065e4ddb663c8cb96b131abcc7e",
+        "metrics": {
+          "cv_f1_macro": 0.9036,
+          "test_accuracy": 0.9718,
+          "test_f1_macro": 0.9717
+        },
+        "gate_report": "reports/gate/vision_gate_v3b.json",
+        "promoted_at": "2026-11-27T22:51:08",
+        "approved_by": "Rene (dueño del modelo)",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true,
+        "event": "promote"
+      },
+      {
+        "event": "rejected",
+        "model_version": "3.0-cn",
+        "sha256_short": "f384ee7e292d",
+        "registry_version": "2",
+        "failed_checks": [
+          "f1_macro_prueba",
+          "sin_regresion_f1",
+          "recall_minimo_por_clase",
+          "brecha_recall_entre_clases",
+          "deteccion_entradas_ajenas",
+          "robustez_peor_perturbacion",
+          "sin_regresion_robustez_media"
+        ],
+        "gate_report": "reports/gate/vision_gate_v3a.json",
+        "reason": "Normalización de contraste corrige contraste -50% (78%->95%) pero amplifica ruido (σ=30: 69%) y pierde detección OOD de ruido gaussiano",
+        "at": "2026-11-27T22:51:35",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true
+      }
+    ],
+    "previous_champion": {
+      "registry_version": "1",
+      "model_version": "2.0-aug",
+      "mlflow_run_id": "7c8166488d574ac3a066dc5f4c04e8aa",
+      "sha256": "bdf9680baae9cdee5ef21c519620e6fa25f94805ac8047c677bd5de4286f5360",
+      "metrics": {
+        "test_accuracy": 0.9774,
+        "test_f1_macro": 0.9773,
+        "cv_f1_macro": 0.9166
+      },
+      "registered_at": "2026-11-27T22:27:37",
+      "source": "import",
+      "note": "Registro retroactivo del modelo desplegado en la Fase II (v2.0.0)",
+      "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+      "git_branch": "fase3-mlops",
+      "git_dirty": true
+    }
+  },
+  "failure": {
+    "champion": {
+      "registry_version": 3,
+      "model_version": "2.0-hgb-mono",
+      "mlflow_run_id": "d2418242ace74490892dd530a4087f52",
+      "sha256": "87c0bcc52abddb6de89c5620a6feb4deecd3d9cada3c570566e38e1ab876da71",
+      "metrics": {
+        "test_roc_auc": 0.9835,
+        "test_pr_auc": 0.9012,
+        "test_precision": 0.95,
+        "test_recall": 0.8382,
+        "test_f1": 0.8906
+      },
+      "gate_report": "reports/gate/failure_gate.json",
+      "promoted_at": "2026-11-27T22:51:10",
+      "approved_by": "Rene (dueño del modelo)",
+      "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+      "git_branch": "fase3-mlops",
+      "git_dirty": true
+    },
+    "history": [
+      {
+        "registry_version": "1",
+        "model_version": "1.0-rf",
+        "mlflow_run_id": "289c97b7fd79436bb0f09b8b83d75000",
+        "sha256": "02fa218b1b2ac13044d41f2d2d6d43ea157c46c17b9c33bbcaf0a09478e08991",
+        "metrics": {
+          "test_roc_auc": 0.9839,
+          "test_pr_auc": 0.8748,
+          "test_f1": 0.8571,
+          "test_precision": 0.8769,
+          "test_recall": 0.8382
+        },
+        "registered_at": "2026-11-27T22:27:40",
+        "source": "import",
+        "note": "Random Forest de la Actividad 5 / Fase II",
+        "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true,
+        "event": "import"
+      },
+      {
+        "registry_version": 3,
+        "model_version": "2.0-hgb-mono",
+        "mlflow_run_id": "d2418242ace74490892dd530a4087f52",
+        "sha256": "87c0bcc52abddb6de89c5620a6feb4deecd3d9cada3c570566e38e1ab876da71",
+        "metrics": {
+          "test_roc_auc": 0.9835,
+          "test_pr_auc": 0.9012,
+          "test_precision": 0.95,
+          "test_recall": 0.8382,
+          "test_f1": 0.8906
+        },
+        "gate_report": "reports/gate/failure_gate.json",
+        "promoted_at": "2026-11-27T22:51:10",
+        "approved_by": "Rene (dueño del modelo)",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true,
+        "event": "promote"
+      },
+      {
+        "event": "rejected",
+        "model_version": "1.1-rf",
+        "sha256_short": "6a97012203d4",
+        "registry_version": "2",
+        "failed_checks": [
+          "monotonia_desgaste"
+        ],
+        "gate_report": "reports/gate/failure_gate_v1.1.json",
+        "reason": "RF no monótono en desgaste de herramienta (probabilidad baja al aumentar el desgaste)",
+        "at": "2026-11-27T22:51:37",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true
+      }
+    ],
+    "previous_champion": {
+      "registry_version": "1",
+      "model_version": "1.0-rf",
+      "mlflow_run_id": "289c97b7fd79436bb0f09b8b83d75000",
+      "sha256": "02fa218b1b2ac13044d41f2d2d6d43ea157c46c17b9c33bbcaf0a09478e08991",
+      "metrics": {
+        "test_roc_auc": 0.9839,
+        "test_pr_auc": 0.8748,
+        "test_f1": 0.8571,
+        "test_precision": 0.8769,
+        "test_recall": 0.8382
+      },
+      "registered_at": "2026-11-27T22:27:40",
+      "source": "import",
+      "note": "Random Forest de la Actividad 5 / Fase II",
+      "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+      "git_branch": "fase3-mlops",
+      "git_dirty": true
+    }
+  }
+}

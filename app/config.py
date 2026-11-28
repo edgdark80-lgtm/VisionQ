@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="VISIONQ_", env_file=".env", extra="ignore")
 
     app_name: str = "VisionQ API"
-    app_version: str = "2.0.0"
+    app_version: str = "3.0.0"
     environment: str = "local"          # local | staging | production
     log_level: str = "INFO"
 
@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     # Seguridad / red
     api_key: str | None = None           # si se define, se exige X-API-Key en endpoints POST
     cors_origins: str = "*"              # lista separada por comas
+
+    # Operación (Fase III)
+    audit_log_path: Path | None = None   # JSONL de auditoría; None -> solo memoria + stdout
+    audit_window: int = 5000             # eventos en memoria para el resumen de monitoreo
 
 
 @lru_cache

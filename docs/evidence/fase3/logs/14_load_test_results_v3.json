@@ -1,0 +1,89 @@
+{
+  "base": "http://localhost:8000",
+  "results": [
+    {
+      "endpoint": "inspect",
+      "requests": 60,
+      "concurrency": 1,
+      "throughput_rps": 34.8,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 27.2,
+        "p95": 37.9,
+        "p99": 41.7,
+        "mean": 28.8,
+        "max": 41.1
+      }
+    },
+    {
+      "endpoint": "inspect",
+      "requests": 60,
+      "concurrency": 4,
+      "throughput_rps": 32.5,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 116.1,
+        "p95": 174.1,
+        "p99": 218.2,
+        "mean": 122.0,
+        "max": 208.1
+      }
+    },
+    {
+      "endpoint": "inspect",
+      "requests": 60,
+      "concurrency": 8,
+      "throughput_rps": 30.1,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 251.4,
+        "p95": 375.1,
+        "p99": 387.8,
+        "mean": 259.5,
+        "max": 386.9
+      }
+    },
+    {
+      "endpoint": "failure",
+      "requests": 60,
+      "concurrency": 1,
+      "throughput_rps": 82.8,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 8.0,
+        "p95": 41.0,
+        "p99": 43.0,
+        "mean": 12.1,
+        "max": 42.8
+      }
+    },
+    {
+      "endpoint": "failure",
+      "requests": 60,
+      "concurrency": 4,
+      "throughput_rps": 40.6,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 100.9,
+        "p95": 134.6,
+        "p99": 163.2,
+        "mean": 97.4,
+        "max": 157.1
+      }
+    },
+    {
+      "endpoint": "failure",
+      "requests": 60,
+      "concurrency": 8,
+      "throughput_rps": 39.1,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 202.5,
+        "p95": 258.7,
+        "p99": 260.5,
+        "mean": 199.8,
+        "max": 260.4
+      }
+    }
+  ]
+}

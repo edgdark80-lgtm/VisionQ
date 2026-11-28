@@ -1,0 +1,12 @@
+{
+  "ai4i2020.csv": {
+    "sha256": "59db4f1d9c34c58136d89e5a006ec190dcea19e9dbea74f6b3b0c6f22a44d183",
+    "rows": 10000,
+    "positive_rate": 0.0339
+  },
+  "neu_det": {
+    "fingerprint": "591e29201b83c74722c891affb2c03039d3cf275e065fcce51465efd12437144",
+    "n_images": 1770,
+    "n_external": 30
+  }
+}

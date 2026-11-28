@@ -1,0 +1,64 @@
+name: Monitoreo programado
+
+# Opera la imagen publicada con tráfico simulado y evalúa deriva y salud operativa.
+# Si hay alertas críticas abre un issue con el reporte (dueño y runbook incluidos).
+on:
+  schedule:
+    - cron: "17 13 * * 1-5"   # 07:17 hora de Ciudad de México, lunes a viernes
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Escenario de tráfico"
+        type: choice
+        options: [iluminacion, nominal, sensores_drift, sensores]
+        default: iluminacion
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    env:
+      SCENARIO: ${{ inputs.scenario || 'nominal' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-mlops.txt
+      - name: Descargar NEU-DET
+        run: bash training/download_data.sh
+      - name: Levantar el servicio
+        run: |
+          docker build -q -t visionq:monitor .
+          mkdir -p reports/runtime && chmod 777 reports/runtime
+          docker run -d --name visionq -p 8000:8000 --read-only --tmpfs /tmp \
+            -e VISIONQ_AUDIT_LOG_PATH=/audit/audit.jsonl -v "$PWD/reports/runtime:/audit" visionq:monitor
+          for i in $(seq 1 30); do curl -sf localhost:8000/api/v1/health && break; sleep 1; done
+      - name: Tráfico simulado
+        run: python -m mlops.simulate_traffic --scenario "$SCENARIO" --n 200 | tee reports/runtime/sim.json
+      - name: Evaluar deriva y alertas
+        id: monitor
+        run: |
+          case "$SCENARIO" in nominal) P=nom-;; iluminacion) P=drl-;; sensores) P=sen-;; sensores_drift) P=sdr-;; esac
+          set +e
+          python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix "$P" --name "$SCENARIO"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat "reports/monitoring/$SCENARIO/monitoring_report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Abrir issue si hay alerta crítica
+        if: steps.monitor.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create monitoreo --color B3261E --description "Alertas del monitoreo de VisionQ" --force
+          gh issue create --title "[ALERTA CRÍTICA] Deriva en escenario $SCENARIO — run ${{ github.run_number }}" \
+            --label monitoreo --body-file "reports/monitoring/$SCENARIO/monitoring_report.md"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monitoreo-${{ env.SCENARIO }}
+          path: reports/

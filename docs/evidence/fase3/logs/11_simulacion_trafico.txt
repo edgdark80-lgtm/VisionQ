@@ -1,0 +1,16 @@
+$ docker inspect visionq:3.0.0 (labels)
+{"org.opencontainers.image.description":"Inspección visual de defectos y predicción de fallas (FastAPI + scikit-learn)","org.opencontainers.image.revision":"114ceedb20b41cc829422d537fcb884de140d71f","org.opencontainers.image.source":"https://github.com/edgdark80-lgtm/VisionQ","org.opencontainers.image.title":"VisionQ API","org.opencontainers.image.version":"3.0.0"}
+visionq-ops visionq:3.0.0 Up 8 seconds (healthy) 0.0.0.0:8000->8000/tcp
+
+$ python -m mlops.simulate_traffic --scenario nominal --n 150
+{"sent": 150, "http_errors": 0, "decisions": {"RECHAZO": 81, "RETRABAJO": 69}, "feedback": 20, "correct_auto": 148, "auto": 150, "accuracy_on_auto": 0.9867}
+server feedback: {'n': 20, 'human_ai_agreement': 1.0, 'n_blind_audit': 20, 'manual_review_class_hint_accuracy': None}
+$ python -m mlops.simulate_traffic --scenario iluminacion --n 150
+{"sent": 150, "http_errors": 0, "decisions": {"REVISION_MANUAL": 16, "RECHAZO": 72, "RETRABAJO": 62}, "feedback": 34, "correct_auto": 117, "auto": 134, "accuracy_on_auto": 0.8731}
+server feedback: {'n': 54, 'human_ai_agreement': 0.9474, 'n_blind_audit': 38, 'manual_review_class_hint_accuracy': 0.5}
+$ python -m mlops.simulate_traffic --scenario sensores --n 300
+{"sent": 300, "http_errors": 0, "predictions": {"OPERACION_NORMAL": 291, "FALLA_PROBABLE": 9}}
+server feedback: {'n': 54, 'human_ai_agreement': 0.9474, 'n_blind_audit': 38, 'manual_review_class_hint_accuracy': 0.5}
+$ python -m mlops.simulate_traffic --scenario sensores_drift --n 300
+{"sent": 300, "http_errors": 0, "predictions": {"OPERACION_NORMAL": 290, "FALLA_PROBABLE": 10}}
+server feedback: {'n': 54, 'human_ai_agreement': 0.9474, 'n_blind_audit': 38, 'manual_review_class_hint_accuracy': 0.5}

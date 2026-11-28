@@ -1,0 +1,42 @@
+### Simulacro de rollback (copia aislada del repositorio, 2026-11-27T23:02:51-06:00)
+$ python -m mlops.registry show
+vision   champion: 3.0-aug2 (registry v3, sha d9d0cb6d7d75)  eventos: 3
+failure  champion: 2.0-hgb-mono (registry v3, sha 87c0bcc52abd)  eventos: 3
+$ python -m mlops.registry rollback --kind vision --reason 'Simulacro: deriva de iluminación con concordancia 88.9 %'
+ROLLBACK visionq-vision: 3.0-aug2 -> 2.0-aug
+$ python -m mlops.gitops_check   # el estado deseado aún declara 3.0-aug2
+[PASS] vision: sha256 registry ↔ artefacto (bdf9680baae9)
+[PASS] failure: sha256 registry ↔ artefacto (87c0bcc52abd)
+[PASS] production.yaml: umbral de confianza 0.6
+[PASS] production.yaml: vision 3.0-aug2 existe en el registro
+[PASS] production.yaml: failure 2.0-hgb-mono existe en el registro
+[PASS] production.yaml: failure 2.0-hgb-mono == campeón 2.0-hgb-mono
+[PASS] staging.yaml: umbral de confianza 0.6
+[PASS] staging.yaml: vision 3.0-aug2 existe en el registro
+[PASS] staging.yaml: failure 2.0-hgb-mono existe en el registro
+[FAIL] production.yaml: vision 3.0-aug2 == campeón 2.0-aug
+GitOps: INCONSISTENTE (9 ok, 1 errores)
+exit_code=1
+$ (PR de rollback) deploy/environments/production.yaml: tag v3.0.0 -> v2.0.0, vision 3.0-aug2 -> 2.0-aug
+ deploy/environments/production.yaml |   4 +--
+ models/registry.json                |  54 +++++++++++++++++++++---------------
+ models/vision_metrics.json          |  50 +++++++++++++--------------------
+ models/vision_model.joblib          | Bin 11122917 -> 11252282 bytes
+ 4 files changed, 54 insertions(+), 54 deletions(-)
+[PASS] vision: sha256 registry ↔ artefacto (bdf9680baae9)
+[PASS] failure: sha256 registry ↔ artefacto (87c0bcc52abd)
+[PASS] production.yaml: umbral de confianza 0.6
+[PASS] production.yaml: vision 2.0-aug existe en el registro
+[PASS] production.yaml: failure 2.0-hgb-mono existe en el registro
+[PASS] staging.yaml: umbral de confianza 0.6
+[PASS] staging.yaml: vision 3.0-aug2 existe en el registro
+[PASS] staging.yaml: failure 2.0-hgb-mono existe en el registro
+GitOps: consistente (8 ok, 0 errores)
+exit_code=0
+$ pytest -q tests/test_api_functional.py tests/test_model_quality.py
+$ python -c 'VisionService(models/vision_model.joblib)'
+modelo servido tras rollback: 2.0-aug features 1.0.0 sha bdf9680baae9
+vision   champion: 2.0-aug (registry v1, sha bdf9680baae9)  eventos: 4
+failure  champion: 2.0-hgb-mono (registry v3, sha 87c0bcc52abd)  eventos: 3
+$ pytest -q tests/test_api_functional.py tests/test_model_quality.py  (resultado tras rollback)
+14 passed, 1 warning in 2.26s

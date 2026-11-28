@@ -1,0 +1,189 @@
+{
+  "passed": true,
+  "n_checks": 17,
+  "n_failed_critical": 0,
+  "n_warnings": 3,
+  "checks": [
+    {
+      "dataset": "ai4i",
+      "check": "columnas_esperadas",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "faltantes": []
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "tipos_numericos",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "columnas": []
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "sin_nulos",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "nulos": 0
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "udi_unico",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "duplicados": 0
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "tipo_en_LMH",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "valores": [
+          "H",
+          "L",
+          "M"
+        ]
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "rangos_fisicos",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "Air temperature [K]": 0,
+        "Process temperature [K]": 0,
+        "Rotational speed [rpm]": 0,
+        "Torque [Nm]": 0,
+        "Tool wear [min]": 0
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "coherencia_T_proceso>=T_aire",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "filas": 0
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "tasa_positivos_2-5%",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "tasa": 0.0339
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "coherencia_etiqueta_vs_modos",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "falla_sin_modo": 9,
+        "modo_sin_falla": 18,
+        "nota": "inconsistencia documentada del dataset; se conserva la etiqueta global"
+      }
+    },
+    {
+      "dataset": "ai4i",
+      "check": "huella_coincide_con_manifest",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "sha256": "59db4f1d9c34c581",
+        "esperado": "59db4f1d9c34c581"
+      }
+    },
+    {
+      "dataset": "neu_det",
+      "check": "300_imagenes_por_clase",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "crazing": 300,
+        "inclusion": 300,
+        "patches": 300,
+        "pitted_surface": 300,
+        "rolled-in_scale": 300,
+        "scratches": 300
+      }
+    },
+    {
+      "dataset": "neu_det",
+      "check": "holdout_externo_balanceado",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "crazing": 5,
+        "inclusion": 4,
+        "patches": 5,
+        "pitted_surface": 6,
+        "rolled-in_scale": 5,
+        "scratches": 5
+      }
+    },
+    {
+      "dataset": "neu_det",
+      "check": "imagenes_decodificables",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "corruptas": []
+      }
+    },
+    {
+      "dataset": "neu_det",
+      "check": "tamano_200x200",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "(200, 200)": 1800
+      }
+    },
+    {
+      "dataset": "neu_det",
+      "check": "contenido_en_escala_de_grises",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "RGB_gris": 1800
+      }
+    },
+    {
+      "dataset": "neu_det",
+      "check": "sin_duplicados_exactos",
+      "passed": false,
+      "severity": "warning",
+      "detail": {
+        "grupos": 1,
+        "ejemplos": [
+          [
+            "patches_101.jpg",
+            "patches_105.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "dataset": "neu_det",
+      "check": "sin_fuga_entrenamiento_vs_externa",
+      "passed": true,
+      "severity": "ok",
+      "detail": {
+        "pares": [],
+        "nota": "Validation_Images comparte nombres con IMAGES; se verifica por contenido"
+      }
+    }
+  ]
+}

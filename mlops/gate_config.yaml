@@ -1,0 +1,24 @@
+# Compuerta de calidad de VisionQ (Fase III).
+# Cada umbral se justifica en docs/ (pipeline_explicado). Cambiar un umbral es un
+# cambio de política: se hace por Pull Request y lo aprueba el dueño del modelo
+# (ver .github/CODEOWNERS).
+vision:
+  min_test_f1_macro: 0.95          # Fase II: criterio de aceptación del clasificador
+  max_f1_regression: 0.01          # el candidato no puede empeorar más de 1 punto vs. el campeón
+  min_class_recall: 0.90           # paridad entre clases de defecto (ninguna clase desatendida)
+  max_class_recall_gap: 0.10
+  min_external_accuracy: 0.85      # hold-out externo de 30 imágenes (samples/)
+  min_ood_detection_rate: 1.0      # todas las entradas ajenas deben ir a REVISION_MANUAL
+  max_latency_p95_ms: 300          # factor de éxito de la Fase I (< 300 ms por pieza)
+  # Solo en modo full (requiere NEU-DET):
+  min_robust_accuracy: 0.80        # NUEVO en Fase III: ninguna perturbación de captura por debajo de 80 %
+  max_robust_mean_regression: 0.01
+  max_metric_reproduction_diff: 0.005
+failure:
+  min_roc_auc: 0.95
+  min_recall: 0.75
+  max_pr_auc_regression: 0.01
+  max_recall_gap_by_type: 0.15     # Responsible AI: L/M/H con desempeño comparable
+  min_positives_for_group_check: 5
+  max_wear_monotonic_violations: 0
+  max_latency_ms: 100

@@ -1,6 +1,7 @@
 """Servicio de inspección visual: carga del modelo e inferencia."""
 from __future__ import annotations
 
+import hashlib
 import time
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import joblib
 import numpy as np
 from PIL import UnidentifiedImageError
 
-from app.features import FEATURE_VERSION, extract_features, image_quality, load_image_bytes
+from app.features import SUPPORTED_FEATURE_VERSIONS, extract_features, image_quality, load_image_bytes
 
 DEFECT_NAMES_ES = {
     "crazing": "Agrietamiento superficial (crazing)",
@@ -38,15 +39,23 @@ class InvalidImageError(ValueError):
 class VisionService:
     def __init__(self, model_path: Path, confidence_threshold: float):
         bundle = joblib.load(model_path)
-        if bundle["feature_version"] != FEATURE_VERSION:
+        # El modelo declara con qué versión de features se entrenó; el código
+        # soporta varias para permitir rollback a un modelo anterior sin redeploy de código.
+        if bundle["feature_version"] not in SUPPORTED_FEATURE_VERSIONS:
             raise RuntimeError(
-                f"Versión de features incompatible: modelo={bundle['feature_version']} código={FEATURE_VERSION}")
+                f"Versión de features incompatible: modelo={bundle['feature_version']} "
+                f"soportadas={SUPPORTED_FEATURE_VERSIONS}")
+        self.feature_version = bundle["feature_version"]
+        self.model_version = bundle.get("model_version", "2.0-aug")
+        self.sha256 = hashlib.sha256(Path(model_path).read_bytes()).hexdigest()
         self.pipeline = bundle["pipeline"]
         self.ood = bundle["ood"]
         self.ood_threshold = bundle["ood_threshold"]
         self.zmax_threshold = bundle.get("zmax_threshold", float("inf"))
         self.classes = bundle["classes"]
         self.meta = {k: bundle[k] for k in ("trained_at", "feature_version", "metrics")}
+        self.meta.update({"model_version": self.model_version, "sha256": self.sha256[:12],
+                          "mlflow_run_id": bundle.get("mlflow_run_id")})
         self.confidence_threshold = confidence_threshold
 
     def predict_bytes(self, data: bytes, filename: str | None = None) -> dict:
@@ -57,7 +66,7 @@ class VisionService:
             raise InvalidImageError("El archivo no es una imagen válida o está corrupto") from exc
 
         quality = image_quality(gray)
-        feats = extract_features(gray).reshape(1, -1)
+        feats = extract_features(gray, self.feature_version).reshape(1, -1)
         if not np.all(np.isfinite(feats)):
             feats = np.nan_to_num(feats)
 
@@ -93,5 +102,6 @@ class VisionService:
             "out_of_distribution": bool(is_ood),
             "ood_score": round(ood_score, 4),
             "quality": quality,
+            "model_version": self.model_version,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         }

@@ -1,0 +1,24 @@
+$ python training/train_failure.py --algo hgb-mono --mlflow --register --out models/candidates/failure_v2 --run-name train-v2.0-hgb-mono
+2026-11-27T22:50:34-06:00
+Registered model 'visionq-failure' already exists. Creating a new version of this model...
+Created version '3' of model 'visionq-failure'.
+Registrado visionq-failure v3 (alias candidate)
+mlflow_run_id=d2418242ace74490892dd530a4087f52
+{
+  "decision_threshold": 0.84,
+  "test_roc_auc": 0.9835,
+  "test_pr_auc": 0.9012,
+  "test_precision": 0.95,
+  "test_recall": 0.8382,
+  "test_f1": 0.8906
+}
+
+$ python -m mlops.quality_gate --kind failure --candidate models/candidates/failure_v2 --champion models --mlflow
+[PASS] roc_auc                            valor=0.9835  umbral >= 0.95
+[PASS] recall                             valor=0.8382  umbral >= 0.75
+[PASS] sin_regresion_pr_auc               valor={"candidato": 0.9012, "campeon": 0.8748}  umbral caída <= 0.01
+[PASS] brecha_recall_por_tipo_producto    valor={"brecha": 0.0421, "recall": {"L": 0.8421, "M": 0.84, "H": 0.8}, "positivos": {"  umbral <= 0.15
+[PASS] monotonia_desgaste                 valor=0  umbral 0 violaciones
+[PASS] latencia_media                     valor=5.52  umbral <= 100 ms
+COMPUERTA APROBADA: 6/6 chequeos  -> reports/gate/failure_gate.json
+exit_code=0

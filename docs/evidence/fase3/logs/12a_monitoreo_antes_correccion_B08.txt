@@ -1,0 +1,48 @@
+$ python -m mlops.monitor --audit reports/runtime/drift/audit.jsonl --prefix nom- --name nominal
+[OK       ] psi_mean_intensity           valor=0.022  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_dynamic_range            valor=0.0311  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_noise_sigma              valor=0.0205  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_confidence               valor=0.0514  (aviso 0.1 / crítico 0.25)  -> Líder IA
+[OK       ] psi_predicted_class          valor=0.0247  (aviso 0.1 / crítico 0.25)  -> Calidad
+[OK       ] manual_review_rate           valor=0.0  (aviso 0.05 / crítico 0.1)  -> Calidad
+[OK       ] ood_rate                     valor=0.0  (aviso 0.02 / crítico 0.05)  -> MLOps
+[OK       ] latency_p95_ms               valor=34.06  (aviso 200 / crítico 300)  -> TI/OT
+[OK       ] human_ai_agreement           valor=1.0  (aviso 0.95 / crítico 0.9)  -> Calidad
+ESTADO GLOBAL [nominal]: OK  (170 eventos)  -> reports/monitoring/nominal
+exit_code=0
+
+$ python -m mlops.monitor --audit reports/runtime/drift/audit.jsonl --prefix drl- --name deriva_iluminacion
+[CRITICAL ] psi_mean_intensity           valor=0.6503  (aviso 0.1 / crítico 0.25)  -> MLOps
+[CRITICAL ] psi_dynamic_range            valor=1.9053  (aviso 0.1 / crítico 0.25)  -> MLOps
+[CRITICAL ] psi_noise_sigma              valor=1.7635  (aviso 0.1 / crítico 0.25)  -> MLOps
+[CRITICAL ] psi_confidence               valor=0.2789  (aviso 0.1 / crítico 0.25)  -> Líder IA
+[OK       ] psi_predicted_class          valor=0.0936  (aviso 0.1 / crítico 0.25)  -> Calidad
+[CRITICAL ] manual_review_rate           valor=0.1067  (aviso 0.05 / crítico 0.1)  -> Calidad
+[WARNING  ] ood_rate                     valor=0.0333  (aviso 0.02 / crítico 0.05)  -> MLOps
+[OK       ] latency_p95_ms               valor=26.5  (aviso 200 / crítico 300)  -> TI/OT
+[CRITICAL ] human_ai_agreement           valor=0.7059  (aviso 0.95 / crítico 0.9)  -> Calidad
+ESTADO GLOBAL [deriva_iluminacion]: CRITICAL  (184 eventos)  -> reports/monitoring/deriva_iluminacion
+exit_code=2
+
+$ python -m mlops.monitor --audit reports/runtime/drift/audit.jsonl --prefix sen- --name sensores
+[OK       ] psi_air_temperature_k        valor=0.0146  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_process_temperature_k    valor=0.0232  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_rotational_speed_rpm     valor=0.0329  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_torque_nm                valor=0.0175  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_tool_wear_min            valor=0.0245  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] out_of_range_rate            valor=0.0  (aviso 0.02 / crítico 0.05)  -> Mantenimiento
+[OK       ] predicted_failure_rate       valor=0.03  (aviso 0.08 / crítico 0.15)  -> Mantenimiento
+ESTADO GLOBAL [sensores]: OK  (300 eventos)  -> reports/monitoring/sensores
+exit_code=0
+
+$ python -m mlops.monitor --audit reports/runtime/drift/audit.jsonl --prefix sdr- --name deriva_sensores
+[CRITICAL ] psi_air_temperature_k        valor=4.4563  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[CRITICAL ] psi_process_temperature_k    valor=6.4305  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_rotational_speed_rpm     valor=0.0329  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_torque_nm                valor=0.0175  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_tool_wear_min            valor=0.0245  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[CRITICAL ] out_of_range_rate            valor=0.5933  (aviso 0.02 / crítico 0.05)  -> Mantenimiento
+[OK       ] predicted_failure_rate       valor=0.0333  (aviso 0.08 / crítico 0.15)  -> Mantenimiento
+ESTADO GLOBAL [deriva_sensores]: CRITICAL  (300 eventos)  -> reports/monitoring/deriva_sensores
+exit_code=2
+

@@ -3,6 +3,8 @@
 Uso:
     bash training/download_data.sh          # descarga NEU-DET (~260 MB)
     python training/train_vision.py --data-dir data/neu_det/IMAGES
+    # Fase III: seguimiento en MLflow y registro en el Model Registry
+    python training/train_vision.py --mlflow --register --model-version 3.0-aug2 --out models/candidates/vision_v3
 
 Incluye aumento de datos (ruido, desenfoque, rotación, brillo/contraste,
 compresión JPEG y reescalado) para robustez ante variaciones de captura en
@@ -35,11 +37,12 @@ from sklearn.svm import SVC
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from app.features import FEATURE_VERSION, extract_features, load_image_bytes  # noqa: E402
+from app.features import FEATURE_VERSION, extract_features, image_quality, load_image_bytes  # noqa: E402
 
 CLASSES = ["crazing", "inclusion", "patches", "pitted_surface", "rolled-in_scale", "scratches"]
 SEED = 42
-MODEL_VERSION = "2.0-aug"
+MODEL_VERSION = "3.0-aug2"
+CONTRAST_MIN = 0.5  # se sobreescribe con --contrast-min
 
 
 def augment(gray: np.ndarray, rng: np.random.Generator) -> np.ndarray:
@@ -57,7 +60,7 @@ def augment(gray: np.ndarray, rng: np.random.Generator) -> np.ndarray:
         elif op == "bright":
             im = ImageEnhance.Brightness(im).enhance(float(rng.uniform(0.7, 1.35)))
         elif op == "contrast":
-            im = ImageEnhance.Contrast(im).enhance(float(rng.uniform(0.5, 1.3)))
+            im = ImageEnhance.Contrast(im).enhance(float(rng.uniform(CONTRAST_MIN, 1.3)))
         elif op == "scale":
             f = float(rng.uniform(0.45, 0.85))
             w, h = im.size
@@ -90,10 +93,21 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default=str(ROOT / "data/neu_det/IMAGES"))
     ap.add_argument("--out", default=str(ROOT / "models"))
-    args = ap.parse_args()
-
+    # Corrección Fase III: antes se llamaba a parse_args() ANTES de declarar --n-aug,
+    # por lo que `--n-aug 0` fallaba con "unrecognized arguments" (ver docs/BITACORA.md, B-03).
     ap.add_argument("--n-aug", type=int, default=4, help="copias aumentadas por imagen (0 = sin aumento)")
+    ap.add_argument("--feature-version", default=FEATURE_VERSION, help="1.0.0 (v2) o 1.1.0 (v3)")
+    ap.add_argument("--contrast-min", type=float, default=0.3, help="factor mínimo del aumento de contraste (v2: 0.5)")
+    ap.add_argument("--ood-trees", type=int, default=100, help="árboles del IsolationForest (v2 usaba 200)")
+    ap.add_argument("--no-grid", action="store_true", help="omite la búsqueda de hiperparámetros (C=3, gamma=scale)")
+    ap.add_argument("--model-version", default=MODEL_VERSION)
+    ap.add_argument("--mlflow", action="store_true", help="registra el run en MLflow")
+    ap.add_argument("--register", action="store_true", help="registra el modelo en el Model Registry (alias 'candidate')")
+    ap.add_argument("--run-name", default=None)
     args = ap.parse_args()
+    global CONTRAST_MIN
+    CONTRAST_MIN = args.contrast_min
+    fv = args.feature_version
     rng = np.random.default_rng(SEED)
 
     files = sorted(p for p in Path(args.data_dir).iterdir() if p.suffix.lower() in {".jpg", ".bmp", ".png"})
@@ -107,11 +121,11 @@ def main() -> None:
         gray = load_image_bytes(p.read_bytes())
         lab = label_from_name(p.name)
         for k in range(1 + args.n_aug):
-            X_tr.append(extract_features(gray if k == 0 else augment(gray, rng)))
+            X_tr.append(extract_features(gray if k == 0 else augment(gray, rng), fv))
             y_tr.append(lab)
             g_tr.append(gid)
     X_tr, y_tr, g_tr = np.stack(X_tr), np.array(y_tr), np.array(g_tr)
-    X_te = np.stack([extract_features(load_image_bytes(p.read_bytes())) for p in f_te])
+    X_te = np.stack([extract_features(load_image_bytes(p.read_bytes()), fv) for p in f_te])
     y_te = np.array([label_from_name(p.name) for p in f_te])
     print(f"Entrenamiento: {X_tr.shape} ({len(f_tr)} originales + aumentos); prueba: {X_te.shape}; "
           f"{time.time() - t0:.1f}s")
@@ -119,7 +133,9 @@ def main() -> None:
     pipe = Pipeline([("scaler", StandardScaler()),
                      ("clf", CalibratedClassifierCV(SVC(kernel="rbf", random_state=SEED),
                                                     method="sigmoid", ensemble=False))])
-    grid = GridSearchCV(pipe, {"clf__estimator__C": [3, 10, 30], "clf__estimator__gamma": ["scale", 0.001]},
+    param_grid = ({"clf__estimator__C": [3], "clf__estimator__gamma": ["scale"]} if args.no_grid else
+                  {"clf__estimator__C": [3, 10, 30], "clf__estimator__gamma": ["scale", 0.001]})
+    grid = GridSearchCV(pipe, param_grid,
                         cv=StratifiedGroupKFold(5, shuffle=True, random_state=SEED),
                         scoring="f1_macro", n_jobs=-1)
     grid.fit(X_tr, y_tr, groups=g_tr)
@@ -133,7 +149,7 @@ def main() -> None:
 
     # Detector fuera de distribución sobre el espacio escalado
     scaler = model.named_steps["scaler"]
-    iso = IsolationForest(n_estimators=200, contamination="auto", random_state=SEED)
+    iso = IsolationForest(n_estimators=args.ood_trees, contamination="auto", random_state=SEED)
     iso.fit(scaler.transform(X_tr))
     tr_scores = iso.score_samples(scaler.transform(X_tr))  # incluye aumentos: capturas degradadas plausibles
     ood_threshold = float(np.percentile(tr_scores, 0.5))  # 99.5 % de entrenamiento queda "dentro"
@@ -146,10 +162,11 @@ def main() -> None:
 
     metrics = {
         "dataset": "NEU-DET (Song & Yan, 2013) - 6 clases, 200x200",
-        "model_version": MODEL_VERSION, "n_augmented_per_image": args.n_aug,
+        "model_version": args.model_version, "n_augmented_per_image": args.n_aug,
+        "contrast_min": args.contrast_min, "ood_trees": args.ood_trees,
         "n_images": int(len(files)), "n_train_original": int(len(f_tr)),
         "n_train_with_aug": int(len(y_tr)), "n_test": int(len(y_te)),
-        "feature_version": FEATURE_VERSION, "n_features": int(X_tr.shape[1]),
+        "feature_version": fv, "n_features": int(X_tr.shape[1]),
         "best_params": grid.best_params_, "cv_f1_macro": round(float(grid.best_score_), 4),
         "test_accuracy": round(float(accuracy_score(y_te, y_pred)), 4),
         "test_f1_macro": round(float(f1_score(y_te, y_pred, average="macro")), 4),
@@ -161,16 +178,70 @@ def main() -> None:
         "test_files": [p.name for p in f_te],
     }
 
+    # Perfil de referencia para el monitoreo de deriva (Fase III): distribución de
+    # clases predichas, confianza y estadísticos de captura sobre el conjunto de prueba.
+    q_te = [image_quality(load_image_bytes(p.read_bytes())) for p in f_te]
+    reference = {
+        "model_version": args.model_version, "n": int(len(y_te)),
+        "predicted_class_dist": {c: round(float(np.mean(y_pred == c)), 4) for c in model.classes_},
+        "confidence": [round(float(x), 4) for x in proba.max(axis=1)],
+        "mean_intensity": [q["mean_intensity"] for q in q_te],
+        "std_intensity": [q["std_intensity"] for q in q_te],
+        "dynamic_range": [q["dynamic_range"] for q in q_te],
+        "noise_sigma": [q["noise_sigma"] for q in q_te],
+    }
+
+    from mlops.tracking import dataset_fingerprint, git_info, sha256_file, write_json
+    lineage = {**git_info(), "data_fingerprint": dataset_fingerprint(files)}
+
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    run_id = None
+    mlf = None
+    if args.mlflow:
+        from mlops.tracking import setup_mlflow
+        mlf = setup_mlflow("visionq-vision")
+        mlf.start_run(run_name=args.run_name or f"train-{args.model_version}")
+        run_id = mlf.active_run().info.run_id
+    bundle_path = out / "vision_model.joblib"
     joblib.dump({"pipeline": model, "ood": iso, "ood_threshold": ood_threshold,
-                 "zmax_threshold": zmax_threshold, "classes": list(model.classes_), "feature_version": FEATURE_VERSION,
-                 "model_version": MODEL_VERSION,
+                 "zmax_threshold": zmax_threshold, "classes": list(model.classes_), "feature_version": fv,
+                 "model_version": args.model_version, "mlflow_run_id": run_id, "lineage": lineage,
                  "trained_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
                  "metrics": {k: metrics[k] for k in ("test_accuracy", "test_f1_macro", "cv_f1_macro")}},
-                out / "vision_model.joblib", compress=3)
-    (out / "vision_metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False))
+                bundle_path, compress=3)
+    metrics["sha256"] = sha256_file(bundle_path)
+    metrics["lineage"] = lineage
+    metrics["train_seconds"] = round(time.time() - t0, 1)
+    write_json(out / "vision_metrics.json", metrics)
+    write_json(out / "vision_reference_profile.json", reference)
+
+    if mlf is not None:
+        mlf.log_params({"model_version": args.model_version, "feature_version": fv, "n_aug": args.n_aug,
+                        "contrast_min": args.contrast_min, "ood_trees": args.ood_trees, "grid": not args.no_grid,
+                        "C": grid.best_params_["clf__estimator__C"], "gamma": grid.best_params_["clf__estimator__gamma"],
+                        "n_features": int(X_tr.shape[1]), "seed": SEED})
+        mlf.log_metrics({"cv_f1_macro": metrics["cv_f1_macro"], "test_accuracy": metrics["test_accuracy"],
+                         "test_f1_macro": metrics["test_f1_macro"], "mean_confidence_test": metrics["mean_confidence_test"],
+                         "min_class_recall": min(v["recall"] for v in metrics["per_class"].values()),
+                         "train_seconds": metrics["train_seconds"]})
+        mlf.set_tags({**{k: str(v) for k, v in lineage.items()}, "sha256": metrics["sha256"][:12], "stage": "train"})
+        mlf.log_artifact(str(out / "vision_metrics.json"))
+        mlf.log_artifact(str(out / "vision_reference_profile.json"))
+        from mlops.pyfunc_models import log_bundle
+        from mlops.tracking import VISION_MODEL_NAME
+        info = log_bundle("vision", bundle_path, VISION_MODEL_NAME if args.register else None)
+        if args.register and info.registered_model_version:
+            from mlflow import MlflowClient
+            c = MlflowClient()
+            v = str(info.registered_model_version)
+            c.set_registered_model_alias(VISION_MODEL_NAME, "candidate", v)
+            c.set_model_version_tag(VISION_MODEL_NAME, v, "model_version", args.model_version)
+            c.set_model_version_tag(VISION_MODEL_NAME, v, "sha256", metrics["sha256"][:12])
+            print(f"Registrado {VISION_MODEL_NAME} v{v} (alias candidate)")
+        mlf.end_run()
     print(json.dumps({k: metrics[k] for k in ("test_accuracy", "test_f1_macro", "cv_f1_macro")}, indent=2))
+    print(f"mlflow_run_id={run_id}")
 
 
 if __name__ == "__main__":

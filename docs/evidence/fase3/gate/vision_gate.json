@@ -1,0 +1,184 @@
+{
+  "kind": "vision",
+  "passed": true,
+  "failed_checks": [],
+  "git_commit": "de0399661e4991cb0e7fe93bcfcb7d55a05416be",
+  "git_branch": "fase3-mlops",
+  "git_dirty": false,
+  "candidate": {
+    "model_version": "3.0-aug2",
+    "feature_version": "1.0.0",
+    "sha256": "d9d0cb6d7d75",
+    "external_30": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "manual_review_rate": 0.0,
+      "accuracy_on_auto": 0.9667,
+      "ood_rate": 0.0,
+      "mean_confidence": 0.8583,
+      "recall_per_class": {
+        "crazing": 1.0,
+        "inclusion": 1.0,
+        "patches": 1.0,
+        "pitted_surface": 0.8333,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      }
+    },
+    "ood_suite": {
+      "Ruido uniforme": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "RUIDO_EXCESIVO"
+        ],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "Ruido gaussiano puro": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.8575
+      },
+      "Tablero de ajedrez": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7577
+      },
+      "Gradiente lineal": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7582
+      },
+      "Imagen negra": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_SUBEXPUESTA",
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "pitted_surface",
+        "confidence": 0.7447
+      },
+      "Imagen blanca": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_SOBREEXPUESTA",
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "pitted_surface",
+        "confidence": 0.7483
+      },
+      "Gris uniforme": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "pitted_surface",
+        "confidence": 0.7473
+      },
+      "Círculos concéntricos": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "Franjas horizontales": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "Texto/rejilla fina": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "E-15 Ruido RGB 1200x900": {
+        "decision": "REVISION_MANUAL",
+        "ood": false,
+        "flags": [
+          "RUIDO_EXCESIVO"
+        ],
+        "class": "rolled-in_scale",
+        "confidence": 0.8301
+      }
+    },
+    "ood_detection_rate": 1.0,
+    "latency_ms": {
+      "p50": 22.89,
+      "p95": 28.25,
+      "mean": 23.65
+    }
+  },
+  "champion": null,
+  "checks": [
+    {
+      "check": "f1_macro_prueba",
+      "passed": true,
+      "value": 0.9717,
+      "threshold": ">= 0.95",
+      "why": "Desempeño nominal mínimo del clasificador"
+    },
+    {
+      "check": "recall_minimo_por_clase",
+      "passed": true,
+      "value": 0.9153,
+      "threshold": ">= 0.9",
+      "why": "Paridad: ningún tipo de defecto desatendido"
+    },
+    {
+      "check": "brecha_recall_entre_clases",
+      "passed": true,
+      "value": 0.0847,
+      "threshold": "<= 0.1",
+      "why": "Responsible AI: desempeño homogéneo entre clases"
+    },
+    {
+      "check": "exactitud_holdout_externo",
+      "passed": true,
+      "value": 0.9667,
+      "threshold": ">= 0.85",
+      "why": "Generalización a imágenes no vistas"
+    },
+    {
+      "check": "deteccion_entradas_ajenas",
+      "passed": true,
+      "value": 1.0,
+      "threshold": ">= 1.0",
+      "why": "Humano en el ciclo ante entradas fuera de dominio (incluye caso E-15)"
+    },
+    {
+      "check": "latencia_p95",
+      "passed": true,
+      "value": 28.25,
+      "threshold": "<= 300 ms",
+      "why": "Tiempo de ciclo de la línea (Fase I)"
+    }
+  ],
+  "mode": "ci",
+  "config": {
+    "min_test_f1_macro": 0.95,
+    "max_f1_regression": 0.01,
+    "min_class_recall": 0.9,
+    "max_class_recall_gap": 0.1,
+    "min_external_accuracy": 0.85,
+    "min_ood_detection_rate": 1.0,
+    "max_latency_p95_ms": 300,
+    "min_robust_accuracy": 0.8,
+    "max_robust_mean_regression": 0.01,
+    "max_metric_reproduction_diff": 0.005
+  }
+}

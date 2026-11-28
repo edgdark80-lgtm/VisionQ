@@ -1,0 +1,18 @@
+[PASS] ai4i     columnas_esperadas                     {"faltantes": []}
+[PASS] ai4i     tipos_numericos                        {"columnas": []}
+[PASS] ai4i     sin_nulos                              {"nulos": 0}
+[PASS] ai4i     udi_unico                              {"duplicados": 0}
+[PASS] ai4i     tipo_en_LMH                            {"valores": ["H", "L", "M"]}
+[PASS] ai4i     rangos_fisicos                         {"Air temperature [K]": 0, "Process temperature [K]": 0, "Rotational speed [rpm]": 0, "Tor
+[PASS] ai4i     coherencia_T_proceso>=T_aire           {"filas": 0}
+[PASS] ai4i     tasa_positivos_2-5%                    {"tasa": 0.0339}
+[WARN] ai4i     coherencia_etiqueta_vs_modos           {"falla_sin_modo": 9, "modo_sin_falla": 18, "nota": "inconsistencia documentada del datase
+[PASS] ai4i     huella_coincide_con_manifest           {"sha256": "59db4f1d9c34c581", "esperado": "59db4f1d9c34c581"}
+[PASS] neu_det  300_imagenes_por_clase                 {"crazing": 300, "inclusion": 300, "patches": 300, "pitted_surface": 300, "rolled-in_scale
+[WARN] neu_det  holdout_externo_balanceado             {"crazing": 5, "inclusion": 4, "patches": 5, "pitted_surface": 6, "rolled-in_scale": 5, "s
+[PASS] neu_det  imagenes_decodificables                {"corruptas": []}
+[PASS] neu_det  tamano_200x200                         {"(200, 200)": 1800}
+[PASS] neu_det  contenido_en_escala_de_grises          {"RGB_gris": 1800}
+[WARN] neu_det  sin_duplicados_exactos                 {"grupos": 1, "ejemplos": [["patches_101.jpg", "patches_105.jpg"]]}
+[PASS] neu_det  sin_fuga_entrenamiento_vs_externa      {"pares": [], "nota": "Validation_Images comparte nombres con IMAGES; se verifica por cont
+Resultado: APROBADO (17 chequeos, 0 críticos fallidos, 3 advertencias)

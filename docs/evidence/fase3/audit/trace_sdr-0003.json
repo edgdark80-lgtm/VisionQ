@@ -1,0 +1,78 @@
+{
+  "request_id": "sdr-0003",
+  "inference": {
+    "ts": "2026-11-28T04:56:08Z",
+    "event": "failure_prediction",
+    "request_id": "sdr-0003",
+    "model_name": "visionq-failure",
+    "model_version": "2.0-hgb-mono",
+    "model_sha256": "87c0bcc52abd",
+    "inputs": {
+      "type": "L",
+      "air_temperature_k": 305.3,
+      "process_temperature_k": 314.9,
+      "rotational_speed_rpm": 1760.0,
+      "torque_nm": 23.9,
+      "tool_wear_min": 76.0
+    },
+    "failure_probability": 0.0,
+    "threshold": 0.84,
+    "prediction": "OPERACION_NORMAL",
+    "risk_level": "BAJO",
+    "out_of_training_range": [
+      "air_temperature_k",
+      "process_temperature_k"
+    ],
+    "latency_ms": 5.467
+  },
+  "human_feedback": [],
+  "model_registry_entry": {
+    "registry_version": 3,
+    "model_version": "2.0-hgb-mono",
+    "mlflow_run_id": "d2418242ace74490892dd530a4087f52",
+    "sha256": "87c0bcc52abddb6de89c5620a6feb4deecd3d9cada3c570566e38e1ab876da71",
+    "metrics": {
+      "test_roc_auc": 0.9835,
+      "test_pr_auc": 0.9012,
+      "test_precision": 0.95,
+      "test_recall": 0.8382,
+      "test_f1": 0.8906
+    },
+    "gate_report": "reports/gate/failure_gate.json",
+    "promoted_at": "2026-11-27T22:51:10",
+    "approved_by": "Rene (dueño del modelo)",
+    "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+    "git_branch": "fase3-mlops",
+    "git_dirty": true,
+    "event": "promote"
+  },
+  "mlflow_run": {
+    "run_id": "d2418242ace74490892dd530a4087f52",
+    "run_name": "train-v2.0-hgb-mono",
+    "params": {
+      "model_version": "2.0-hgb-mono",
+      "algo": "hgb-mono",
+      "threshold": "0.84",
+      "seed": "42",
+      "class_weight": "balanced",
+      "learning_rate": "0.05",
+      "max_iter": "400",
+      "min_samples_leaf": "20",
+      "monotonic_cst": "[0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]"
+    },
+    "metrics": {
+      "test_roc_auc": 0.9835,
+      "test_pr_auc": 0.9012,
+      "test_precision": 0.95,
+      "test_recall": 0.8382,
+      "test_f1": 0.8906,
+      "recall_type_L": 0.8421,
+      "recall_type_M": 0.84,
+      "recall_type_H": 0.8
+    },
+    "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+    "data_fingerprint": "043ea9b81a351de6",
+    "sha256_tag": "87c0bcc52abd"
+  },
+  "sha256_match": true
+}

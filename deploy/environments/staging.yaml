@@ -1,0 +1,23 @@
+# Estado deseado del entorno «staging» (GitOps). Este archivo es la fuente de verdad:
+# el workflow CD despliega exactamente esta etiqueta de imagen. Desplegar, promover o
+# hacer rollback = abrir un PR que cambie «tag» (y, si aplica, los modelos declarados).
+environment: staging
+image: ghcr.io/edgdark80-lgtm/visionq
+tag: v3.0.0
+models:
+  vision:
+    version: 3.0-aug2
+    sha256: d9d0cb6d7d75
+  failure:
+    version: 2.0-hgb-mono
+    sha256: 87c0bcc52abd
+config:
+  VISIONQ_ENVIRONMENT: staging
+  VISIONQ_CONFIDENCE_THRESHOLD: "0.60"
+  VISIONQ_LOG_LEVEL: INFO
+  VISIONQ_AUDIT_LOG_PATH: /var/log/visionq/audit.jsonl
+resources:
+  cpu: "1"
+  memory: 1Gi
+  min_instances: 0
+  max_instances: 1

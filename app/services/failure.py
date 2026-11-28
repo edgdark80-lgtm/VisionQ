@@ -1,6 +1,7 @@
 """Servicio de predicción de fallas de máquina (AI4I 2020)."""
 from __future__ import annotations
 
+import hashlib
 import time
 from pathlib import Path
 
@@ -18,8 +19,11 @@ class FailureService:
         self.model.n_jobs = 1
         self.threshold = float(threshold_override if threshold_override is not None else bundle["threshold"])
         self.ranges = bundle["training_ranges"]
+        self.model_version = bundle.get("model_version", "1.0-rf")
+        self.sha256 = hashlib.sha256(Path(model_path).read_bytes()).hexdigest()
         self.meta = {"trained_at": bundle["trained_at"], "metrics": bundle["metrics"],
-                     "threshold": self.threshold}
+                     "threshold": self.threshold, "model_version": self.model_version,
+                     "sha256": self.sha256[:12], "mlflow_run_id": bundle.get("mlflow_run_id")}
 
     def _risk_level(self, p: float) -> str:
         if p >= self.threshold:
@@ -54,6 +58,7 @@ class FailureService:
                 "recommended_action": self._action(level),
                 "risk_indicators": risk_indicators(row),
                 "out_of_training_range": oor,
+                "model_version": self.model_version,
                 "latency_ms": round(elapsed, 3),
             })
         return out

@@ -1,0 +1,832 @@
+{
+  "kind": "vision",
+  "passed": true,
+  "failed_checks": [],
+  "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+  "git_branch": "fase3-mlops",
+  "git_dirty": true,
+  "candidate": {
+    "model_version": "3.0-aug2",
+    "feature_version": "1.0.0",
+    "sha256": "d9d0cb6d7d75",
+    "external_30": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "manual_review_rate": 0.0,
+      "accuracy_on_auto": 0.9667,
+      "ood_rate": 0.0,
+      "mean_confidence": 0.8583,
+      "recall_per_class": {
+        "crazing": 1.0,
+        "inclusion": 1.0,
+        "patches": 1.0,
+        "pitted_surface": 0.8333,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      }
+    },
+    "ood_suite": {
+      "Ruido uniforme": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "RUIDO_EXCESIVO"
+        ],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "Ruido gaussiano puro": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.8575
+      },
+      "Tablero de ajedrez": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7577
+      },
+      "Gradiente lineal": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7582
+      },
+      "Imagen negra": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_SUBEXPUESTA",
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "pitted_surface",
+        "confidence": 0.7447
+      },
+      "Imagen blanca": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_SOBREEXPUESTA",
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "pitted_surface",
+        "confidence": 0.7483
+      },
+      "Gris uniforme": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "pitted_surface",
+        "confidence": 0.7473
+      },
+      "Círculos concéntricos": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "Franjas horizontales": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "Texto/rejilla fina": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7576
+      },
+      "E-15 Ruido RGB 1200x900": {
+        "decision": "REVISION_MANUAL",
+        "ood": false,
+        "flags": [
+          "RUIDO_EXCESIVO"
+        ],
+        "class": "rolled-in_scale",
+        "confidence": 0.8301
+      }
+    },
+    "ood_detection_rate": 1.0,
+    "latency_ms": {
+      "p50": 22.24,
+      "p95": 22.8,
+      "mean": 22.2
+    },
+    "clean_test": {
+      "n": 354,
+      "accuracy": 0.9718,
+      "manual_review_rate": 0.0056,
+      "accuracy_on_auto": 0.9716,
+      "ood_rate": 0.0,
+      "mean_confidence": 0.8561,
+      "recall_per_class": {
+        "crazing": 1.0,
+        "inclusion": 0.9153,
+        "patches": 1.0,
+        "pitted_surface": 0.9661,
+        "rolled-in_scale": 1.0,
+        "scratches": 0.9492
+      }
+    },
+    "perturbations": {
+      "Ruido gaussiano σ=5": {
+        "n": 354,
+        "accuracy": 0.952,
+        "manual_review_rate": 0.0056,
+        "accuracy_on_auto": 0.9545,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.8548,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.8475,
+          "patches": 0.9831,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Ruido gaussiano σ=15": {
+        "n": 354,
+        "accuracy": 0.9407,
+        "manual_review_rate": 0.0113,
+        "accuracy_on_auto": 0.9457,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.858,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.8475,
+          "patches": 0.9831,
+          "pitted_surface": 0.8814,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9322
+        }
+      },
+      "Ruido gaussiano σ=30": {
+        "n": 354,
+        "accuracy": 0.8418,
+        "manual_review_rate": 0.0198,
+        "accuracy_on_auto": 0.8473,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.857,
+        "recall_per_class": {
+          "crazing": 0.8475,
+          "inclusion": 0.7458,
+          "patches": 0.9831,
+          "pitted_surface": 0.7119,
+          "rolled-in_scale": 0.9322,
+          "scratches": 0.8305
+        }
+      },
+      "Desenfoque r=1": {
+        "n": 354,
+        "accuracy": 0.9661,
+        "manual_review_rate": 0.0113,
+        "accuracy_on_auto": 0.9686,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8527,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.9322,
+          "patches": 0.9661,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Desenfoque r=2.5": {
+        "n": 354,
+        "accuracy": 0.9153,
+        "manual_review_rate": 0.048,
+        "accuracy_on_auto": 0.9169,
+        "ood_rate": 0.0311,
+        "mean_confidence": 0.8346,
+        "recall_per_class": {
+          "crazing": 0.8475,
+          "inclusion": 0.9153,
+          "patches": 0.9831,
+          "pitted_surface": 0.7966,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Brillo +30 %": {
+        "n": 354,
+        "accuracy": 0.8842,
+        "manual_review_rate": 0.0904,
+        "accuracy_on_auto": 0.9441,
+        "ood_rate": 0.0565,
+        "mean_confidence": 0.827,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.8305,
+          "patches": 0.9661,
+          "pitted_surface": 0.6271,
+          "rolled-in_scale": 0.9492,
+          "scratches": 0.9492
+        }
+      },
+      "Brillo −30 %": {
+        "n": 354,
+        "accuracy": 0.9435,
+        "manual_review_rate": 0.0028,
+        "accuracy_on_auto": 0.9462,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.8505,
+        "recall_per_class": {
+          "crazing": 0.9492,
+          "inclusion": 0.9492,
+          "patches": 0.9831,
+          "pitted_surface": 0.8305,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Contraste −50 %": {
+        "n": 354,
+        "accuracy": 0.8644,
+        "manual_review_rate": 0.0198,
+        "accuracy_on_auto": 0.8617,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.8418,
+        "recall_per_class": {
+          "crazing": 0.5932,
+          "inclusion": 0.9661,
+          "patches": 0.7797,
+          "pitted_surface": 0.9153,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9322
+        }
+      },
+      "Rotación 90°": {
+        "n": 354,
+        "accuracy": 0.8955,
+        "manual_review_rate": 0.0282,
+        "accuracy_on_auto": 0.8983,
+        "ood_rate": 0.0141,
+        "mean_confidence": 0.8489,
+        "recall_per_class": {
+          "crazing": 0.9661,
+          "inclusion": 0.8475,
+          "patches": 1.0,
+          "pitted_surface": 0.8475,
+          "rolled-in_scale": 0.7627,
+          "scratches": 0.9492
+        }
+      },
+      "Rotación 180°": {
+        "n": 354,
+        "accuracy": 0.9576,
+        "manual_review_rate": 0.0085,
+        "accuracy_on_auto": 0.9573,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8519,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.9322,
+          "patches": 0.9831,
+          "pitted_surface": 0.8983,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Espejo horizontal": {
+        "n": 354,
+        "accuracy": 0.9605,
+        "manual_review_rate": 0.0141,
+        "accuracy_on_auto": 0.9599,
+        "ood_rate": 0.0056,
+        "mean_confidence": 0.85,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.9153,
+          "patches": 1.0,
+          "pitted_surface": 0.9153,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Reescalado 50 %": {
+        "n": 354,
+        "accuracy": 0.9605,
+        "manual_review_rate": 0.0198,
+        "accuracy_on_auto": 0.9654,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8487,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.9153,
+          "patches": 0.9492,
+          "pitted_surface": 0.9661,
+          "rolled-in_scale": 0.9831,
+          "scratches": 0.9492
+        }
+      },
+      "Recorte central 70 %": {
+        "n": 354,
+        "accuracy": 0.952,
+        "manual_review_rate": 0.0169,
+        "accuracy_on_auto": 0.954,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8517,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.9153,
+          "patches": 0.9322,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 0.9831,
+          "scratches": 0.9322
+        }
+      },
+      "JPEG calidad 20": {
+        "n": 354,
+        "accuracy": 0.9661,
+        "manual_review_rate": 0.0311,
+        "accuracy_on_auto": 0.9679,
+        "ood_rate": 0.0254,
+        "mean_confidence": 0.8499,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.8983,
+          "patches": 0.9831,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9661
+        }
+      }
+    },
+    "robustness": {
+      "min_accuracy": 0.8418,
+      "mean_accuracy": 0.9286,
+      "worst_case": "Ruido gaussiano σ=30"
+    }
+  },
+  "champion": {
+    "model_version": "2.0-aug",
+    "feature_version": "1.0.0",
+    "sha256": "bdf9680baae9",
+    "external_30": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "manual_review_rate": 0.0,
+      "accuracy_on_auto": 0.9667,
+      "ood_rate": 0.0,
+      "mean_confidence": 0.8681,
+      "recall_per_class": {
+        "crazing": 1.0,
+        "inclusion": 1.0,
+        "patches": 1.0,
+        "pitted_surface": 0.8333,
+        "rolled-in_scale": 1.0,
+        "scratches": 1.0
+      }
+    },
+    "ood_suite": {
+      "Ruido uniforme": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "RUIDO_EXCESIVO"
+        ],
+        "class": "scratches",
+        "confidence": 0.7895
+      },
+      "Ruido gaussiano puro": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.8734
+      },
+      "Tablero de ajedrez": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7895
+      },
+      "Gradiente lineal": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7901
+      },
+      "Imagen negra": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_SUBEXPUESTA",
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "scratches",
+        "confidence": 0.7897
+      },
+      "Imagen blanca": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_SOBREEXPUESTA",
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "scratches",
+        "confidence": 0.7898
+      },
+      "Gris uniforme": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [
+          "IMAGEN_UNIFORME_SIN_TEXTURA"
+        ],
+        "class": "scratches",
+        "confidence": 0.7898
+      },
+      "Círculos concéntricos": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7895
+      },
+      "Franjas horizontales": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7895
+      },
+      "Texto/rejilla fina": {
+        "decision": "REVISION_MANUAL",
+        "ood": true,
+        "flags": [],
+        "class": "scratches",
+        "confidence": 0.7895
+      },
+      "E-15 Ruido RGB 1200x900": {
+        "decision": "REVISION_MANUAL",
+        "ood": false,
+        "flags": [
+          "RUIDO_EXCESIVO"
+        ],
+        "class": "rolled-in_scale",
+        "confidence": 0.8446
+      }
+    },
+    "ood_detection_rate": 1.0,
+    "latency_ms": {
+      "p50": 26.8,
+      "p95": 27.62,
+      "mean": 26.91
+    },
+    "clean_test": {
+      "n": 354,
+      "accuracy": 0.9774,
+      "manual_review_rate": 0.0056,
+      "accuracy_on_auto": 0.9773,
+      "ood_rate": 0.0,
+      "mean_confidence": 0.8733,
+      "recall_per_class": {
+        "crazing": 1.0,
+        "inclusion": 0.9322,
+        "patches": 1.0,
+        "pitted_surface": 0.9831,
+        "rolled-in_scale": 1.0,
+        "scratches": 0.9492
+      }
+    },
+    "perturbations": {
+      "Ruido gaussiano σ=5": {
+        "n": 354,
+        "accuracy": 0.9605,
+        "manual_review_rate": 0.0028,
+        "accuracy_on_auto": 0.9603,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.8755,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.8644,
+          "patches": 0.9831,
+          "pitted_surface": 0.9661,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Ruido gaussiano σ=15": {
+        "n": 354,
+        "accuracy": 0.9463,
+        "manual_review_rate": 0.0113,
+        "accuracy_on_auto": 0.9514,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.8792,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.8475,
+          "patches": 0.9831,
+          "pitted_surface": 0.9153,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9322
+        }
+      },
+      "Ruido gaussiano σ=30": {
+        "n": 354,
+        "accuracy": 0.839,
+        "manual_review_rate": 0.0169,
+        "accuracy_on_auto": 0.8506,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.8734,
+        "recall_per_class": {
+          "crazing": 0.8475,
+          "inclusion": 0.7458,
+          "patches": 0.9661,
+          "pitted_surface": 0.678,
+          "rolled-in_scale": 0.9492,
+          "scratches": 0.8475
+        }
+      },
+      "Desenfoque r=1": {
+        "n": 354,
+        "accuracy": 0.9605,
+        "manual_review_rate": 0.0085,
+        "accuracy_on_auto": 0.9601,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8713,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.9153,
+          "patches": 0.9492,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Desenfoque r=2.5": {
+        "n": 354,
+        "accuracy": 0.9237,
+        "manual_review_rate": 0.0452,
+        "accuracy_on_auto": 0.929,
+        "ood_rate": 0.0311,
+        "mean_confidence": 0.8614,
+        "recall_per_class": {
+          "crazing": 0.8475,
+          "inclusion": 0.9322,
+          "patches": 0.9831,
+          "pitted_surface": 0.8305,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Brillo +30 %": {
+        "n": 354,
+        "accuracy": 0.8842,
+        "manual_review_rate": 0.0932,
+        "accuracy_on_auto": 0.947,
+        "ood_rate": 0.0621,
+        "mean_confidence": 0.8496,
+        "recall_per_class": {
+          "crazing": 0.9492,
+          "inclusion": 0.8644,
+          "patches": 0.9661,
+          "pitted_surface": 0.6271,
+          "rolled-in_scale": 0.9492,
+          "scratches": 0.9492
+        }
+      },
+      "Brillo −30 %": {
+        "n": 354,
+        "accuracy": 0.952,
+        "manual_review_rate": 0.0028,
+        "accuracy_on_auto": 0.9547,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.8672,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.9661,
+          "patches": 0.9831,
+          "pitted_surface": 0.8305,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Contraste −50 %": {
+        "n": 354,
+        "accuracy": 0.7825,
+        "manual_review_rate": 0.0226,
+        "accuracy_on_auto": 0.7861,
+        "ood_rate": 0.0,
+        "mean_confidence": 0.853,
+        "recall_per_class": {
+          "crazing": 0.3051,
+          "inclusion": 0.9661,
+          "patches": 0.5932,
+          "pitted_surface": 0.8983,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9322
+        }
+      },
+      "Rotación 90°": {
+        "n": 354,
+        "accuracy": 0.9096,
+        "manual_review_rate": 0.0169,
+        "accuracy_on_auto": 0.908,
+        "ood_rate": 0.0085,
+        "mean_confidence": 0.873,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.8475,
+          "patches": 0.9831,
+          "pitted_surface": 0.8644,
+          "rolled-in_scale": 0.8305,
+          "scratches": 0.9492
+        }
+      },
+      "Rotación 180°": {
+        "n": 354,
+        "accuracy": 0.9548,
+        "manual_review_rate": 0.0113,
+        "accuracy_on_auto": 0.9571,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8692,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.9322,
+          "patches": 0.9661,
+          "pitted_surface": 0.8983,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Espejo horizontal": {
+        "n": 354,
+        "accuracy": 0.9689,
+        "manual_review_rate": 0.0113,
+        "accuracy_on_auto": 0.9686,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8684,
+        "recall_per_class": {
+          "crazing": 0.9831,
+          "inclusion": 0.9322,
+          "patches": 1.0,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9492
+        }
+      },
+      "Reescalado 50 %": {
+        "n": 354,
+        "accuracy": 0.9633,
+        "manual_review_rate": 0.0169,
+        "accuracy_on_auto": 0.9655,
+        "ood_rate": 0.0056,
+        "mean_confidence": 0.8703,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.9153,
+          "patches": 0.9661,
+          "pitted_surface": 0.9661,
+          "rolled-in_scale": 0.9831,
+          "scratches": 0.9492
+        }
+      },
+      "Recorte central 70 %": {
+        "n": 354,
+        "accuracy": 0.9605,
+        "manual_review_rate": 0.0169,
+        "accuracy_on_auto": 0.9626,
+        "ood_rate": 0.0028,
+        "mean_confidence": 0.8694,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.9322,
+          "patches": 0.9661,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 0.9831,
+          "scratches": 0.9322
+        }
+      },
+      "JPEG calidad 20": {
+        "n": 354,
+        "accuracy": 0.9661,
+        "manual_review_rate": 0.0198,
+        "accuracy_on_auto": 0.9654,
+        "ood_rate": 0.0169,
+        "mean_confidence": 0.8682,
+        "recall_per_class": {
+          "crazing": 1.0,
+          "inclusion": 0.8983,
+          "patches": 0.9831,
+          "pitted_surface": 0.9492,
+          "rolled-in_scale": 1.0,
+          "scratches": 0.9661
+        }
+      }
+    },
+    "robustness": {
+      "min_accuracy": 0.7825,
+      "mean_accuracy": 0.9266,
+      "worst_case": "Contraste −50 %"
+    }
+  },
+  "checks": [
+    {
+      "check": "f1_macro_prueba",
+      "passed": true,
+      "value": 0.9717,
+      "threshold": ">= 0.95",
+      "why": "Desempeño nominal mínimo del clasificador"
+    },
+    {
+      "check": "sin_regresion_f1",
+      "passed": true,
+      "value": {
+        "candidato": 0.9717,
+        "campeon": 0.9773
+      },
+      "threshold": "caída <= 0.01",
+      "why": "No empeorar al modelo en producción"
+    },
+    {
+      "check": "recall_minimo_por_clase",
+      "passed": true,
+      "value": 0.9153,
+      "threshold": ">= 0.9",
+      "why": "Paridad: ningún tipo de defecto desatendido"
+    },
+    {
+      "check": "brecha_recall_entre_clases",
+      "passed": true,
+      "value": 0.0847,
+      "threshold": "<= 0.1",
+      "why": "Responsible AI: desempeño homogéneo entre clases"
+    },
+    {
+      "check": "exactitud_holdout_externo",
+      "passed": true,
+      "value": 0.9667,
+      "threshold": ">= 0.85",
+      "why": "Generalización a imágenes no vistas"
+    },
+    {
+      "check": "deteccion_entradas_ajenas",
+      "passed": true,
+      "value": 1.0,
+      "threshold": ">= 1.0",
+      "why": "Humano en el ciclo ante entradas fuera de dominio (incluye caso E-15)"
+    },
+    {
+      "check": "latencia_p95",
+      "passed": true,
+      "value": 22.8,
+      "threshold": "<= 300 ms",
+      "why": "Tiempo de ciclo de la línea (Fase I)"
+    },
+    {
+      "check": "robustez_peor_perturbacion",
+      "passed": true,
+      "value": {
+        "exactitud": 0.8418,
+        "perturbacion": "Ruido gaussiano σ=30"
+      },
+      "threshold": ">= 0.8",
+      "why": "Variación realista de captura en planta"
+    },
+    {
+      "check": "sin_regresion_robustez_media",
+      "passed": true,
+      "value": {
+        "candidato": 0.9286,
+        "campeon": 0.9266
+      },
+      "threshold": "caída <= 0.01",
+      "why": "Robustez global no peor que producción"
+    },
+    {
+      "check": "reproducibilidad_metricas",
+      "passed": true,
+      "value": 0.0,
+      "threshold": "<= 0.005",
+      "why": "La métrica reportada se reproduce desde los datos"
+    }
+  ],
+  "mode": "full",
+  "config": {
+    "min_test_f1_macro": 0.95,
+    "max_f1_regression": 0.01,
+    "min_class_recall": 0.9,
+    "max_class_recall_gap": 0.1,
+    "min_external_accuracy": 0.85,
+    "min_ood_detection_rate": 1.0,
+    "max_latency_p95_ms": 300,
+    "min_robust_accuracy": 0.8,
+    "max_robust_mean_regression": 0.01,
+    "max_metric_reproduction_diff": 0.005
+  }
+}

@@ -1,0 +1,62 @@
+$ python -m mlops.trace --audit reports/runtime/drift/audit.jsonl --request-id drl-0001
+== Traza de auditoría drl-0001 ==
+[1] 2026-11-28T04:56:01Z  inspection  modelo visionq-vision v3.0-aug2 (sha d9d0cb6d7d75)
+    entrada sha256=a0d3c734d8e4598e  archivo=patches_104.jpg  calidad=OK
+    predicción=inclusion conf=0.7615  OOD=False  decisión=RECHAZO  motivo: Defecto 'inclusion' con confianza 0.76; política: RECHAZO
+[2] 2026-11-28T04:56:01Z  revisor rev-sim-2: etiqueta=patches  concuerda=False  (auditoría ciega 20 %)
+[3] registro: vision v3 (3.0-aug2)  evento=promote  commit=85eacfaa  gate=reports/gate/vision_gate_v3b.json
+    sha256 del artefacto coincide con el evento: True
+[4] MLflow run train-v3.0-aug2 (b7db6888): commit=85eacfaa datos=d37be0eeed021935  métricas={'cv_f1_macro': 0.9036, 'test_accuracy': 0.9718, 'test_f1_macro': 0.9717, 'mean_confidence_test': 0.8561}
+Traza guardada en reports/audit/trace_drl-0001.json
+
+$ python -m mlops.trace --audit reports/runtime/drift/audit.jsonl --request-id sdr-0003
+== Traza de auditoría sdr-0003 ==
+[1] 2026-11-28T04:56:08Z  failure_prediction  modelo visionq-failure v2.0-hgb-mono (sha 87c0bcc52abd)
+    entradas={'type': 'L', 'air_temperature_k': 305.3, 'process_temperature_k': 314.9, 'rotational_speed_rpm': 1760.0, 'torque_nm': 23.9, 'tool_wear_min': 76.0}
+    p(falla)=0.0 umbral=0.84 -> OPERACION_NORMAL (BAJO)
+[2] sin retroalimentación humana para este evento
+[3] registro: failure v3 (2.0-hgb-mono)  evento=promote  commit=85eacfaa  gate=reports/gate/failure_gate.json
+    sha256 del artefacto coincide con el evento: True
+[4] MLflow run train-v2.0-hgb-mono (d2418242): commit=85eacfaa datos=043ea9b81a351de6  métricas={'test_roc_auc': 0.9835, 'test_pr_auc': 0.9012, 'test_precision': 0.95, 'test_recall': 0.8382}
+Traza guardada en reports/audit/trace_sdr-0003.json
+
+$ curl -s localhost:8000/metrics | head -40
+# HELP visionq_requests_total Peticiones por ruta
+# TYPE visionq_requests_total counter
+visionq_requests_total{path="/api/v1/health"} 7
+visionq_requests_total{path="/api/v1/models"} 4
+visionq_requests_total{path="/api/v1/inspect"} 300
+visionq_requests_total{path="/api/v1/feedback"} 54
+visionq_requests_total{path="/api/v1/monitoring/summary"} 4
+visionq_requests_total{path="/api/v1/failure/predict"} 600
+# HELP visionq_errors_total Errores por ruta y código
+# TYPE visionq_errors_total counter
+# HELP visionq_decisions_total Decisiones de inspección
+# TYPE visionq_decisions_total counter
+visionq_decisions_total{decision="RECHAZO"} 153
+visionq_decisions_total{decision="RETRABAJO"} 131
+visionq_decisions_total{decision="REVISION_MANUAL"} 16
+# HELP visionq_failure_predictions_total Predicciones de falla
+# TYPE visionq_failure_predictions_total counter
+visionq_failure_predictions_total{prediction="OPERACION_NORMAL"} 581
+visionq_failure_predictions_total{prediction="FALLA_PROBABLE"} 19
+# HELP visionq_request_latency_ms Latencia por ruta
+# TYPE visionq_request_latency_ms histogram
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="25"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="50"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="100"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="200"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="300"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="500"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="1000"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="2500"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/health",le="+Inf"} 7
+visionq_request_latency_ms_sum{path="/api/v1/health"} 2.91
+visionq_request_latency_ms_count{path="/api/v1/health"} 7
+visionq_request_latency_ms_bucket{path="/api/v1/models",le="25"} 4
+visionq_request_latency_ms_bucket{path="/api/v1/models",le="50"} 4
+visionq_request_latency_ms_bucket{path="/api/v1/models",le="100"} 4
+visionq_request_latency_ms_bucket{path="/api/v1/models",le="200"} 4
+visionq_request_latency_ms_bucket{path="/api/v1/models",le="300"} 4
+visionq_request_latency_ms_bucket{path="/api/v1/models",le="500"} 4
+visionq_request_latency_ms_bucket{path="/api/v1/models",le="1000"} 4

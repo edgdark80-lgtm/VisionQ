@@ -1,0 +1,345 @@
+{
+  "runs": [
+    {
+      "experimento": "visionq-vision",
+      "run_id": "7c8166488d574ac3a066dc5f4c04e8aa",
+      "run_name": "v2-fase2-import",
+      "inicio": 1795840057111,
+      "params": {
+        "model_version": "2.0-aug",
+        "source": "import",
+        "feature_version": "1.0.0"
+      },
+      "metrics": {
+        "test_accuracy": 0.9774,
+        "test_f1_macro": 0.9773,
+        "cv_f1_macro": 0.9166
+      },
+      "tags": {
+        "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True",
+        "sha256": "bdf9680baae9",
+        "stage": "import",
+        "note": "Registro retroactivo del modelo desplegado en la Fase II (v2.0.0)"
+      }
+    },
+    {
+      "experimento": "visionq-vision",
+      "run_id": "b598d5d2caa74c7a80ef590af7443231",
+      "run_name": "train-v3.0-cn",
+      "inicio": 1795840391228,
+      "params": {
+        "model_version": "3.0-cn",
+        "feature_version": "1.1.0",
+        "n_aug": "4",
+        "contrast_min": "0.35",
+        "ood_trees": "100",
+        "grid": "True",
+        "C": "10",
+        "gamma": "scale",
+        "n_features": "374",
+        "seed": "42"
+      },
+      "metrics": {
+        "cv_f1_macro": 0.8863,
+        "test_accuracy": 0.9492,
+        "test_f1_macro": 0.949,
+        "mean_confidence_test": 0.8303,
+        "min_class_recall": 0.8983,
+        "train_seconds": 323.7
+      },
+      "tags": {
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True",
+        "data_fingerprint": "d37be0eeed021935",
+        "sha256": "f384ee7e292d",
+        "stage": "train"
+      }
+    },
+    {
+      "experimento": "visionq-vision",
+      "run_id": "007024cea5e94ec183143aa1d01928dc",
+      "run_name": "gate-3.0-cn",
+      "inicio": 1795840691204,
+      "params": {
+        "candidate_version": "3.0-cn"
+      },
+      "metrics": {
+        "gate_passed": 0.0,
+        "checks_failed": 7.0,
+        "external_accuracy": 0.9667,
+        "ood_detection_rate": 0.9091,
+        "latency_p95_ms": 23.03,
+        "robust_min_accuracy": 0.6893,
+        "robust_mean_accuracy": 0.8963
+      },
+      "tags": {
+        "stage": "quality_gate",
+        "gate_passed": "False",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True"
+      }
+    },
+    {
+      "experimento": "visionq-vision",
+      "run_id": "b7db6888114d445593d5110361fcf1e8",
+      "run_name": "train-v3.0-aug2",
+      "inicio": 1795841033160,
+      "params": {
+        "model_version": "3.0-aug2",
+        "feature_version": "1.0.0",
+        "n_aug": "4",
+        "contrast_min": "0.3",
+        "ood_trees": "100",
+        "grid": "True",
+        "C": "3",
+        "gamma": "scale",
+        "n_features": "374",
+        "seed": "42"
+      },
+      "metrics": {
+        "cv_f1_macro": 0.9036,
+        "test_accuracy": 0.9718,
+        "test_f1_macro": 0.9717,
+        "mean_confidence_test": 0.8561,
+        "min_class_recall": 0.9153,
+        "train_seconds": 317.9
+      },
+      "tags": {
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True",
+        "data_fingerprint": "d37be0eeed021935",
+        "sha256": "d9d0cb6d7d75",
+        "stage": "train"
+      }
+    },
+    {
+      "experimento": "visionq-vision",
+      "run_id": "e0c4147c4c864b50a13383b4ec97f179",
+      "run_name": "gate-3.0-aug2",
+      "inicio": 1795841347194,
+      "params": {
+        "candidate_version": "3.0-aug2"
+      },
+      "metrics": {
+        "gate_passed": 1.0,
+        "checks_failed": 0.0,
+        "external_accuracy": 0.9667,
+        "ood_detection_rate": 1.0,
+        "latency_p95_ms": 22.8,
+        "robust_min_accuracy": 0.8418,
+        "robust_mean_accuracy": 0.9286
+      },
+      "tags": {
+        "stage": "quality_gate",
+        "gate_passed": "True",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True"
+      }
+    },
+    {
+      "experimento": "visionq-failure",
+      "run_id": "289c97b7fd79436bb0f09b8b83d75000",
+      "run_name": "rf-fase2-import",
+      "inicio": 1795840060384,
+      "params": {
+        "model_version": "1.0-rf",
+        "source": "import",
+        "feature_version": "-"
+      },
+      "metrics": {
+        "test_roc_auc": 0.9839,
+        "test_pr_auc": 0.8748,
+        "test_f1": 0.8571,
+        "test_precision": 0.8769,
+        "test_recall": 0.8382
+      },
+      "tags": {
+        "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True",
+        "sha256": "02fa218b1b2a",
+        "stage": "import",
+        "note": "Random Forest de la Actividad 5 / Fase II"
+      }
+    },
+    {
+      "experimento": "visionq-failure",
+      "run_id": "7a523a58dc4748ad8f1dfb0fe229aea8",
+      "run_name": "train-v1.1-rf",
+      "inicio": 1795841373805,
+      "params": {
+        "model_version": "1.1-rf",
+        "n_estimators": "300",
+        "min_samples_leaf": "2",
+        "class_weight": "balanced_subsample",
+        "threshold": "0.36",
+        "seed": "42"
+      },
+      "metrics": {
+        "test_roc_auc": 0.9839,
+        "test_pr_auc": 0.8748,
+        "test_precision": 0.8769,
+        "test_recall": 0.8382,
+        "test_f1": 0.8571,
+        "recall_type_L": 0.8421,
+        "recall_type_M": 0.84,
+        "recall_type_H": 0.8
+      },
+      "tags": {
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True",
+        "data_fingerprint": "043ea9b81a351de6",
+        "sha256": "6a97012203d4",
+        "stage": "train"
+      }
+    },
+    {
+      "experimento": "visionq-failure",
+      "run_id": "77e8e87a7b8f478db61de4f29c9e032c",
+      "run_name": "gate-1.1-rf",
+      "inicio": 1795841380442,
+      "params": {
+        "candidate_version": "1.1-rf"
+      },
+      "metrics": {
+        "gate_passed": 0.0,
+        "checks_failed": 1.0
+      },
+      "tags": {
+        "stage": "quality_gate",
+        "gate_passed": "False",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True"
+      }
+    },
+    {
+      "experimento": "visionq-failure",
+      "run_id": "d2418242ace74490892dd530a4087f52",
+      "run_name": "train-v2.0-hgb-mono",
+      "inicio": 1795841440485,
+      "params": {
+        "model_version": "2.0-hgb-mono",
+        "algo": "hgb-mono",
+        "threshold": "0.84",
+        "seed": "42",
+        "class_weight": "balanced",
+        "learning_rate": "0.05",
+        "max_iter": "400",
+        "min_samples_leaf": "20",
+        "monotonic_cst": "[0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]"
+      },
+      "metrics": {
+        "test_roc_auc": 0.9835,
+        "test_pr_auc": 0.9012,
+        "test_precision": 0.95,
+        "test_recall": 0.8382,
+        "test_f1": 0.8906,
+        "recall_type_L": 0.8421,
+        "recall_type_M": 0.84,
+        "recall_type_H": 0.8
+      },
+      "tags": {
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True",
+        "data_fingerprint": "043ea9b81a351de6",
+        "sha256": "87c0bcc52abd",
+        "stage": "train"
+      }
+    },
+    {
+      "experimento": "visionq-failure",
+      "run_id": "7c92d40dbcf2458bb0eb584c7ec9f2d6",
+      "run_name": "gate-2.0-hgb-mono",
+      "inicio": 1795841445227,
+      "params": {
+        "candidate_version": "2.0-hgb-mono"
+      },
+      "metrics": {
+        "gate_passed": 1.0,
+        "checks_failed": 0.0
+      },
+      "tags": {
+        "stage": "quality_gate",
+        "gate_passed": "True",
+        "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+        "git_branch": "fase3-mlops",
+        "git_dirty": "True"
+      }
+    }
+  ],
+  "registry": [
+    {
+      "modelo": "visionq-vision",
+      "version": 3,
+      "aliases": [],
+      "tags": {
+        "model_version": "3.0-aug2",
+        "sha256": "d9d0cb6d7d75",
+        "gate": "passed"
+      },
+      "run_id": "b7db6888114d445593d5110361fcf1e8"
+    },
+    {
+      "modelo": "visionq-vision",
+      "version": 2,
+      "aliases": [],
+      "tags": {
+        "model_version": "3.0-cn",
+        "sha256": "f384ee7e292d",
+        "gate": "rejected",
+        "gate_report": "reports/gate/vision_gate_v3a.json"
+      },
+      "run_id": "b598d5d2caa74c7a80ef590af7443231"
+    },
+    {
+      "modelo": "visionq-vision",
+      "version": 1,
+      "aliases": [],
+      "tags": {
+        "model_version": "2.0-aug",
+        "sha256": "bdf9680baae9"
+      },
+      "run_id": "7c8166488d574ac3a066dc5f4c04e8aa"
+    },
+    {
+      "modelo": "visionq-failure",
+      "version": 3,
+      "aliases": [],
+      "tags": {
+        "model_version": "2.0-hgb-mono",
+        "gate": "passed"
+      },
+      "run_id": "d2418242ace74490892dd530a4087f52"
+    },
+    {
+      "modelo": "visionq-failure",
+      "version": 2,
+      "aliases": [],
+      "tags": {
+        "model_version": "1.1-rf",
+        "gate": "rejected",
+        "gate_reason": "monotonia_desgaste"
+      },
+      "run_id": "7a523a58dc4748ad8f1dfb0fe229aea8"
+    },
+    {
+      "modelo": "visionq-failure",
+      "version": 1,
+      "aliases": [],
+      "tags": {
+        "model_version": "1.0-rf",
+        "sha256": "02fa218b1b2a"
+      },
+      "run_id": "289c97b7fd79436bb0f09b8b83d75000"
+    }
+  ]
+}

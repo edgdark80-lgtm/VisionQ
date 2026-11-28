@@ -4,7 +4,7 @@
 # Guarda las respuestas en docs/evidence/ y termina con código != 0 si algo falla.
 set -u
 BASE="${1:-http://localhost:8000}"
-OUT="$(dirname "$0")/../docs/evidence"
+OUT="${SMOKE_OUT:-$(dirname "$0")/../docs/evidence}"
 SAMPLES="$(dirname "$0")/../samples"
 mkdir -p "$OUT"
 PASS=0; FAIL=0
