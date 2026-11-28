@@ -1,0 +1,92 @@
+name: CT · Entrenamiento continuo
+
+# Reentrena cuando cambian datos, features o scripts de entrenamiento (o a demanda),
+# registra todo en MLflow, compara candidato vs. campeón con la compuerta de calidad y,
+# si se solicita y aprueba, abre un Pull Request de promoción (GitOps: el cambio de
+# modelo en producción siempre pasa por revisión).
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Modelo a reentrenar"
+        type: choice
+        options: [both, vision, failure]
+        default: both
+      promote:
+        description: "Abrir PR de promoción si la compuerta aprueba"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["training/**", "app/features.py", "app/failure_features.py", "data/**", "mlops/gate_config.yaml"]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-mlops.txt
+      - name: Descargar NEU-DET
+        if: inputs.model != 'failure'
+        run: bash training/download_data.sh
+      - name: Validación de datos
+        run: python -m mlops.validate_data
+      - name: Entrenar visión (MLflow + Registry)
+        if: inputs.model != 'failure'
+        run: python training/train_vision.py --mlflow --register --model-version "3.1-ct${{ github.run_number }}" --out models/candidates/vision --run-name ct-${{ github.run_number }}
+      - name: Compuerta de calidad visión (candidato vs. campeón)
+        id: gate_vision
+        if: inputs.model != 'failure'
+        continue-on-error: true
+        run: python -m mlops.quality_gate --kind vision --candidate models/candidates/vision --champion models --mode full --mlflow
+      - name: Entrenar fallas (MLflow + Registry)
+        if: inputs.model != 'vision'
+        run: python training/train_failure.py --mlflow --register --model-version "2.1-ct${{ github.run_number }}" --out models/candidates/failure --run-name ct-${{ github.run_number }}
+      - name: Compuerta de calidad fallas
+        id: gate_failure
+        if: inputs.model != 'vision'
+        continue-on-error: true
+        run: python -m mlops.quality_gate --kind failure --candidate models/candidates/failure --champion models --mlflow
+      - name: Resumen
+        if: always()
+        run: cat reports/gate/*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mlflow-y-candidatos
+          path: |
+            mlruns/
+            models/candidates/
+            reports/
+      - name: Promover (solo si se pidió y la compuerta aprobó)
+        if: inputs.promote && steps.gate_vision.outcome != 'failure' && steps.gate_failure.outcome != 'failure'
+        run: |
+          [ -d models/candidates/vision ] && python -m mlops.registry promote --kind vision --candidate-dir models/candidates/vision --gate-report reports/gate/vision_gate.json --approved-by "ct-${{ github.run_number }}"
+          [ -d models/candidates/failure ] && python -m mlops.registry promote --kind failure --candidate-dir models/candidates/failure --gate-report reports/gate/failure_gate.json --approved-by "ct-${{ github.run_number }}"
+          rm -rf models/candidates
+      - name: Abrir PR de promoción
+        if: inputs.promote && steps.gate_vision.outcome != 'failure' && steps.gate_failure.outcome != 'failure'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ct/promocion-${{ github.run_number }}
+          title: "CT #${{ github.run_number }}: promoción de modelo aprobada por la compuerta"
+          body-path: reports/gate/vision_gate.md
+          commit-message: "model: promoción CT #${{ github.run_number }} (compuerta aprobada)"
+          add-paths: models/
+      - name: Fallar el job si la compuerta rechazó
+        if: steps.gate_vision.outcome == 'failure' || steps.gate_failure.outcome == 'failure'
+        run: |
+          echo "::error::La compuerta de calidad rechazó al candidato. Ver reports/gate/*.md"
+          exit 1
