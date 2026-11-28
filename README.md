@@ -162,6 +162,7 @@ python training/train_vision.py     # ~3–6 min en CPU
 
 Comandos: `make pipeline` · `make validate-data` · `make train` · `make gate` · `make monitor` · `make registry` · `make mlflow-ui`.
 Bitácora (problema → acción → resultado): [`docs/BITACORA.md`](docs/BITACORA.md). Evidencias: [`docs/evidence/fase3/`](docs/evidence/fase3/).
+Entregables de la Fase III (PDF, presentación, guion y Excel actualizado): [`docs/fase3/`](docs/fase3/). Operación: [`docs/RUNBOOK.md`](docs/RUNBOOK.md) · Fichas de modelo: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
 
 ### Nuevos endpoints (v3)
 

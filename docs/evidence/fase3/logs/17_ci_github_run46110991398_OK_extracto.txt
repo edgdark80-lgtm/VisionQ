@@ -1,0 +1,53 @@
+All checks passed!
+[PASS] ai4i     columnas_esperadas                     {"faltantes": []}
+[PASS] ai4i     tipos_numericos                        {"columnas": []}
+[PASS] ai4i     sin_nulos                              {"nulos": 0}
+[PASS] ai4i     udi_unico                              {"duplicados": 0}
+[PASS] ai4i     tipo_en_LMH                            {"valores": ["H", "L", "M"]}
+[PASS] ai4i     rangos_fisicos                         {"Air temperature [K]": 0, "Process temperature [K]": 0, "Rotational speed [rpm]": 0, "Tor
+[PASS] ai4i     coherencia_T_proceso>=T_aire           {"filas": 0}
+[PASS] ai4i     tasa_positivos_2-5%                    {"tasa": 0.0339}
+[PASS] ai4i     huella_coincide_con_manifest           {"sha256": "59db4f1d9c34c581", "esperado": "59db4f1d9c34c581"}
+[PASS] neu_det  dataset_presente                       "NEU-DET no descargado: se omiten chequeos de imágenes"
+Resultado: APROBADO (11 chequeos, 0 críticos fallidos, 1 advertencias)
+68 passed, 1 warning in 3.57s
+[PASS] vision: sha256 registry ↔ artefacto (d9d0cb6d7d75)
+[PASS] failure: sha256 registry ↔ artefacto (87c0bcc52abd)
+[PASS] production.yaml: umbral de confianza 0.6
+[PASS] production.yaml: vision 3.0-aug2 existe en el registro
+[PASS] production.yaml: failure 2.0-hgb-mono existe en el registro
+[PASS] production.yaml: vision 3.0-aug2 == campeón 3.0-aug2
+[PASS] production.yaml: failure 2.0-hgb-mono == campeón 2.0-hgb-mono
+[PASS] staging.yaml: umbral de confianza 0.6
+[PASS] staging.yaml: vision 3.0-aug2 existe en el registro
+[PASS] staging.yaml: failure 2.0-hgb-mono existe en el registro
+GitOps: consistente (10 ok, 0 errores)
+[PASS] f1_macro_prueba                    valor=0.9717  umbral >= 0.95
+[PASS] recall_minimo_por_clase            valor=0.9153  umbral >= 0.9
+[PASS] brecha_recall_entre_clases         valor=0.0847  umbral <= 0.1
+[PASS] exactitud_holdout_externo          valor=0.9667  umbral >= 0.85
+[PASS] deteccion_entradas_ajenas          valor=1.0  umbral >= 1.0
+[PASS] latencia_p95                       valor=18.93  umbral <= 300 ms
+COMPUERTA APROBADA: 6/6 chequeos  -> reports/gate/vision_gate.json
+[PASS] roc_auc                            valor=0.9835  umbral >= 0.95
+[PASS] recall                             valor=0.8382  umbral >= 0.75
+[PASS] brecha_recall_por_tipo_producto    valor={"brecha": 0.0421, "recall": {"L": 0.8421, "M": 0.84, "H": 0.8}, "positivos": {"  umbral <= 0.15
+[PASS] monotonia_desgaste                 valor=0  umbral 0 violaciones
+[PASS] latencia_media                     valor=5.17  umbral <= 100 ms
+COMPUERTA APROBADA: 5/5 chequeos  -> reports/gate/failure_gate.json
+#16 naming to docker.io/library/visionq:ci done
+  [OK]    GET  /api/v1/health -> HTTP 200
+  [OK]    GET  /api/v1/models -> HTTP 200
+  [OK]    GET  /ui/ (frontend) -> HTTP 200
+  [OK]    GET  /openapi.json -> HTTP 200
+  [OK]    POST /api/v1/inspect (scratches) -> HTTP 200
+  [OK]    POST /api/v1/inspect/batch (3 img) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (normal) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (riesgo) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (inválido -> 422) -> HTTP 422
+  [OK]    POST /api/v1/inspect (texto -> 415) -> HTTP 415
+  [OK]    GET  /api/v1/metrics -> HTTP 200
+== Resultado: 11 OK, 0 fallas
+Listo: 1770 imágenes de entrenamiento, 30 de validación externa
+ESTADO GLOBAL [ci_nominal]: OK  (170 eventos)  -> reports/monitoring/ci_nominal
+ESTADO GLOBAL [ci_sensores]: OK  (200 eventos)  -> reports/monitoring/ci_sensores
