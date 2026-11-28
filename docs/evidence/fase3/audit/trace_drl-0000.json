@@ -1,0 +1,94 @@
+{
+  "request_id": "drl-0000",
+  "inference": {
+    "ts": "2026-11-28T04:54:42",
+    "event": "inspection",
+    "request_id": "drl-0000",
+    "model_name": "visionq-vision",
+    "model_version": "3.0-aug2",
+    "model_sha256": "d9d0cb6d7d75",
+    "feature_version": "1.0.0",
+    "input_sha256": "0b4a3f6eb2aa6003",
+    "filename": "pitted_surface_16.jpg",
+    "defect_class": "scratches",
+    "confidence": 0.7576,
+    "decision": "REVISION_MANUAL",
+    "decision_reason": "Calidad de captura insuficiente: IMAGEN_SOBREEXPUESTA, IMAGEN_UNIFORME_SIN_TEXTURA",
+    "out_of_distribution": true,
+    "ood_score": -0.6405,
+    "quality": {
+      "width": 200,
+      "height": 200,
+      "mean_intensity": 254.94,
+      "std_intensity": 0.65,
+      "noise_sigma": 0.06,
+      "dynamic_range": 2.0,
+      "flags": [
+        "IMAGEN_SOBREEXPUESTA",
+        "IMAGEN_UNIFORME_SIN_TEXTURA"
+      ]
+    },
+    "latency_ms": 24.73,
+    "confidence_threshold": 0.6
+  },
+  "human_feedback": [
+    {
+      "ts": "2026-11-28T04:54:42",
+      "event": "feedback",
+      "request_id": "drl-0000",
+      "model_version": "3.0-aug2",
+      "predicted": "scratches",
+      "reviewer_label": "pitted_surface",
+      "reviewer_decision": null,
+      "reviewer": "rev-sim-1",
+      "comment": "revisión de pieza marcada",
+      "agreed": false
+    }
+  ],
+  "model_registry_entry": {
+    "registry_version": 3,
+    "model_version": "3.0-aug2",
+    "mlflow_run_id": "b7db6888114d445593d5110361fcf1e8",
+    "sha256": "d9d0cb6d7d75f33c0878878335237110572fd065e4ddb663c8cb96b131abcc7e",
+    "metrics": {
+      "cv_f1_macro": 0.9036,
+      "test_accuracy": 0.9718,
+      "test_f1_macro": 0.9717
+    },
+    "gate_report": "reports/gate/vision_gate_v3b.json",
+    "promoted_at": "2026-11-27T22:51:08",
+    "approved_by": "Rene (dueño del modelo)",
+    "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+    "git_branch": "fase3-mlops",
+    "git_dirty": true,
+    "event": "promote"
+  },
+  "mlflow_run": {
+    "run_id": "b7db6888114d445593d5110361fcf1e8",
+    "run_name": "train-v3.0-aug2",
+    "params": {
+      "model_version": "3.0-aug2",
+      "feature_version": "1.0.0",
+      "n_aug": "4",
+      "contrast_min": "0.3",
+      "ood_trees": "100",
+      "grid": "True",
+      "C": "3",
+      "gamma": "scale",
+      "n_features": "374",
+      "seed": "42"
+    },
+    "metrics": {
+      "cv_f1_macro": 0.9036,
+      "test_accuracy": 0.9718,
+      "test_f1_macro": 0.9717,
+      "mean_confidence_test": 0.8561,
+      "min_class_recall": 0.9153,
+      "train_seconds": 317.9
+    },
+    "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+    "data_fingerprint": "d37be0eeed021935",
+    "sha256_tag": "d9d0cb6d7d75"
+  },
+  "sha256_match": true
+}

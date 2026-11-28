@@ -1,0 +1,113 @@
+{
+  "kind": "failure",
+  "passed": false,
+  "failed_checks": [
+    "monotonia_desgaste"
+  ],
+  "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+  "git_branch": "fase3-mlops",
+  "git_dirty": true,
+  "candidate": {
+    "model_version": "1.1-rf",
+    "sha256": "6a97012203d4",
+    "test_roc_auc": 0.9839,
+    "test_pr_auc": 0.8748,
+    "test_recall": 0.8382,
+    "test_precision": 0.8769,
+    "test_f1": 0.8571,
+    "recall_by_type": {
+      "L": 0.8421,
+      "M": 0.84,
+      "H": 0.8
+    },
+    "positives_by_type": {
+      "L": 38,
+      "M": 25,
+      "H": 5
+    },
+    "wear_monotonic_violations": 1,
+    "latency_ms_mean": 15.89
+  },
+  "champion": {
+    "model_version": "1.0-rf",
+    "sha256": "02fa218b1b2a",
+    "test_roc_auc": 0.9839,
+    "test_pr_auc": 0.8748,
+    "test_recall": 0.8382,
+    "test_precision": 0.8769,
+    "test_f1": 0.8571,
+    "recall_by_type": null,
+    "positives_by_type": null,
+    "wear_monotonic_violations": 1,
+    "latency_ms_mean": 15.35
+  },
+  "checks": [
+    {
+      "check": "roc_auc",
+      "passed": true,
+      "value": 0.9839,
+      "threshold": ">= 0.95",
+      "why": "Capacidad de discriminación"
+    },
+    {
+      "check": "recall",
+      "passed": true,
+      "value": 0.8382,
+      "threshold": ">= 0.75",
+      "why": "Fallas no detectadas = paros no planeados"
+    },
+    {
+      "check": "sin_regresion_pr_auc",
+      "passed": true,
+      "value": {
+        "candidato": 0.8748,
+        "campeon": 0.8748
+      },
+      "threshold": "caída <= 0.01",
+      "why": "No empeorar al modelo en producción"
+    },
+    {
+      "check": "brecha_recall_por_tipo_producto",
+      "passed": true,
+      "value": {
+        "brecha": 0.0421,
+        "recall": {
+          "L": 0.8421,
+          "M": 0.84,
+          "H": 0.8
+        },
+        "positivos": {
+          "L": 38,
+          "M": 25,
+          "H": 5
+        }
+      },
+      "threshold": "<= 0.15",
+      "why": "Responsible AI: desempeño comparable entre variantes L/M/H"
+    },
+    {
+      "check": "monotonia_desgaste",
+      "passed": false,
+      "value": 1,
+      "threshold": "0 violaciones",
+      "why": "Coherencia física (caso E-24)"
+    },
+    {
+      "check": "latencia_media",
+      "passed": true,
+      "value": 15.89,
+      "threshold": "<= 100 ms",
+      "why": "Respuesta en línea"
+    }
+  ],
+  "mode": "full",
+  "config": {
+    "min_roc_auc": 0.95,
+    "min_recall": 0.75,
+    "max_pr_auc_regression": 0.01,
+    "max_recall_gap_by_type": 0.15,
+    "min_positives_for_group_check": 5,
+    "max_wear_monotonic_violations": 0,
+    "max_latency_ms": 100
+  }
+}

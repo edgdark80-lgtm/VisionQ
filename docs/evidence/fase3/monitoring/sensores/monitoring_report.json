@@ -1,0 +1,89 @@
+{
+  "name": "sensores",
+  "n_events": 300,
+  "alerts": [
+    {
+      "signal": "psi_air_temperature_k",
+      "value": 0.0146,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Mantenimiento",
+      "runbook": "RB-06 Deriva de sensores"
+    },
+    {
+      "signal": "psi_process_temperature_k",
+      "value": 0.0232,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Mantenimiento",
+      "runbook": "RB-06 Deriva de sensores"
+    },
+    {
+      "signal": "psi_rotational_speed_rpm",
+      "value": 0.0329,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Mantenimiento",
+      "runbook": "RB-06 Deriva de sensores"
+    },
+    {
+      "signal": "psi_torque_nm",
+      "value": 0.0175,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Mantenimiento",
+      "runbook": "RB-06 Deriva de sensores"
+    },
+    {
+      "signal": "psi_tool_wear_min",
+      "value": 0.0245,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Mantenimiento",
+      "runbook": "RB-06 Deriva de sensores"
+    },
+    {
+      "signal": "out_of_range_rate",
+      "value": 0.0,
+      "status": "OK",
+      "warning": 0.02,
+      "critical": 0.05,
+      "owner": "Mantenimiento",
+      "runbook": "RB-06 Deriva de sensores"
+    },
+    {
+      "signal": "predicted_failure_rate",
+      "value": 0.03,
+      "status": "OK",
+      "warning": 0.08,
+      "critical": 0.15,
+      "owner": "Mantenimiento",
+      "runbook": "RB-07 Tasa de alarmas"
+    }
+  ],
+  "vision": {},
+  "failure": {
+    "n": 300,
+    "model_versions": {
+      "2.0-hgb-mono": 300
+    },
+    "psi_air_temperature_k": 0.014573633468397252,
+    "ks_p_air_temperature_k": 0.47301254113673413,
+    "psi_process_temperature_k": 0.02318828833200384,
+    "ks_p_process_temperature_k": 0.6929270724295341,
+    "psi_rotational_speed_rpm": 0.03291621501597538,
+    "ks_p_rotational_speed_rpm": 0.8282831192211253,
+    "psi_torque_nm": 0.017469345060436632,
+    "ks_p_torque_nm": 0.7742650058338426,
+    "psi_tool_wear_min": 0.0244869260990297,
+    "ks_p_tool_wear_min": 0.31984110198137977,
+    "out_of_range_rate": 0.0,
+    "predicted_failure_rate": 0.03
+  },
+  "overall": "OK"
+}

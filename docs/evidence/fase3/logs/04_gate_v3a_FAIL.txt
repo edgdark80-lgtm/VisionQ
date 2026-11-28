@@ -1,0 +1,14 @@
+$ python -m mlops.quality_gate --kind vision --candidate models/candidates/vision_v3 --champion models --mode full --mlflow
+2026-11-27T22:33:23-06:00
+[FAIL] f1_macro_prueba                    valor=0.949  umbral >= 0.95
+[FAIL] sin_regresion_f1                   valor={"candidato": 0.949, "campeon": 0.9773}  umbral caída <= 0.01
+[FAIL] recall_minimo_por_clase            valor=0.8983  umbral >= 0.9
+[FAIL] brecha_recall_entre_clases         valor=0.1017  umbral <= 0.1
+[PASS] exactitud_holdout_externo          valor=0.9667  umbral >= 0.85
+[FAIL] deteccion_entradas_ajenas          valor=0.9091  umbral >= 1.0
+[PASS] latencia_p95                       valor=23.03  umbral <= 300 ms
+[FAIL] robustez_peor_perturbacion         valor={"exactitud": 0.6893, "perturbacion": "Ruido gaussiano σ=30"}  umbral >= 0.8
+[FAIL] sin_regresion_robustez_media       valor={"candidato": 0.8963, "campeon": 0.9266}  umbral caída <= 0.01
+[PASS] reproducibilidad_metricas          valor=0.0  umbral <= 0.005
+COMPUERTA RECHAZADA: 3/10 chequeos  -> reports/gate/vision_gate_v3a.json
+exit_code=1

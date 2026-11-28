@@ -140,25 +140,25 @@ def panel(report: dict, ref_v: dict | None, ref_f: dict | None, path: Path) -> N
     fig, axes = plt.subplots(1, 2 if has_series else 1, figsize=(12 if has_series else 7, 4.2))
     axes = np.atleast_1d(axes)
     ax = axes[0]
-    colors = {"OK": "#2E7D32", "WARNING": "#B57A00", "CRITICAL": "#B3261E", "SIN_DATOS": "#9E9E9E"}
+    colors = {"OK": "#0aac23", "WARNING": "#fbb315", "CRITICAL": "#dc3c3d", "SIN_DATOS": "#9e9e9e"}
     names = [a["signal"].replace("psi_", "") for a in psi]
     vals = [0 if a["value"] is None else a["value"] for a in psi]
     ax.barh(names, vals, color=[colors[a["status"]] for a in psi])
-    ax.axvline(0.10, ls="--", c="#B57A00", lw=1)
-    ax.axvline(0.25, ls="--", c="#B3261E", lw=1)
+    ax.axvline(0.10, ls="--", c="#666666", lw=1)
+    ax.axvline(0.25, ls="--", c="#191919", lw=1)
     ax.set_xlabel("PSI vs. referencia de entrenamiento")
     ax.set_title(f"Deriva — escenario «{report['name']}»", fontsize=11)
     ax.spines[["top", "right"]].set_visible(False)
     if has_series:
         ax2 = axes[1]
         if report.get("vision", {}).get("_series") and ref_v:
-            ax2.hist(ref_v["mean_intensity"], bins=25, alpha=0.55, density=True, label="referencia (prueba)", color="#5D6D7C")
-            ax2.hist(report["vision"]["_series"]["mean_intensity"], bins=25, alpha=0.55, density=True, label="producción", color="#2F5DA8")
+            ax2.hist(ref_v["mean_intensity"], bins=25, alpha=0.55, density=True, label="referencia (prueba)", color="#9e9e9e")
+            ax2.hist(report["vision"]["_series"]["mean_intensity"], bins=25, alpha=0.55, density=True, label="producción", color="#257de0")
             ax2.set_xlabel("Intensidad media de la imagen")
         elif ref_f:
             ax2.hist(ref_f["sensors"]["air_temperature_k"], bins=25, alpha=0.55, density=True,
-                     label="referencia (entrenamiento)", color="#5D6D7C")
-            ax2.hist(report["failure"]["_series"]["air_temperature_k"], bins=25, alpha=0.55, density=True, label="producción", color="#2F5DA8")
+                     label="referencia (entrenamiento)", color="#9e9e9e")
+            ax2.hist(report["failure"]["_series"]["air_temperature_k"], bins=25, alpha=0.55, density=True, label="producción", color="#257de0")
             ax2.set_xlabel("Temperatura del aire [K]")
         ax2.legend(frameon=False, fontsize=9)
         ax2.spines[["top", "right"]].set_visible(False)

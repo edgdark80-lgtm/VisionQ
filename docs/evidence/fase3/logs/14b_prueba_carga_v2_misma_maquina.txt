@@ -1,0 +1,6 @@
+{"endpoint": "inspect", "requests": 60, "concurrency": 1, "throughput_rps": 32.9, "error_rate": 0.0, "latency_ms": {"p50": 29.8, "p95": 33.7, "p99": 41.2, "mean": 30.4, "max": 40.9}}
+{"endpoint": "inspect", "requests": 60, "concurrency": 4, "throughput_rps": 27.4, "error_rate": 0.0, "latency_ms": {"p50": 136.3, "p95": 210.9, "p99": 238.8, "mean": 142.6, "max": 238.5}}
+{"endpoint": "inspect", "requests": 60, "concurrency": 8, "throughput_rps": 28.2, "error_rate": 0.0, "latency_ms": {"p50": 283.5, "p95": 411.4, "p99": 694.5, "mean": 275.1, "max": 627.8}}
+{"endpoint": "failure", "requests": 60, "concurrency": 1, "throughput_rps": 63.8, "error_rate": 0.0, "latency_ms": {"p50": 15.0, "p95": 19.8, "p99": 25.5, "mean": 15.7, "max": 24.2}}
+{"endpoint": "failure", "requests": 60, "concurrency": 4, "throughput_rps": 36.7, "error_rate": 0.0, "latency_ms": {"p50": 108.5, "p95": 161.6, "p99": 195.5, "mean": 108.3, "max": 190.1}}
+{"endpoint": "failure", "requests": 60, "concurrency": 8, "throughput_rps": 29.4, "error_rate": 0.0, "latency_ms": {"p50": 283.7, "p95": 331.8, "p99": 376.5, "mean": 267.8, "max": 364.4}}

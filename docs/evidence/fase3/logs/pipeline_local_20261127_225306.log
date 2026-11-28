@@ -1,0 +1,345 @@
+VisionQ · pipeline local · 2026-11-27T22:53:06-06:00
+commit: de03996 (fase3-mlops)  dirty: no
+python: Python 3.11.18  base_image: visionq-base:py312-local
+
+────────── [22:53:06] ETAPA: 1 Lint (ruff)
+$ ruff check app tests scripts training mlops
+All checks passed!
+   -> PASS
+
+────────── [22:53:06] ETAPA: 2 Validación de datos
+$ python -m mlops.validate_data
+[PASS] ai4i     columnas_esperadas                     {"faltantes": []}
+[PASS] ai4i     tipos_numericos                        {"columnas": []}
+[PASS] ai4i     sin_nulos                              {"nulos": 0}
+[PASS] ai4i     udi_unico                              {"duplicados": 0}
+[PASS] ai4i     tipo_en_LMH                            {"valores": ["H", "L", "M"]}
+[PASS] ai4i     rangos_fisicos                         {"Air temperature [K]": 0, "Process temperature [K]": 0, "Rotational speed [rpm]": 0, "Tor
+[PASS] ai4i     coherencia_T_proceso>=T_aire           {"filas": 0}
+[PASS] ai4i     tasa_positivos_2-5%                    {"tasa": 0.0339}
+[WARN] ai4i     coherencia_etiqueta_vs_modos           {"falla_sin_modo": 9, "modo_sin_falla": 18, "nota": "inconsistencia documentada del datase
+[PASS] ai4i     huella_coincide_con_manifest           {"sha256": "59db4f1d9c34c581", "esperado": "59db4f1d9c34c581"}
+[PASS] neu_det  300_imagenes_por_clase                 {"crazing": 300, "inclusion": 300, "patches": 300, "pitted_surface": 300, "rolled-in_scale
+[WARN] neu_det  holdout_externo_balanceado             {"crazing": 5, "inclusion": 4, "patches": 5, "pitted_surface": 6, "rolled-in_scale": 5, "s
+[PASS] neu_det  imagenes_decodificables                {"corruptas": []}
+[PASS] neu_det  tamano_200x200                         {"(200, 200)": 1800}
+[PASS] neu_det  contenido_en_escala_de_grises          {"RGB_gris": 1800}
+[WARN] neu_det  sin_duplicados_exactos                 {"grupos": 1, "ejemplos": [["patches_101.jpg", "patches_105.jpg"]]}
+[PASS] neu_det  sin_fuga_entrenamiento_vs_externa      {"pares": [], "nota": "Validation_Images comparte nombres con IMAGES; se verifica por cont
+Resultado: APROBADO (17 chequeos, 0 críticos fallidos, 3 advertencias)
+   -> PASS
+
+────────── [22:53:07] ETAPA: 3 Pruebas pytest (código+datos+modelo)
+$ pytest -q --junitxml=reports/junit.xml
+...................................................................      [100%]
+=============================== warnings summary ===============================
+../venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /home/claude/venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: /home/claude/repo/reports/junit.xml ------------
+67 passed, 1 warning in 5.63s
+   -> PASS
+
+────────── [22:53:14] ETAPA: 4 Consistencia GitOps
+$ python -m mlops.gitops_check
+[PASS] vision: sha256 registry ↔ artefacto (d9d0cb6d7d75)
+[PASS] failure: sha256 registry ↔ artefacto (87c0bcc52abd)
+[PASS] production.yaml: umbral de confianza 0.6
+[PASS] production.yaml: vision 3.0-aug2 existe en el registro
+[PASS] production.yaml: failure 2.0-hgb-mono existe en el registro
+[PASS] production.yaml: vision 3.0-aug2 == campeón 3.0-aug2
+[PASS] production.yaml: failure 2.0-hgb-mono == campeón 2.0-hgb-mono
+[PASS] staging.yaml: umbral de confianza 0.6
+[PASS] staging.yaml: vision 3.0-aug2 existe en el registro
+[PASS] staging.yaml: failure 2.0-hgb-mono existe en el registro
+GitOps: consistente (10 ok, 0 errores)
+   -> PASS
+
+────────── [22:53:14] ETAPA: 5 Compuerta de calidad (visión, ci)
+$ python -m mlops.quality_gate --kind vision --candidate models --mode ci
+[PASS] f1_macro_prueba                    valor=0.9717  umbral >= 0.95
+[PASS] recall_minimo_por_clase            valor=0.9153  umbral >= 0.9
+[PASS] brecha_recall_entre_clases         valor=0.0847  umbral <= 0.1
+[PASS] exactitud_holdout_externo          valor=0.9667  umbral >= 0.85
+[PASS] deteccion_entradas_ajenas          valor=1.0  umbral >= 1.0
+[PASS] latencia_p95                       valor=28.25  umbral <= 300 ms
+COMPUERTA APROBADA: 6/6 chequeos  -> reports/gate/vision_gate.json
+   -> PASS
+
+────────── [22:53:18] ETAPA: 6 Compuerta de calidad (fallas)
+$ python -m mlops.quality_gate --kind failure --candidate models
+[PASS] roc_auc                            valor=0.9835  umbral >= 0.95
+[PASS] recall                             valor=0.8382  umbral >= 0.75
+[PASS] brecha_recall_por_tipo_producto    valor={"brecha": 0.0421, "recall": {"L": 0.8421, "M": 0.84, "H": 0.8}, "positivos": {"  umbral <= 0.15
+[PASS] monotonia_desgaste                 valor=0  umbral 0 violaciones
+[PASS] latencia_media                     valor=5.93  umbral <= 100 ms
+COMPUERTA APROBADA: 5/5 chequeos  -> reports/gate/failure_gate.json
+   -> PASS
+
+────────── [22:53:20] ETAPA: 7 Build de imagen Docker
+$ docker build --network host --build-arg BASE_IMAGE=visionq-base:py312-local -t visionq:pipeline-20261127_225306 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/visionq-base:py312-local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 286B done
+#3 DONE 0.0s
+
+#4 [builder 1/4] FROM docker.io/library/visionq-base:py312-local@sha256:5589ad01d06ab70a4e345c53f82bb82ae4ca47498181c1a10d62c1c138f3df15
+#4 resolve docker.io/library/visionq-base:py312-local@sha256:5589ad01d06ab70a4e345c53f82bb82ae4ca47498181c1a10d62c1c138f3df15 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 12.44MB 0.1s done
+#5 DONE 0.1s
+
+#6 [runtime 2/7] RUN useradd --create-home --uid 1000 visionq
+#6 DONE 0.1s
+
+#7 [runtime 3/7] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [builder 2/4] RUN python -m venv /opt/venv
+#8 DONE 2.1s
+
+#9 [builder 3/4] COPY requirements.txt .
+#9 DONE 0.0s
+
+#10 [builder 4/4] RUN pip install --upgrade pip && pip install -r requirements.txt
+#10 0.261 Requirement already satisfied: pip in /opt/venv/lib/python3.12/site-packages (24.0)
+#10 0.435 Collecting pip
+#10 0.538   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#10 0.566 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#10 0.573    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 317.5 MB/s eta 0:00:00
+#10 0.584 Installing collected packages: pip
+#10 0.584   Attempting uninstall: pip
+#10 0.586     Found existing installation: pip 24.0
+#10 0.607     Uninstalling pip-24.0:
+#10 0.680       Successfully uninstalled pip-24.0
+#10 1.308 Successfully installed pip-26.3
+#10 1.672 Collecting fastapi==0.162.0 (from -r requirements.txt (line 2))
+#10 1.765   Downloading fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+#10 1.815 Collecting uvicorn==0.54.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 1.842   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#10 1.873 Collecting python-multipart==0.0.32 (from -r requirements.txt (line 4))
+#10 1.900   Downloading python_multipart-0.0.32-py3-none-any.whl.metadata (2.1 kB)
+#10 1.998 Collecting pydantic==2.14.2 (from -r requirements.txt (line 5))
+#10 2.023   Downloading pydantic-2.14.2-py3-none-any.whl.metadata (137 kB)
+#10 2.085 Collecting pydantic-settings==2.16.2 (from -r requirements.txt (line 6))
+#10 2.111   Downloading pydantic_settings-2.16.2-py3-none-any.whl.metadata (4.0 kB)
+#10 2.256 Collecting numpy==2.4.6 (from -r requirements.txt (line 7))
+#10 2.282   Downloading numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#10 2.370 Collecting scipy==1.17.1 (from -r requirements.txt (line 8))
+#10 2.396   Downloading scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#10 2.489 Collecting pandas==3.1.0 (from -r requirements.txt (line 9))
+#10 2.516   Downloading pandas-3.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+#10 2.583 Collecting scikit-learn==1.9.1 (from -r requirements.txt (line 10))
+#10 2.609   Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+#10 2.676 Collecting scikit-image==0.26.0 (from -r requirements.txt (line 11))
+#10 2.703   Downloading scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+#10 2.838 Collecting pillow==13.0.0 (from -r requirements.txt (line 12))
+#10 2.864   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#10 2.896 Collecting joblib==1.6.0 (from -r requirements.txt (line 13))
+#10 2.922   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#10 2.956 Collecting starlette>=0.46.0 (from fastapi==0.162.0->-r requirements.txt (line 2))
+#10 2.984   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#10 3.018 Collecting typing-extensions>=4.8.0 (from fastapi==0.162.0->-r requirements.txt (line 2))
+#10 3.044   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 3.074 Collecting typing-inspection>=0.4.2 (from fastapi==0.162.0->-r requirements.txt (line 2))
+#10 3.100   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#10 3.129 Collecting annotated-doc>=0.0.2 (from fastapi==0.162.0->-r requirements.txt (line 2))
+#10 3.155   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#10 3.189 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.162.0->-r requirements.txt (line 2))
+#10 3.215   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#10 3.249 Collecting click>=7.0 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 3.276   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 3.304 Collecting h11>=0.8 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 3.331   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#10 3.360 Collecting annotated-types>=0.6.0 (from pydantic==2.14.2->-r requirements.txt (line 5))
+#10 3.386   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#10 3.849 Collecting pydantic-core==2.50.2 (from pydantic==2.14.2->-r requirements.txt (line 5))
+#10 3.875   Downloading pydantic_core-2.50.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.5 kB)
+#10 3.907 Collecting python-dotenv>=1.2.2 (from pydantic-settings==2.16.2->-r requirements.txt (line 6))
+#10 3.934   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#10 3.966 Collecting python-dateutil>=2.9.0 (from pandas==3.1.0->-r requirements.txt (line 9))
+#10 3.992   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#10 4.033 Collecting narwhals>=2.0.1 (from scikit-learn==1.9.1->-r requirements.txt (line 10))
+#10 4.061   Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+#10 4.089 Collecting threadpoolctl>=3.5.0 (from scikit-learn==1.9.1->-r requirements.txt (line 10))
+#10 4.116   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#10 4.150 Collecting networkx>=3.0 (from scikit-image==0.26.0->-r requirements.txt (line 11))
+#10 4.176   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+#10 4.211 Collecting imageio!=2.35.0,>=2.33 (from scikit-image==0.26.0->-r requirements.txt (line 11))
+#10 4.238   Downloading imageio-2.38.2-py3-none-any.whl.metadata (9.7 kB)
+#10 4.282 Collecting tifffile>=2022.8.12 (from scikit-image==0.26.0->-r requirements.txt (line 11))
+#10 4.307   Downloading tifffile-2026.11.26-py3-none-any.whl.metadata (32 kB)
+#10 4.340 Collecting packaging>=21 (from scikit-image==0.26.0->-r requirements.txt (line 11))
+#10 4.369   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#10 4.397 Collecting lazy-loader>=0.4 (from scikit-image==0.26.0->-r requirements.txt (line 11))
+#10 4.423   Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+#10 4.455 Collecting cloudpickle>=3.0 (from joblib==1.6.0->-r requirements.txt (line 13))
+#10 4.480   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#10 4.529 Collecting httptools>=0.8.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 4.555   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#10 4.604 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 4.631   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#10 4.678 Collecting uvloop>=0.15.1 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 4.703   Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+#10 4.778 Collecting watchfiles>=0.20 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 4.804   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#10 4.938 Collecting websockets>=13.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 3))
+#10 4.964   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#10 4.997 Collecting tzdata (from python-dateutil>=2.9.0->pandas==3.1.0->-r requirements.txt (line 9))
+#10 5.023   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#10 5.053 Collecting anyio<5,>=4.0.0 (from starlette>=0.46.0->fastapi==0.162.0->-r requirements.txt (line 2))
+#10 5.081   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#10 5.111 Collecting idna>=2.8 (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi==0.162.0->-r requirements.txt (line 2))
+#10 5.136   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#10 5.167 Downloading fastapi-0.162.0-py3-none-any.whl (148 kB)
+#10 5.200 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#10 5.228 Downloading python_multipart-0.0.32-py3-none-any.whl (30 kB)
+#10 5.253 Downloading pydantic-2.14.2-py3-none-any.whl (490 kB)
+#10 5.304 Downloading pydantic_settings-2.16.2-py3-none-any.whl (81 kB)
+#10 5.332 Downloading numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+#10 5.470    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 124.3 MB/s  0:00:00
+#10 5.497 Downloading scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.2 MB)
+#10 5.758    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.2/35.2 MB 134.7 MB/s  0:00:00
+#10 5.787 Downloading pandas-3.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#10 5.861    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 162.2 MB/s  0:00:00
+#10 5.887 Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+#10 5.979    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 107.8 MB/s  0:00:00
+#10 6.014 Downloading scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (13.6 MB)
+#10 6.099    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.6/13.6 MB 159.3 MB/s  0:00:00
+#10 6.125 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#10 6.176    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 142.8 MB/s  0:00:00
+#10 6.202 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#10 6.232 Downloading pydantic_core-2.50.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+#10 6.238    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 412.9 MB/s  0:00:00
+#10 6.266 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#10 6.292 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#10 6.318 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 6.345 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#10 6.371 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 6.396 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+#10 6.398    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 364.6 MB/s  0:00:00
+#10 6.424 Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+#10 6.451 Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+#10 6.476 Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+#10 6.503 Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+#10 6.510    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 396.5 MB/s  0:00:00
+#10 6.539 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#10 6.565 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#10 6.591 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#10 6.617 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#10 6.643 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+#10 6.646    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 960.5 MB/s  0:00:00
+#10 6.672 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#10 6.700 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#10 6.725 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#10 6.755 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#10 6.780 Downloading tifffile-2026.11.26-py3-none-any.whl (281 kB)
+#10 6.816 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 6.841 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#10 6.866 Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+#10 6.899    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 141.1 MB/s  0:00:00
+#10 6.925 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#10 6.951 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#10 6.977 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#10 7.219 Installing collected packages: websockets, uvloop, tzdata, typing-extensions, threadpoolctl, pyyaml, python-multipart, python-dotenv, pillow, packaging, numpy, networkx, narwhals, idna, httptools, h11, cloudpickle, click, annotated-types, annotated-doc, uvicorn, typing-inspection, tifffile, scipy, python-dateutil, pydantic-core, opentelemetry-api, lazy-loader, joblib, imageio, anyio, watchfiles, starlette, scikit-learn, scikit-image, pydantic, pandas, pydantic-settings, fastapi
+#10 20.49 
+#10 20.49 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 cloudpickle-3.1.3 fastapi-0.162.0 h11-0.16.0 httptools-0.9.0 idna-3.20 imageio-2.38.2 joblib-1.6.0 lazy-loader-0.6 narwhals-2.29.0 networkx-3.7 numpy-2.4.6 opentelemetry-api-1.45.2 packaging-26.4 pandas-3.1.0 pillow-13.0.0 pydantic-2.14.2 pydantic-core-2.50.2 pydantic-settings-2.16.2 python-dateutil-4.0.0 python-dotenv-1.2.4 python-multipart-0.0.32 pyyaml-6.0.4 scikit-image-0.26.0 scikit-learn-1.9.1 scipy-1.17.1 starlette-1.10.0 threadpoolctl-3.8.0 tifffile-2026.11.26 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.54.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4
+#10 DONE 21.1s
+
+#11 [runtime 4/7] COPY --from=builder /opt/venv /opt/venv
+#11 DONE 1.1s
+
+#12 [runtime 5/7] COPY --chown=visionq:visionq app/ ./app/
+#12 DONE 0.1s
+
+#13 [runtime 6/7] COPY --chown=visionq:visionq models/ ./models/
+#13 DONE 0.0s
+
+#14 [runtime 7/7] COPY --chown=visionq:visionq frontend/ ./frontend/
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 12.6s done
+#15 exporting manifest sha256:a956dbcb4c88dec8a37c0893cd7c685f6c009df6f6c7c60782dc650aa7d59d99 done
+#15 exporting config sha256:69c17dc4cc1d9da94f8ab3b9a5a8c61af21628b12b44ac8eca54e89a68106509 done
+#15 exporting attestation manifest sha256:6863e49e5df7b8d5bd3d4f4b7e61ccc4fe231082660b962f4b4085c7c7890daa done
+#15 exporting manifest list sha256:166a001c78dc308a900e87f1304788731d0b8330611b8739f2ecbf3145b85cf2 done
+#15 naming to docker.io/library/visionq:pipeline-20261127_225306 done
+#15 unpacking to docker.io/library/visionq:pipeline-20261127_225306
+#15 unpacking to docker.io/library/visionq:pipeline-20261127_225306 2.6s done
+#15 DONE 15.3s
+   -> PASS
+
+────────── [22:54:01] ETAPA: 8 Despliegue local (contenedor)
+$ docker rm -f visionq-pipeline >/dev/null 2>&1; rm -f reports/runtime/audit.jsonl; chmod 777 reports/runtime;      docker run -d --name visionq-pipeline -p 8000:8000 --read-only --tmpfs /tmp      -e VISIONQ_AUDIT_LOG_PATH=/audit/audit.jsonl -v "/home/claude/repo/reports/runtime:/audit" visionq:pipeline-20261127_225306 &&      for i in $(seq 1 40); do curl -sf localhost:8000/api/v1/health && exit 0; sleep 1; done; exit 1
+f177232d0c192c44c61b6b69f2ee90a72185f1b42f9db9bb93a79597d159283d
+{"status":"ok","version":"3.0.0","environment":"container","uptime_s":1.1,"models":{"vision":true,"failure":true}}   -> PASS
+
+────────── [22:54:04] ETAPA: 9 Prueba de humo E2E
+$ bash scripts/smoke_test.sh http://localhost:8000
+== VisionQ smoke test contra http://localhost:8000 (2026-11-28T04:54:04Z)
+  [OK]    GET  /api/v1/health -> HTTP 200
+  [OK]    GET  /api/v1/models -> HTTP 200
+  [OK]    GET  /ui/ (frontend) -> HTTP 200
+  [OK]    GET  /openapi.json -> HTTP 200
+  [OK]    POST /api/v1/inspect (scratches) -> HTTP 200
+  [OK]    POST /api/v1/inspect/batch (3 img) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (normal) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (riesgo) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (inválido -> 422) -> HTTP 422
+  [OK]    POST /api/v1/inspect (texto -> 415) -> HTTP 415
+  [OK]    GET  /api/v1/metrics -> HTTP 200
+== Resultado: 11 OK, 0 fallas
+   -> PASS
+
+────────── [22:54:04] ETAPA: 10 Tráfico simulado (nominal+sensores)
+$ python -m mlops.simulate_traffic --scenario nominal --n 150 > reports/runtime/sim_nominal.json &&      python -m mlops.simulate_traffic --scenario sensores --n 300 > reports/runtime/sim_sensores.json
+   -> PASS
+
+────────── [22:54:12] ETAPA: 11 Monitoreo de deriva
+$ python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix nom- --name pipeline_nominal &&      python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix sen- --name pipeline_sensores
+[OK       ] psi_mean_intensity           valor=0.022  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_dynamic_range            valor=0.0311  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_noise_sigma              valor=0.0205  (aviso 0.1 / crítico 0.25)  -> MLOps
+[OK       ] psi_confidence               valor=0.0514  (aviso 0.1 / crítico 0.25)  -> Líder IA
+[OK       ] psi_predicted_class          valor=0.0247  (aviso 0.1 / crítico 0.25)  -> Calidad
+[OK       ] manual_review_rate           valor=0.0  (aviso 0.05 / crítico 0.1)  -> Calidad
+[OK       ] ood_rate                     valor=0.0  (aviso 0.02 / crítico 0.05)  -> MLOps
+[OK       ] latency_p95_ms               valor=35.31  (aviso 200 / crítico 300)  -> TI/OT
+[OK       ] human_ai_agreement           valor=1.0  (aviso 0.95 / crítico 0.9)  -> Calidad
+ESTADO GLOBAL [pipeline_nominal]: OK  (170 eventos)  -> reports/monitoring/pipeline_nominal
+[OK       ] psi_air_temperature_k        valor=0.0146  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_process_temperature_k    valor=0.0232  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_rotational_speed_rpm     valor=0.0329  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_torque_nm                valor=0.0175  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] psi_tool_wear_min            valor=0.0245  (aviso 0.1 / crítico 0.25)  -> Mantenimiento
+[OK       ] out_of_range_rate            valor=0.0  (aviso 0.02 / crítico 0.05)  -> Mantenimiento
+[OK       ] predicted_failure_rate       valor=0.03  (aviso 0.08 / crítico 0.15)  -> Mantenimiento
+ESTADO GLOBAL [pipeline_sensores]: OK  (300 eventos)  -> reports/monitoring/pipeline_sensores
+   -> PASS
+
+══════════ RESUMEN (22:54:14)
+PASS  1 Lint (ruff)                                  0s
+PASS  2 Validación de datos                         1s
+PASS  3 Pruebas pytest (código+datos+modelo)        7s
+PASS  4 Consistencia GitOps                          0s
+PASS  5 Compuerta de calidad (visión, ci)           4s
+PASS  6 Compuerta de calidad (fallas)                2s
+PASS  7 Build de imagen Docker                       41s
+PASS  8 Despliegue local (contenedor)                3s
+PASS  9 Prueba de humo E2E                           0s
+PASS  10 Tráfico simulado (nominal+sensores)        8s
+PASS  11 Monitoreo de deriva                         2s

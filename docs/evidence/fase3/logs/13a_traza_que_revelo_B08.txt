@@ -1,0 +1,68 @@
+$ python -m mlops.trace --audit reports/runtime/drift/audit.jsonl --request-id drl-0000
+== Traza de auditoría drl-0000 ==
+[1] 2026-11-28T04:54:42  inspection  modelo visionq-vision v3.0-aug2 (sha d9d0cb6d7d75)
+    entrada sha256=0b4a3f6eb2aa6003  archivo=pitted_surface_16.jpg  calidad=['IMAGEN_SOBREEXPUESTA', 'IMAGEN_UNIFORME_SIN_TEXTURA']
+    predicción=scratches conf=0.7576  OOD=True  decisión=REVISION_MANUAL  motivo: Calidad de captura insuficiente: IMAGEN_SOBREEXPUESTA, IMAGEN_UNIFORME_SIN_TEXTURA
+[2] 2026-11-28T04:54:42  revisor rev-sim-1: etiqueta=pitted_surface  concuerda=False  (revisión de pieza marcada)
+[3] registro: vision v3 (3.0-aug2)  evento=promote  commit=85eacfaa  gate=reports/gate/vision_gate_v3b.json
+    sha256 del artefacto coincide con el evento: True
+[4] MLflow run train-v3.0-aug2 (b7db6888): commit=85eacfaa datos=d37be0eeed021935  métricas={'cv_f1_macro': 0.9036, 'test_accuracy': 0.9718, 'test_f1_macro': 0.9717, 'mean_confidence_test': 0.8561}
+Traza guardada en reports/audit/trace_drl-0000.json
+
+$ curl -s localhost:8000/api/v1/audit/drl-0000
+{
+    "event": {
+        "ts": "2026-11-28T04:54:42",
+        "event": "inspection",
+        "request_id": "drl-0000",
+        "model_name": "visionq-vision",
+        "model_version": "3.0-aug2",
+        "model_sha256": "d9d0cb6d7d75",
+        "feature_version": "1.0.0",
+        "input_sha256": "0b4a3f6eb2aa6003",
+        "filename": "pitted_surface_16.jpg",
+        "defect_class": "scratches",
+        "confidence": 0.7576,
+        "decision": "REVISION_MANUAL",
+        "decision_reason": "Calidad de captura insuficiente: IMAGEN_SOBREEXPUESTA, IMAGEN_UNIFORME_SIN_TEXTURA",
+        "out_of_distribution": true,
+        "ood_score": -0.6405,
+        "quality": {
+            "width": 200,
+            "height": 200,
+            "mean_intensity": 254.94,
+            "std_intensity": 0.65,
+            "noise_sigma": 0.06,
+            "dynamic_range": 2.0,
+            "flags": [
+                "IMAGEN_SOBREEXPUESTA",
+                "IMAGEN_UNIFORME_SIN_TEXTURA"
+            ]
+        },
+        "latency_ms": 24.73,
+        "confidence_threshold": 0.6
+    },
+    "feedback": [
+        {
+            "ts": "2026-11-28T04:54:42",
+            "event": "feedback",
+            "request_id": "drl-0000",
+            "model_version": "3.0-aug2",
+            "predicted": "scratches",
+            "reviewer_label": "pitted_surface",
+            "reviewer_decision": null,
+            "reviewer": "rev-sim-1",
+            "comment": "revisi\u00f3n de pieza marcada",
+            "agreed": false
+        }
+
+$ python -m mlops.trace --audit reports/runtime/drift/audit.jsonl --request-id sdr-0003
+== Traza de auditoría sdr-0003 ==
+[1] 2026-11-28T04:54:49  failure_prediction  modelo visionq-failure v2.0-hgb-mono (sha 87c0bcc52abd)
+    entradas={'type': 'L', 'air_temperature_k': 305.3, 'process_temperature_k': 314.9, 'rotational_speed_rpm': 1760.0, 'torque_nm': 23.9, 'tool_wear_min': 76.0}
+    p(falla)=0.0 umbral=0.84 -> OPERACION_NORMAL (BAJO)
+[2] sin retroalimentación humana para este evento
+[3] registro: failure v3 (2.0-hgb-mono)  evento=promote  commit=85eacfaa  gate=reports/gate/failure_gate.json
+    sha256 del artefacto coincide con el evento: True
+[4] MLflow run train-v2.0-hgb-mono (d2418242): commit=85eacfaa datos=043ea9b81a351de6  métricas={'test_roc_auc': 0.9835, 'test_pr_auc': 0.9012, 'test_precision': 0.95, 'test_recall': 0.8382}
+Traza guardada en reports/audit/trace_sdr-0003.json

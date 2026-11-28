@@ -1,0 +1,18 @@
+Manifest actualizado: data/manifest.json
+[PASS] ai4i     columnas_esperadas                     {"faltantes": []}
+[PASS] ai4i     tipos_numericos                        {"columnas": []}
+[PASS] ai4i     sin_nulos                              {"nulos": 0}
+[PASS] ai4i     udi_unico                              {"duplicados": 0}
+[PASS] ai4i     tipo_en_LMH                            {"valores": ["H", "L", "M"]}
+[PASS] ai4i     rangos_fisicos                         {"Air temperature [K]": 0, "Process temperature [K]": 0, "Rotational speed [rpm]": 0, "Tor
+[PASS] ai4i     coherencia_T_proceso>=T_aire           {"filas": 0}
+[PASS] ai4i     tasa_positivos_2-5%                    {"tasa": 0.0339}
+[WARN] ai4i     coherencia_etiqueta_vs_modos           {"falla_sin_modo": 9, "modo_sin_falla": 18, "nota": "inconsistencia documentada del datase
+[PASS] ai4i     huella_coincide_con_manifest           {"sha256": "59db4f1d9c34c581", "esperado": "sin manifest"}
+[FAIL] neu_det  300_imagenes_por_clase                 {"crazing": 295, "inclusion": 296, "patches": 295, "pitted_surface": 294, "rolled-in_scale
+[PASS] neu_det  imagenes_decodificables                {"corruptas": []}
+[PASS] neu_det  tamano_200x200                         {"(200, 200)": 1800}
+[FAIL] neu_det  escala_de_grises                       {"RGB": 1800}
+[WARN] neu_det  sin_duplicados_exactos                 {"grupos": 1}
+[PASS] neu_det  sin_fuga_entrenamiento_vs_externa      {"pares": [], "nota": "Validation_Images comparte nombres con IMAGES; se verifica por cont
+Resultado: RECHAZADO (16 chequeos, 2 críticos fallidos, 2 advertencias)

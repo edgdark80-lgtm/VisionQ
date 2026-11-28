@@ -1,0 +1,25 @@
+$ python training/train_vision.py --mlflow --register --model-version 3.0-cn --feature-version 1.1.0 --contrast-min 0.35 --ood-trees 100 --out models/candidates/vision_v3 --run-name train-v3.0-cn
+2026-11-27T22:27:46-06:00
+Imágenes encontradas: 1770
+Entrenamiento: (7080, 374) (1416 originales + aumentos); prueba: (354, 374); 113.0s
+Mejores hiperparámetros: {'clf__estimator__C': 10, 'clf__estimator__gamma': 'scale'} CV f1_macro: 0.8863
+max|z| entrenamiento: p50=2.29 p99.5=7.78 -> umbral 11.67
+/home/claude/venv/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+  color_warning(
+/home/claude/venv/lib/python3.11/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+  color_warning(
+2026/11/27 22:33:11 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Registered model 'visionq-vision' already exists. Creating a new version of this model...
+Created version '2' of model 'visionq-vision'.
+Registrado visionq-vision v2 (alias candidate)
+{
+  "test_accuracy": 0.9492,
+  "test_f1_macro": 0.949,
+  "cv_f1_macro": 0.8863
+}
+mlflow_run_id=b598d5d2caa74c7a80ef590af7443231
+
+real	5m25.363s
+user	8m24.429s
+sys	0m0.968s
+2026-11-27T22:33:12-06:00

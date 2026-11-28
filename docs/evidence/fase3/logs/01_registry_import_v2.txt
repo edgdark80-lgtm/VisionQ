@@ -1,0 +1,21 @@
+$ python -m mlops.registry import --kind vision --bundle models/vision_model.joblib --run-name v2-fase2-import
+2026-11-27T22:27:32-06:00
+2026/11/27 22:27:33 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /home/claude/venv/lib/python3.11/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+  color_warning(
+  color_warning(
+2026/11/27 22:27:36 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/11/27 22:27:36 INFO mlflow.store.db.utils: Updating database tables
+2026/11/27 22:27:37 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Successfully registered model 'visionq-vision'.
+Created version '1' of model 'visionq-vision'.
+visionq-vision v1 registrado (alias=champion) run=7c8166488d574ac3a066dc5f4c04e8aa
+$ python -m mlops.registry import --kind failure --bundle models/failure_model.joblib --model-version 1.0-rf --run-name rf-fase2-import
+2026/11/27 22:27:39 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /home/claude/venv/lib/python3.11/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+  color_warning(
+  color_warning(
+2026/11/27 22:27:40 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Successfully registered model 'visionq-failure'.
+Created version '1' of model 'visionq-failure'.
+visionq-failure v1 registrado (alias=champion) run=289c97b7fd79436bb0f09b8b83d75000
+vision   champion: 2.0-aug (registry v1, sha bdf9680baae9)  eventos: 1
+failure  champion: 1.0-rf (registry v1, sha 02fa218b1b2a)  eventos: 1

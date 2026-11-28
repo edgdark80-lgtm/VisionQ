@@ -1,0 +1,56 @@
+{
+  "scenario": "nominal",
+  "base_url": "http://localhost:8000",
+  "api_version": "3.0.0",
+  "model_versions": {
+    "vision": "3.0-aug2",
+    "failure": "2.0-hgb-mono"
+  },
+  "seconds": 4.5,
+  "client_stats": {
+    "sent": 150,
+    "http_errors": 0,
+    "decisions": {
+      "RECHAZO": 81,
+      "RETRABAJO": 69
+    },
+    "feedback": 20,
+    "correct_auto": 148,
+    "auto": 150,
+    "accuracy_on_auto": 0.9867
+  },
+  "server_summary": {
+    "window_events": 150,
+    "inspections": 150,
+    "failure_predictions": 0,
+    "vision": {
+      "model_versions": {
+        "3.0-aug2": 150
+      },
+      "decisions": {
+        "RECHAZO": 81,
+        "RETRABAJO": 69
+      },
+      "predicted_classes": {
+        "pitted_surface": 30,
+        "patches": 23,
+        "inclusion": 26,
+        "rolled-in_scale": 28,
+        "crazing": 25,
+        "scratches": 18
+      },
+      "manual_review_rate": 0.0,
+      "ood_rate": 0.0,
+      "mean_confidence": 0.8568,
+      "mean_intensity": 130.95,
+      "latency_ms_p50": 24.05,
+      "latency_ms_p95": 31.6
+    },
+    "feedback": {
+      "n": 20,
+      "human_ai_agreement": 1.0,
+      "n_blind_audit": 20,
+      "manual_review_class_hint_accuracy": null
+    }
+  }
+}

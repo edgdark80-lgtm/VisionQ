@@ -1,0 +1,105 @@
+{
+  "name": "nominal",
+  "n_events": 170,
+  "alerts": [
+    {
+      "signal": "psi_mean_intensity",
+      "value": 0.022,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "psi_dynamic_range",
+      "value": 0.0311,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "psi_noise_sigma",
+      "value": 0.0205,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "psi_confidence",
+      "value": 0.0514,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Líder IA",
+      "runbook": "RB-02 Deriva de predicción"
+    },
+    {
+      "signal": "psi_predicted_class",
+      "value": 0.0247,
+      "status": "OK",
+      "warning": 0.1,
+      "critical": 0.25,
+      "owner": "Calidad",
+      "runbook": "RB-02 Deriva de predicción"
+    },
+    {
+      "signal": "manual_review_rate",
+      "value": 0.0,
+      "status": "OK",
+      "warning": 0.05,
+      "critical": 0.1,
+      "owner": "Calidad",
+      "runbook": "RB-03 Carga del revisor"
+    },
+    {
+      "signal": "ood_rate",
+      "value": 0.0,
+      "status": "OK",
+      "warning": 0.02,
+      "critical": 0.05,
+      "owner": "MLOps",
+      "runbook": "RB-01 Deriva de captura"
+    },
+    {
+      "signal": "latency_p95_ms",
+      "value": 31.6,
+      "status": "OK",
+      "warning": 200,
+      "critical": 300,
+      "owner": "TI/OT",
+      "runbook": "RB-04 Latencia"
+    },
+    {
+      "signal": "human_ai_agreement",
+      "value": 1.0,
+      "status": "OK",
+      "warning": 0.95,
+      "critical": 0.9,
+      "owner": "Calidad",
+      "runbook": "RB-05 Concordancia humano-IA (R5)"
+    }
+  ],
+  "vision": {
+    "n": 150,
+    "model_versions": {
+      "3.0-aug2": 150
+    },
+    "psi_mean_intensity": 0.02203696960845735,
+    "psi_dynamic_range": 0.0311173751116512,
+    "psi_noise_sigma": 0.020466195849038936,
+    "psi_confidence": 0.05140731463969178,
+    "psi_predicted_class": 0.024727740678042204,
+    "manual_review_rate": 0.0,
+    "ood_rate": 0.0,
+    "latency_p95_ms": 31.6,
+    "human_ai_agreement": 1.0,
+    "n_feedback": 20
+  },
+  "failure": {},
+  "overall": "OK"
+}

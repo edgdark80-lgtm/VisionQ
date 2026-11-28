@@ -1,0 +1,8 @@
+$ python -m mlops.registry promote --kind vision --candidate-dir models/candidates/vision_v3b --gate-report reports/gate/vision_gate_v3b.json --approved-by 'Rene (dueño del modelo)'
+PROMOVIDO visionq-vision v3 (3.0-aug2) -> champion; previous-champion = 2.0-aug
+$ python -m mlops.registry promote --kind failure --candidate-dir models/candidates/failure_v2 --gate-report reports/gate/failure_gate.json --approved-by 'Rene (dueño del modelo)'
+PROMOVIDO visionq-failure v3 (2.0-hgb-mono) -> champion; previous-champion = 1.0-rf
+vision   champion: 3.0-aug2 (registry v3, sha d9d0cb6d7d75)  eventos: 2
+failure  champion: 2.0-hgb-mono (registry v3, sha 87c0bcc52abd)  eventos: 2
+RECHAZO registrado: vision 3.0-cn -> ['f1_macro_prueba', 'sin_regresion_f1', 'recall_minimo_por_clase', 'brecha_recall_entre_clases', 'deteccion_entradas_ajenas', 'robustez_peor_perturbacion', 'sin_regresion_robustez_media']
+RECHAZO registrado: failure 1.1-rf -> ['monotonia_desgaste']

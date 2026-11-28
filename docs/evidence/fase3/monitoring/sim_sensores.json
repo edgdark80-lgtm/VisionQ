@@ -1,0 +1,64 @@
+{
+  "scenario": "sensores",
+  "base_url": "http://localhost:8000",
+  "api_version": "3.0.0",
+  "model_versions": {
+    "vision": "3.0-aug2",
+    "failure": "2.0-hgb-mono"
+  },
+  "seconds": 2.1,
+  "client_stats": {
+    "sent": 300,
+    "http_errors": 0,
+    "predictions": {
+      "OPERACION_NORMAL": 291,
+      "FALLA_PROBABLE": 9
+    }
+  },
+  "server_summary": {
+    "window_events": 600,
+    "inspections": 300,
+    "failure_predictions": 300,
+    "vision": {
+      "model_versions": {
+        "3.0-aug2": 300
+      },
+      "decisions": {
+        "RECHAZO": 153,
+        "RETRABAJO": 131,
+        "REVISION_MANUAL": 16
+      },
+      "predicted_classes": {
+        "pitted_surface": 65,
+        "patches": 39,
+        "inclusion": 54,
+        "rolled-in_scale": 58,
+        "crazing": 41,
+        "scratches": 43
+      },
+      "manual_review_rate": 0.0533,
+      "ood_rate": 0.0167,
+      "mean_confidence": 0.8413,
+      "mean_intensity": 147.21,
+      "latency_ms_p50": 24.01,
+      "latency_ms_p95": 29.76
+    },
+    "failure": {
+      "model_versions": {
+        "2.0-hgb-mono": 300
+      },
+      "predictions": {
+        "OPERACION_NORMAL": 291,
+        "FALLA_PROBABLE": 9
+      },
+      "mean_probability": 0.037,
+      "out_of_range_rate": 0.0
+    },
+    "feedback": {
+      "n": 54,
+      "human_ai_agreement": 0.9474,
+      "n_blind_audit": 38,
+      "manual_review_class_hint_accuracy": 0.5
+    }
+  }
+}

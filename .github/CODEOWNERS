@@ -1,0 +1,7 @@
+# Gobernanza (Fase III): cambios a modelos, umbrales y entornos requieren revisión del dueño.
+# Al escalar el equipo: Líder IA (modelos), Calidad (umbrales de decisión), TI/OT (despliegue).
+/models/                     @edgdark80-lgtm
+/mlops/gate_config.yaml      @edgdark80-lgtm
+/monitoring/alert_rules.yaml @edgdark80-lgtm
+/deploy/environments/        @edgdark80-lgtm
+/.github/workflows/          @edgdark80-lgtm
