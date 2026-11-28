@@ -1,0 +1,1159 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {0f54bae2-4676-48bc-b53e-46d01157af40}
+Region: southcentralus
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Packages: write
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'docker/setup-buildx-action@v3' (SHA:8d2750c68a42422c14e847fe6c8ac0403b4cbd6f)
+Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+Download action repository 'docker/build-push-action@v6' (SHA:10e90e3645eae34f1e60eeb005ba3a3d33f178e8)
+Complete job name: Publicar imagen versionada (GHCR)
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> v3.0.0
+Note: switching to 'refs/tags/v3.0.0'.
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+  git switch -c <new-branch-name>
+Or undo this operation with:
+  git switch -
+Turn off this advice by setting config variable advice.detachedHead to false
+HEAD is now at 3f2686c Merge pull request #1 from edgdark80-lgtm/fase3-mlops
+3f2686c27508f651c2f627d8150297ed770ce0d0
+with:
+  driver: docker-container
+  use: true
+  keep-state: false
+  cache-binary: true
+  cleanup: true
+  install: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+(node:2389) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Client: Docker Engine - Community
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 10:24:04 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 10:24:04 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 6
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: runc io.containerd.runc.v2
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 4
+ Total Memory: 15.61GiB
+ Name: runnervm3lb7s
+ ID: a6d3115e-9d26-40a8-b55a-6b18da56de28
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+[
+  {
+    "Name": "default",
+    "Metadata": {},
+    "Endpoints": {
+      "docker": {
+        "Host": "unix:///var/run/docker.sock",
+        "SkipTLSVerify": false
+      }
+    },
+    "TLSMaterial": {},
+    "Storage": {
+      "MetadataPath": "<IN MEMORY>",
+      "TLSPath": "<IN MEMORY>"
+    }
+  }
+]
+builder-173f995e-20ff-463b-820a-1f51c312a9ff
+#1 [internal] booting buildkit
+#1 pulling image moby/buildkit:buildx-stable-1
+#1 pulling image moby/buildkit:buildx-stable-1 3.0s done
+#1 creating container buildx_buildkit_builder-173f995e-20ff-463b-820a-1f51c312a9ff0
+#1 creating container buildx_buildkit_builder-173f995e-20ff-463b-820a-1f51c312a9ff0 2.5s done
+Name:          builder-173f995e-20ff-463b-820a-1f51c312a9ff
+Driver:        docker-container
+Last Activity: 2026-11-28 17:07:35 +0000 UTC
+Nodes:
+Name:                  builder-173f995e-20ff-463b-820a-1f51c312a9ff0
+Endpoint:              unix:///var/run/docker.sock
+Status:                running
+BuildKit daemon flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+BuildKit version:      v0.35.1
+Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/amd64/v4, linux/386
+Labels:
+ org.mobyproject.buildkit.worker.executor:         oci
+ org.mobyproject.buildkit.worker.hostname:         5d6ed0c99afb
+ org.mobyproject.buildkit.worker.network:          host
+ org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+ org.mobyproject.buildkit.worker.selinux.enabled:  false
+ org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+GC Policy rule#0:
+ All:            false
+ Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+ Keep Duration:  48h0m0s
+ Max Used Space: 488.3MiB
+GC Policy rule#1:
+ All:            false
+ Keep Duration:  1440h0m0s
+ Reserved Space: 9.313GiB
+ Max Used Space: 93.13GiB
+ Min Free Space: 27.01GiB
+GC Policy rule#2:
+ All:            false
+ Reserved Space: 9.313GiB
+ Max Used Space: 93.13GiB
+ Min Free Space: 27.01GiB
+GC Policy rule#3:
+ All:            true
+ Reserved Space: 9.313GiB
+ Max Used Space: 93.13GiB
+ Min Free Space: 27.01GiB
+{
+  "nodes": [
+    {
+      "name": "builder-173f995e-20ff-463b-820a-1f51c312a9ff0",
+      "endpoint": "unix:///var/run/docker.sock",
+      "status": "running",
+      "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+      "buildkit": "v0.35.1",
+      "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386",
+      "features": {
+        "Automatically load images to the Docker Engine image store": true,
+        "Cache export": true,
+        "Direct push": true,
+        "Docker exporter": true,
+        "Multi-platform build": true,
+        "OCI exporter": true
+      },
+      "labels": {
+        "org.mobyproject.buildkit.worker.executor": "oci",
+        "org.mobyproject.buildkit.worker.hostname": "5d6ed0c99afb",
+        "org.mobyproject.buildkit.worker.network": "host",
+        "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+        "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+        "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+      },
+      "gcPolicy": [
+        {
+          "all": false,
+          "filter": [
+            "type==source.local type==exec.cachemount type==source.git.checkout"
+          ],
+          "keepDuration": "48h0m0s",
+          "maxUsedSpace": "488.3MiB"
+        },
+        {
+          "all": false,
+          "keepDuration": "1440h0m0s",
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": false,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": true,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        }
+      ]
+    }
+  ],
+  "name": "builder-173f995e-20ff-463b-820a-1f51c312a9ff",
+  "driver": "docker-container",
+  "lastActivity": "2026-11-28T17:07:35.000Z"
+}
+builder-173f995e-20ff-463b-820a-1f51c312a9ff0: v0.35.1
+with:
+  registry: ghcr.io
+  username: edgdark80-lgtm
+  password: ***
+  logout: true
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Logging into ghcr.io...
+(node:2880) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Login Succeeded!
+with:
+  context: .
+  platforms: linux/amd64
+  push: true
+  labels: org.opencontainers.image.revision=3f2686c27508f651c2f627d8150297ed770ce0d0
+Publicar imagen versionada (GHCR)	Run docker/build-push-action@v6	org.opencontainers.image.version=v3.0.0
+Publicar imagen versionada (GHCR)	Run docker/build-push-action@v6	
+  tags: ghcr.io/edgdark80-lgtm/visionq:v3.0.0
+Publicar imagen versionada (GHCR)	Run docker/build-push-action@v6	ghcr.io/edgdark80-lgtm/visionq:sha-3f2686c27508f651c2f627d8150297ed770ce0d0
+Publicar imagen versionada (GHCR)	Run docker/build-push-action@v6	ghcr.io/edgdark80-lgtm/visionq:latest
+Publicar imagen versionada (GHCR)	Run docker/build-push-action@v6	
+  load: false
+  no-cache: false
+  pull: false
+  github-token: ***
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+(node:2901) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+refs/heads/refs/tags/v3.0.0: read/write
+refs/heads/main: read
+Client: Docker Engine - Community
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 10:24:04 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 10:24:04 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+Server:
+ Containers: 1
+  Running: 1
+  Paused: 0
+  Stopped: 0
+ Images: 7
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 4
+ Total Memory: 15.61GiB
+ Name: runnervm3lb7s
+ ID: a6d3115e-9d26-40a8-b55a-6b18da56de28
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+No proxy configuration found
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+{
+  "nodes": [
+    {
+      "name": "builder-173f995e-20ff-463b-820a-1f51c312a9ff0",
+      "endpoint": "unix:///var/run/docker.sock",
+      "status": "running",
+      "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+      "buildkit": "v0.35.1",
+      "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386",
+      "features": {
+        "Automatically load images to the Docker Engine image store": true,
+        "Cache export": true,
+        "Direct push": true,
+        "Docker exporter": true,
+        "Multi-platform build": true,
+        "OCI exporter": true
+      },
+      "labels": {
+        "org.mobyproject.buildkit.worker.executor": "oci",
+        "org.mobyproject.buildkit.worker.hostname": "5d6ed0c99afb",
+        "org.mobyproject.buildkit.worker.network": "host",
+        "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+        "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+        "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+      },
+      "gcPolicy": [
+        {
+          "all": false,
+          "filter": [
+            "type==source.local type==exec.cachemount type==source.git.checkout"
+          ],
+          "keepDuration": "48h0m0s",
+          "maxUsedSpace": "488.3MiB"
+        },
+        {
+          "all": false,
+          "keepDuration": "1440h0m0s",
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": false,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": true,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        }
+      ]
+    }
+  ],
+  "name": "builder-173f995e-20ff-463b-820a-1f51c312a9ff",
+  "driver": "docker-container",
+  "lastActivity": "2026-11-28T17:07:35.000Z"
+}
+#0 building with "builder-173f995e-20ff-463b-820a-1f51c312a9ff" instance using docker-container driver
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.37kB 0.0s done
+#2 [auth] library/python:pull token for registry-1.docker.io
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#4 [internal] load .dockerignore
+#4 transferring context: 286B done
+#5 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#5 ...
+#6 [internal] load build context
+#6 transferring context: 12.36MB 0.1s done
+#5 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 [builder 2/4] RUN python -m venv /opt/venv
+#7 ...
+#8 [runtime 2/7] RUN useradd --create-home --uid 1000 visionq
+#9 [runtime 3/7] WORKDIR /app
+#7 [builder 2/4] RUN python -m venv /opt/venv
+#10 [builder 3/4] COPY requirements.txt .
+#11 0.564    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 34.9 MB/s eta 0:00:00
+#11 4.733    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 309.5 MB/s  0:00:00
+#11 4.810    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 589.2 MB/s  0:00:00
+#11 4.887    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 278.0 MB/s  0:00:00
+#11 4.918    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 621.5 MB/s  0:00:00
+#11 4.986    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 291.8 MB/s  0:00:00
+#11 5.014    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 640.0 MB/s  0:00:00
+#11 5.054    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 245.5 MB/s  0:00:00
+#11 5.203    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 934.0 MB/s  0:00:00
+#11 5.279    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 1.1 GB/s  0:00:00
+#11 5.402    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 664.6 MB/s  0:00:00
+#11 19.18 
+#12 [runtime 4/7] COPY --from=builder /opt/venv /opt/venv
+#13 [runtime 5/7] COPY --chown=visionq:visionq app/ ./app/
+#14 [runtime 6/7] COPY --chown=visionq:visionq models/ ./models/
+#15 [runtime 7/7] COPY --chown=visionq:visionq frontend/ ./frontend/
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 16.3s done
+#16 exporting manifest sha256:4ffa29505fe637537e925ae460ffed316426570dc533b3bd28c44dc20d49dffc done
+#16 exporting config sha256:18384288140619445200184ff75ec7d8e0d50b5d9d3be24a2cef05caecacd14c done
+#16 exporting attestation manifest sha256:942a820f063b9fd1111ffbc7970fee66b76804260663676271188c0ad6650783 done
+#16 exporting manifest list sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962 done
+#16 pushing layers
+#16 ...
+#17 [auth] edgdark80-lgtm/visionq:pull,push token for ghcr.io
+#16 exporting to image
+#16 pushing layers 5.0s done
+#16 pushing manifest for ghcr.io/edgdark80-lgtm/visionq:v3.0.0@sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962
+#16 pushing manifest for ghcr.io/edgdark80-lgtm/visionq:v3.0.0@sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962 2.8s done
+#16 pushing layers 0.3s done
+#16 pushing manifest for ghcr.io/edgdark80-lgtm/visionq:sha-3f2686c27508f651c2f627d8150297ed770ce0d0@sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962
+#16 pushing manifest for ghcr.io/edgdark80-lgtm/visionq:sha-3f2686c27508f651c2f627d8150297ed770ce0d0@sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962 0.8s done
+#16 pushing layers 0.3s done
+#16 pushing manifest for ghcr.io/edgdark80-lgtm/visionq:latest@sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962
+#16 pushing manifest for ghcr.io/edgdark80-lgtm/visionq:latest@sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962 1.1s done
+#18 resolving provenance for metadata file
+sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962
+sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962
+{
+  "buildx.build.provenance": {
+    "builder": {
+      "id": "https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46168782443/attempts/1"
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "materials": [
+      {
+        "uri": "pkg:docker/python@3.11-slim?platform=linux%2Famd64",
+        "digest": {
+          "sha256": "7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+        }
+      }
+    ],
+    "invocation": {
+      "configSource": {
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "dockerfile.v0",
+        "args": {
+          "label:org.opencontainers.image.revision": "3f2686c27508f651c2f627d8150297ed770ce0d0",
+          "label:org.opencontainers.image.version": "v3.0.0"
+        },
+        "locals": [
+          {
+            "name": "context"
+          },
+          {
+            "name": "dockerfile"
+          }
+        ],
+        "root": {
+          "configSource": {
+            "path": "Dockerfile"
+          },
+          "request": {
+            "args": {
+              "label:org.opencontainers.image.revision": "3f2686c27508f651c2f627d8150297ed770ce0d0",
+              "label:org.opencontainers.image.version": "v3.0.0",
+              "vcs:localdir:context": ".",
+              "vcs:localdir:dockerfile": ".",
+              "vcs:revision": "3f2686c27508f651c2f627d8150297ed770ce0d0",
+              "vcs:source": "https://github.com/edgdark80-lgtm/VisionQ"
+            }
+          }
+        },
+        "compatibilityVersion": 30
+      },
+      "environment": {
+        "dockerfileVersion": "1.29.0",
+        "github_actor": "edgdark80-lgtm",
+        "github_actor_id": "239709103",
+        "github_event_name": "push",
+        "github_event_payload": {
+          "after": "3f2686c27508f651c2f627d8150297ed770ce0d0",
+          "base_ref": "refs/heads/main",
+          "before": "0000000000000000000000000000000000000000",
+          "commits": [],
+          "compare": "https://github.com/edgdark80-lgtm/VisionQ/compare/v3.0.0",
+          "created": true,
+          "deleted": false,
+          "forced": false,
+          "head_commit": {
+            "author": {
+              "email": "edgdark80@gmail.com",
+              "name": "edgdark80-lgtm",
+              "username": "edgdark80-lgtm"
+            },
+            "committer": {
+              "email": "noreply@github.com",
+              "name": "GitHub",
+              "username": "web-flow"
+            },
+            "distinct": true,
+            "id": "3f2686c27508f651c2f627d8150297ed770ce0d0",
+            "timestamp": "2026-11-28T11:02:14-06:00",
+            "tree_id": "4dcbba145d65074a85dff92084879a16a33dcd28",
+            "url": "https://github.com/edgdark80-lgtm/VisionQ/commit/3f2686c27508f651c2f627d8150297ed770ce0d0"
+          },
+          "pusher": {
+            "email": "edgdark80@gmail.com",
+            "name": "edgdark80-lgtm"
+          },
+          "ref": "refs/tags/v3.0.0",
+          "repository": {
+            "allow_forking": true,
+            "archive_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/{archive_format}{/ref}",
+            "archived": false,
+            "assignees_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/assignees{/user}",
+            "blobs_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/git/blobs{/sha}",
+            "branches_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/branches{/branch}",
+            "clone_url": "https://github.com/edgdark80-lgtm/VisionQ.git",
+            "collaborators_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/collaborators{/collaborator}",
+            "comments_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/comments{/number}",
+            "commits_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/commits{/sha}",
+            "compare_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/compare/{base}...{head}",
+            "contents_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/contents/{+path}",
+            "contributors_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/contributors",
+            "created_at": 1793333322,
+            "default_branch": "main",
+            "deployments_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/deployments",
+            "description": "Fase II",
+            "disabled": false,
+            "downloads_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/downloads",
+            "events_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/events",
+            "fork": false,
+            "forks": 0,
+            "forks_count": 0,
+            "forks_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/forks",
+            "full_name": "edgdark80-lgtm/VisionQ",
+            "git_commits_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/git/commits{/sha}",
+            "git_refs_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/git/refs{/sha}",
+            "git_tags_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/git/tags{/sha}",
+            "git_url": "git://github.com/edgdark80-lgtm/VisionQ.git",
+            "has_discussions": false,
+            "has_downloads": true,
+            "has_issues": true,
+            "has_pages": false,
+            "has_projects": true,
+            "has_pull_requests": true,
+            "has_wiki": true,
+            "homepage": null,
+            "hooks_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/hooks",
+            "html_url": "https://github.com/edgdark80-lgtm/VisionQ",
+            "id": 1439259239,
+            "is_template": false,
+            "issue_comment_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/issues/comments{/number}",
+            "issue_events_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/issues/events{/number}",
+            "issues_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/issues{/number}",
+            "keys_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/keys{/key_id}",
+            "labels_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/labels{/name}",
+            "language": "Python",
+            "languages_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/languages",
+            "license": null,
+            "master_branch": "main",
+            "merges_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/merges",
+            "milestones_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/milestones{/number}",
+            "mirror_url": null,
+            "name": "VisionQ",
+            "node_id": "R_kgDOVclaZw",
+            "notifications_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/notifications{?since,all,participating}",
+            "open_issues": 0,
+            "open_issues_count": 0,
+            "owner": {
+              "avatar_url": "https://avatars.githubusercontent.com/u/239709103?v=4",
+              "email": "edgdark80@gmail.com",
+              "events_url": "https://api.github.com/users/edgdark80-lgtm/events{/privacy}",
+              "followers_url": "https://api.github.com/users/edgdark80-lgtm/followers",
+              "following_url": "https://api.github.com/users/edgdark80-lgtm/following{/other_user}",
+              "gists_url": "https://api.github.com/users/edgdark80-lgtm/gists{/gist_id}",
+              "gravatar_id": "",
+              "html_url": "https://github.com/edgdark80-lgtm",
+              "id": 239709103,
+              "login": "edgdark80-lgtm",
+              "name": "edgdark80-lgtm",
+              "node_id": "U_kgDODkmrrw",
+              "organizations_url": "https://api.github.com/users/edgdark80-lgtm/orgs",
+              "received_events_url": "https://api.github.com/users/edgdark80-lgtm/received_events",
+              "repos_url": "https://api.github.com/users/edgdark80-lgtm/repos",
+              "site_admin": false,
+              "starred_url": "https://api.github.com/users/edgdark80-lgtm/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/edgdark80-lgtm/subscriptions",
+              "type": "User",
+              "url": "https://api.github.com/users/edgdark80-lgtm",
+              "user_view_type": "public"
+            },
+            "private": false,
+            "pull_request_creation_policy": "all",
+            "pulls_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/pulls{/number}",
+            "pushed_at": 1795885643,
+            "releases_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/releases{/id}",
+            "size": 34888,
+            "ssh_url": "git@github.com:edgdark80-lgtm/VisionQ.git",
+            "stargazers": 0,
+            "stargazers_count": 0,
+            "stargazers_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/stargazers",
+            "statuses_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/statuses/{sha}",
+            "subscribers_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/subscribers",
+            "subscription_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/subscription",
+            "svn_url": "https://github.com/edgdark80-lgtm/VisionQ",
+            "tags_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/tags",
+            "teams_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/teams",
+            "topics": [],
+            "trees_url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ/git/trees{/sha}",
+            "updated_at": "2026-10-31T04:45:30Z",
+            "url": "https://api.github.com/repos/edgdark80-lgtm/VisionQ",
+            "visibility": "public",
+            "watchers": 0,
+            "watchers_count": 0,
+            "web_commit_signoff_required": false
+          },
+          "sender": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/239709103?v=4",
+            "events_url": "https://api.github.com/users/edgdark80-lgtm/events{/privacy}",
+            "followers_url": "https://api.github.com/users/edgdark80-lgtm/followers",
+            "following_url": "https://api.github.com/users/edgdark80-lgtm/following{/other_user}",
+            "gists_url": "https://api.github.com/users/edgdark80-lgtm/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/edgdark80-lgtm",
+            "id": 239709103,
+            "login": "edgdark80-lgtm",
+            "node_id": "U_kgDODkmrrw",
+            "organizations_url": "https://api.github.com/users/edgdark80-lgtm/orgs",
+            "received_events_url": "https://api.github.com/users/edgdark80-lgtm/received_events",
+            "repos_url": "https://api.github.com/users/edgdark80-lgtm/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/edgdark80-lgtm/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/edgdark80-lgtm/subscriptions",
+            "type": "User",
+            "url": "https://api.github.com/users/edgdark80-lgtm",
+            "user_view_type": "public"
+          }
+        },
+        "github_job": "publish",
+        "github_ref": "refs/tags/v3.0.0",
+        "github_ref_name": "v3.0.0",
+        "github_ref_protected": "false",
+        "github_ref_type": "tag",
+        "github_repository": "edgdark80-lgtm/VisionQ",
+        "github_repository_id": "1439259239",
+        "github_repository_owner": "edgdark80-lgtm",
+        "github_repository_owner_id": "239709103",
+        "github_run_attempt": "1",
+        "github_run_id": "46168782443",
+        "github_run_number": "2",
+        "github_runner_arch": "X64",
+        "github_runner_environment": "github-hosted",
+        "github_runner_image_os": "ubuntu26",
+        "github_runner_image_version": "20261122.9.1",
+        "github_runner_name": "GitHub Actions 1000000022",
+        "github_runner_os": "Linux",
+        "github_runner_tracking_id": "github_0b9c8a65-4728-423a-aa91-fc263c4d989e",
+        "github_server_url": "https://github.com",
+        "github_triggering_actor": "edgdark80-lgtm",
+        "github_workflow": "CD · Release y despliegue (GitOps)",
+        "github_workflow_ref": "edgdark80-lgtm/VisionQ/.github/workflows/cd.yml@refs/tags/v3.0.0",
+        "github_workflow_sha": "3f2686c27508f651c2f627d8150297ed770ce0d0",
+        "platform": "linux/amd64"
+      }
+    }
+  },
+  "buildx.build.ref": "builder-173f995e-20ff-463b-820a-1f51c312a9ff/builder-173f995e-20ff-463b-820a-1f51c312a9ff0/rnk4ryvb16x4okjc72vthceia",
+  "containerimage.descriptor": {
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "digest": "sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962",
+    "size": 856
+  },
+  "containerimage.digest": "sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962",
+  "image.name": "ghcr.io/edgdark80-lgtm/visionq:v3.0.0,ghcr.io/edgdark80-lgtm/visionq:sha-3f2686c27508f651c2f627d8150297ed770ce0d0,ghcr.io/edgdark80-lgtm/visionq:latest"
+}
+builder-173f995e-20ff-463b-820a-1f51c312a9ff/builder-173f995e-20ff-463b-820a-1f51c312a9ff0/rnk4ryvb16x4okjc72vthceia
+Build summary supported!
+echo "Imagen publicada ghcr.io/edgdark80-lgtm/visionq:v3.0.0 @ sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962" >> "$GITHUB_STEP_SUMMARY"
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Post job cleanup.
+exporting build record to /home/runner/work/_temp/docker-actions-toolkit-3X24lq/export
+(node:3333) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Build record written to /home/runner/work/_temp/docker-actions-toolkit-3X24lq/export/edgdark80-lgtm~VisionQ~RNK4RY.dockerbuild (63.94 KB)
+Uploading edgdark80-lgtm~VisionQ~RNK4RY.dockerbuild to blob storage
+Beginning upload of artifact content to blob storage
+(node:3333) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 65476
+Finished uploading artifact content to blob storage!
+SHA256 hash of uploaded artifact is 624f566b59a0d23e1e8eaad4a17ff8d83d705d895254713d2a5f1c441812a48a
+Finalizing artifact upload
+Artifact successfully finalized (15273445167)
+Artifact download URL: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46168782443/artifacts/15273445167
+Writing summary
+State not set
+Post job cleanup.
+(node:3480) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Removing login credentials for ghcr.io
+State not set
+Post job cleanup.
+(node:3500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+builder-173f995e-20ff-463b-820a-1f51c312a9ff removed
+State not set
+Post job cleanup.
+git version 2.56.1
+Evaluate and set job outputs
+Set output 'digest'
+Cleaning up orphan processes
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {edfba597-780f-4f1c-8dd4-846abd070a2b}
+Region: westus
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Packages: write
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: Desplegar en staging (estado deseado: deploy/environments/staging.yaml)
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> v3.0.0
+Note: switching to 'refs/tags/v3.0.0'.
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+  git switch -c <new-branch-name>
+Or undo this operation with:
+  git switch -
+Turn off this advice by setting config variable advice.detachedHead to false
+HEAD is now at 3f2686c Merge pull request #1 from edgdark80-lgtm/fase3-mlops
+3f2686c27508f651c2f627d8150297ed770ce0d0
+TAG=$(grep -E '^\s*tag:' deploy/environments/staging.yaml | awk '{print $2}' | tr -d '"')
+echo "tag=$TAG" >> "$GITHUB_OUTPUT"; echo "Etiqueta deseada en staging: $TAG"
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Etiqueta deseada en staging: v3.0.0
+with:
+  registry: ghcr.io
+  username: edgdark80-lgtm
+  password: ***
+  logout: true
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Logging into ghcr.io...
+(node:2483) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Login Succeeded!
+docker pull ghcr.io/edgdark80-lgtm/visionq:v3.0.0
+mkdir -p reports/runtime && chmod 777 reports/runtime
+docker run -d --name visionq -p 8000:8000 --read-only --tmpfs /tmp -e VISIONQ_ENVIRONMENT=staging \
+  -e VISIONQ_AUDIT_LOG_PATH=/audit/audit.jsonl -v "$PWD/reports/runtime:/audit" ghcr.io/edgdark80-lgtm/visionq:v3.0.0
+for i in $(seq 1 30); do curl -sf localhost:8000/api/v1/health && break; sleep 1; done
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+v3.0.0: Pulling from edgdark80-lgtm/visionq
+c6b896260f0f: Pulling fs layer
+8c5083698438: Pulling fs layer
+03bf319e97a9: Pulling fs layer
+fd16911ea5cc: Pulling fs layer
+ce5d52b46744: Pulling fs layer
+7bbe0586d373: Pulling fs layer
+fca2c4cfa928: Pulling fs layer
+ac4f3e55c849: Pulling fs layer
+7cb68d39cd28: Pulling fs layer
+40748add9f4f: Pulling fs layer
+44136fa355b3: Already exists
+7cb68d39cd28: Download complete
+8c5083698438: Download complete
+03bf319e97a9: Download complete
+9202874e779d: Download complete
+ac4f3e55c849: Download complete
+ce5d52b46744: Download complete
+40748add9f4f: Download complete
+fca2c4cfa928: Download complete
+7bbe0586d373: Download complete
+fd16911ea5cc: Download complete
+40748add9f4f: Pull complete
+ac4f3e55c849: Pull complete
+7cb68d39cd28: Pull complete
+03bf319e97a9: Pull complete
+ce5d52b46744: Pull complete
+7bbe0586d373: Pull complete
+c6b896260f0f: Download complete
+fca2c4cfa928: Pull complete
+fd16911ea5cc: Pull complete
+c6b896260f0f: Pull complete
+8c5083698438: Pull complete
+Digest: sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962
+Status: Downloaded newer image for ghcr.io/edgdark80-lgtm/visionq:v3.0.0
+ghcr.io/edgdark80-lgtm/visionq:v3.0.0
+c3642ead92b7acb3d329616eeb3de9b21fa6a27c0ea0c710d14a1b3c13294b59
+{"status":"ok","version":"3.0.0","environment":"staging","uptime_s":1.3,"models":{"vision":true,"failure":true}}
+SMOKE_OUT=reports/runtime/smoke bash scripts/smoke_test.sh http://localhost:8000
+curl -s localhost:8000/api/v1/models | python3 -m json.tool | head -40
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+== VisionQ smoke test contra http://localhost:8000 (2026-11-28T17:09:16Z)
+  [OK]    GET  /api/v1/health -> HTTP 200
+  [OK]    GET  /api/v1/models -> HTTP 200
+  [OK]    GET  /ui/ (frontend) -> HTTP 200
+  [OK]    GET  /openapi.json -> HTTP 200
+  [OK]    POST /api/v1/inspect (scratches) -> HTTP 200
+  [OK]    POST /api/v1/inspect/batch (3 img) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (normal) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (riesgo) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (inválido -> 422) -> HTTP 422
+  [OK]    POST /api/v1/inspect (texto -> 415) -> HTTP 415
+  [OK]    GET  /api/v1/metrics -> HTTP 200
+== Resultado: 11 OK, 0 fallas
+{
+    "vision": {
+        "trained_at": "2026-11-27T22:43:53",
+        "feature_version": "1.0.0",
+        "metrics": {
+            "test_accuracy": 0.9718,
+            "test_f1_macro": 0.9717,
+            "cv_f1_macro": 0.9036
+        },
+        "model_version": "3.0-aug2",
+        "sha256": "d9d0cb6d7d75",
+        "mlflow_run_id": "b7db6888114d445593d5110361fcf1e8",
+        "classes": [
+            "crazing",
+            "inclusion",
+            "patches",
+            "pitted_surface",
+            "rolled-in_scale",
+            "scratches"
+        ],
+        "confidence_threshold": 0.6
+    },
+    "failure": {
+        "trained_at": "2026-11-27T22:50:40",
+        "metrics": {
+            "test_roc_auc": 0.9835,
+            "test_pr_auc": 0.9012,
+            "test_f1": 0.8906,
+            "test_precision": 0.95,
+            "test_recall": 0.8382
+        },
+        "threshold": 0.84,
+        "model_version": "2.0-hgb-mono",
+        "sha256": "87c0bcc52abd",
+        "mlflow_run_id": "d2418242ace74490892dd530a4087f52"
+    }
+}
+with:
+  name: despliegue-staging
+  path: reports/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+(node:2698) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+With the provided path, there will be 12 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:2698) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 10649
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 5c0cfa14066f714d73ccee4fd814ea9439597183bd807a7c4387746900df24e8
+Finalizing artifact upload
+Artifact despliegue-staging.zip successfully finalized. Artifact ID 15272920898
+Artifact despliegue-staging has been successfully uploaded! Final size is 10649 bytes. Artifact ID is 15272920898
+Artifact download URL: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46168782443/artifacts/15272920898
+Post job cleanup.
+(node:2710) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Removing login credentials for ghcr.io
+State not set
+Post job cleanup.
+git version 2.56.1
+Cleaning up orphan processes
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {6e57876e-1905-4395-ba7c-97b8b8e3f724}
+Region: eastus2
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Packages: write
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: Desplegar en producción (requiere aprobación del entorno)
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> v3.0.0
+Note: switching to 'refs/tags/v3.0.0'.
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+  git switch -c <new-branch-name>
+Or undo this operation with:
+  git switch -
+Turn off this advice by setting config variable advice.detachedHead to false
+HEAD is now at 3f2686c Merge pull request #1 from edgdark80-lgtm/fase3-mlops
+3f2686c27508f651c2f627d8150297ed770ce0d0
+TAG=$(grep -E '^\s*tag:' deploy/environments/production.yaml | awk '{print $2}' | tr -d '"')
+echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+mkdir -p reports
+printf '{"environment":"production","image":"%s:%s","commit":"%s","run":"%s","actor":"%s","at":"%s"}\n' \
+  "$IMAGE" "v3.0.0" "3f2686c27508f651c2f627d8150297ed770ce0d0" "46168782443" "edgdark80-lgtm" "$(date -u +%FT%TZ)" \
+  | tee reports/deployment_record.json
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+{"environment":"production","image":"ghcr.io/edgdark80-lgtm/visionq:v3.0.0","commit":"3f2686c27508f651c2f627d8150297ed770ce0d0","run":"46168782443","actor":"edgdark80-lgtm","at":"2026-11-28T17:09:27Z"}
+with:
+  name: registro-despliegue-produccion
+  path: reports/deployment_record.json
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  IMAGE: ghcr.io/edgdark80-lgtm/visionq
+(node:2475) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+With the provided path, there will be 1 file uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:2475) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 311
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 7183faa20fa70441689d457d0b9c1eda008d4630552b6a7d386c08bb66d837f7
+Finalizing artifact upload
+Artifact registro-despliegue-produccion.zip successfully finalized. Artifact ID 15272732464
+Artifact registro-despliegue-produccion has been successfully uploaded! Final size is 311 bytes. Artifact ID is 15272732464
+Artifact download URL: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46168782443/artifacts/15272732464
+Post job cleanup.
+git version 2.56.1
+Cleaning up orphan processes

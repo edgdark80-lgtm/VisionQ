@@ -50,13 +50,13 @@ En el modelo de fallas la compuerta encontró algo que la Fase II no vio: el Ran
 
 > *Entrevistador:* Explícame tu pipeline. ¿Cómo sé que realmente se ejecuta?
 
-El pipeline sigue el flujo GitOps: todo cambio entra por Pull Request. La CI corre lint, valida los datos con huellas sha256, ejecuta 68 pruebas, verifica que lo declarado en Git coincida con los artefactos, pasa la compuerta, construye la imagen, hace la prueba de humo y opera el contenedor con tráfico simulado. Los modelos se versionan en MLflow con alias campeón y campeón anterior. Y algo que quiero mostrar: la primera ejecución en GitHub falló. Con solo 30 imágenes, el monitoreo declaró una deriva que no existía. Agregué un tamaño mínimo de muestra y la siguiente ejecución pasó completa.
+El pipeline sigue el flujo GitOps: todo cambio entra por Pull Request. La CI corre lint, valida los datos con huellas sha256, ejecuta 68 pruebas, verifica que lo declarado en Git coincida con los artefactos, pasa la compuerta, construye la imagen, hace la prueba de humo y opera el contenedor con tráfico simulado. Los modelos se versionan en MLflow con alias campeón y campeón anterior. Y algo que quiero mostrar: la primera ejecución en GitHub falló. Con solo 30 imágenes, el monitoreo declaró una deriva que no existía. Agregué un tamaño mínimo de muestra y la siguiente ejecución pasó completa. Al fusionar, el entrenamiento continuo reentrenó los modelos en GitHub y obtuvo exactamente las mismas métricas, y el CD publicó la imagen v3.0.0 en el registro de contenedores y la desplegó en staging.
 
 **[6:00–7:00] Diapositiva 8 · Monitoreo**
 
 > *Entrevistador:* Ya está en operación. ¿Cómo sabes que sigue funcionando bien?
 
-Para operar, simulé una lámpara degradada. El modelo no lo notó: la distribución de clases predichas casi no cambió. Pero el monitoreo de entradas sí: intensidad, contraste y ruido en estado crítico, 11 % de piezas a revisión y la concordancia con el revisor en auditoría ciega bajó a 89 %. Con sensores descalibrados pasó lo mismo: la tasa de fallas predichas apenas se movió, pero 59 % de las lecturas quedaron fuera del rango de entrenamiento. Por eso vigilo tres capas: entradas, modelo y personas. Una alerta crítica abre un issue con dueño y runbook.
+Para operar, simulé una lámpara degradada. El modelo no lo notó: la distribución de clases predichas casi no cambió. Pero el monitoreo de entradas sí: intensidad, contraste y ruido en estado crítico, 11 % de piezas a revisión y la concordancia con el revisor en auditoría ciega bajó a 89 %. Con sensores descalibrados pasó lo mismo: la tasa de fallas predichas apenas se movió, pero 59 % de las lecturas quedaron fuera del rango de entrenamiento. Por eso vigilo tres capas: entradas, modelo y personas. Una alerta crítica abre un issue con dueño y runbook; de hecho, el monitoreo programado en GitHub abrió el issue número 2 con esta misma deriva.
 
 **[7:00–7:30] Diapositiva 9 · Auditoría**
 
@@ -84,7 +84,7 @@ Toda decisión tuvo un costo y lo dejo explícito. Usar SVM en vez de CNN me dio
 
 > *Entrevistador:* ¿Qué aprendiste? ¿Qué salió mal?
 
-Lo que más me enseñó fue lo que falló: la validación de datos rechazó el dataset por supuestos míos equivocados; la normalización de contraste empeoró el ruido; el Random Forest no era coherente físicamente; mi métrica de concordancia contaba piezas que la IA no decidió; y la primera CI dio falsas alarmas. Cada error está en la bitácora con su corrección. Para mí esa es la diferencia entre un modelo que funciona y un sistema que se puede operar.
+Lo que más me enseñó fue lo que falló: la validación de datos rechazó el dataset por supuestos míos equivocados; la normalización de contraste empeoró el ruido; el Random Forest no era coherente físicamente; mi métrica de concordancia contaba piezas que la IA no decidió; la primera CI dio falsas alarmas; y el CD intentó desplegar una versión que todavía no estaba publicada. Cada error está en la bitácora con su corrección. Para mí esa es la diferencia entre un modelo que funciona y un sistema que se puede operar.
 
 **[10:00–11:00] Diapositiva 13 · Cierre**
 

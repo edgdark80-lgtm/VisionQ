@@ -1,0 +1,268 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {44694530-9916-44c3-940a-e1895fbc56ac}
+Region: westus3
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Issues: write
+Metadata: read
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: monitor
+with:
+  repository: edgdark80-lgtm/VisionQ
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  allow-unsafe-pr-checkout: false
+env:
+  SCENARIO: iluminacion
+Syncing repository: edgdark80-lgtm/VisionQ
+Working directory is '/home/runner/work/VisionQ/VisionQ'
+git version 2.56.1
+Deleting the contents of '/home/runner/work/VisionQ/VisionQ'
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/VisionQ/VisionQ/.git/
+From https://github.com/edgdark80-lgtm/VisionQ
+ * [new ref]         3f2686c27508f651c2f627d8150297ed770ce0d0 -> origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+3f2686c27508f651c2f627d8150297ed770ce0d0
+with:
+  python-version: 3.11
+  cache: pip
+  cache-dependency-path: requirements*.txt
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  SCENARIO: iluminacion
+Successfully set up CPython (3.11.18)
+/home/runner/.cache/pip
+Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-371688821b1c53aabed693d0a7f15b7e7747ed823f52266a99b28afcbe2a4994
+Received 83886080 of 242441679 (34.6%), 80.1 MBs/sec
+Received 242441679 of 242441679 (100.0%), 131.7 MBs/sec
+Cache Size: ~231 MB (242441679 B)
+Cache restored successfully
+Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-371688821b1c53aabed693d0a7f15b7e7747ed823f52266a99b28afcbe2a4994
+pip install -r requirements-mlops.txt
+shell: /usr/bin/bash -e {0}
+env:
+  SCENARIO: iluminacion
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+bash training/download_data.sh
+shell: /usr/bin/bash -e {0}
+env:
+  SCENARIO: iluminacion
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Cloning into '/tmp/tmp.FTxzHS6dL8/neu'...
+Filtering content:  25% (1/4)
+Filtering content:  50% (2/4)
+Filtering content:  50% (2/4), 531.53 MiB | 460.35 MiB/s
+Filtering content:  75% (3/4), 531.53 MiB | 460.35 MiB/s
+Filtering content: 100% (4/4), 811.45 MiB | 190.98 MiB/s
+Filtering content: 100% (4/4), 1.28 GiB | 37.68 MiB/s   
+Filtering content: 100% (4/4), 1.28 GiB | 21.75 MiB/s, done.
+Listo: 1770 imágenes de entrenamiento, 30 de validación externa
+docker build -q -t visionq:monitor .
+mkdir -p reports/runtime && chmod 777 reports/runtime
+docker run -d --name visionq -p 8000:8000 --read-only --tmpfs /tmp \
+  -e VISIONQ_AUDIT_LOG_PATH=/audit/audit.jsonl -v "$PWD/reports/runtime:/audit" visionq:monitor
+for i in $(seq 1 30); do curl -sf localhost:8000/api/v1/health && break; sleep 1; done
+shell: /usr/bin/bash -e {0}
+env:
+  SCENARIO: iluminacion
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+sha256:4a1d25cae51cef4b78f437d1e0f4b9eb092b11b6bcad9697f969b380ad03cce6
+29202c67085478eb94f0f1cce39d04912d66908bd76d4647494e4ff794638264
+{"status":"ok","version":"3.0.0","environment":"container","uptime_s":0.8,"models":{"vision":true,"failure":true}}
+python -m mlops.simulate_traffic --scenario "$SCENARIO" --n 200 | tee reports/runtime/sim.json
+shell: /usr/bin/bash -e {0}
+env:
+  SCENARIO: iluminacion
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+{
+  "scenario": "iluminacion",
+  "base_url": "http://localhost:8000",
+  "api_version": "3.0.0",
+  "model_versions": {
+    "vision": "3.0-aug2",
+    "failure": "2.0-hgb-mono"
+  },
+  "seconds": 5.0,
+  "client_stats": {
+    "sent": 200,
+    "http_errors": 0,
+    "decisions": {
+      "REVISION_MANUAL": 22,
+      "RECHAZO": 93,
+      "RETRABAJO": 85
+    },
+    "feedback": 52,
+    "correct_auto": 156,
+    "auto": 178,
+    "accuracy_on_auto": 0.8764
+  },
+  "server_summary": {
+    "window_events": 200,
+    "inspections": 200,
+    "failure_predictions": 0,
+    "vision": {
+      "model_versions": {
+        "3.0-aug2": 200
+      },
+      "decisions": {
+        "REVISION_MANUAL": 22,
+        "RECHAZO": 93,
+        "RETRABAJO": 85
+      },
+      "predicted_classes": {
+        "scratches": 39,
+        "inclusion": 36,
+        "patches": 21,
+        "pitted_surface": 42,
+        "rolled-in_scale": 39,
+        "crazing": 23
+      },
+      "manual_review_rate": 0.11,
+      "ood_rate": 0.055,
+      "mean_confidence": 0.8255,
+      "mean_intensity": 162.79,
+      "latency_ms_p50": 18.52,
+      "latency_ms_p95": 19.95
+    },
+    "feedback": {
+      "n": 52,
+      "human_ai_agreement": 0.8,
+      "n_blind_audit": 30,
+      "manual_review_class_hint_accuracy": 0.4091
+    }
+  }
+}
+case "$SCENARIO" in nominal) P=nom-;; iluminacion) P=drl-;; sensores) P=sen-;; sensores_drift) P=sdr-;; esac
+set +e
+python -m mlops.monitor --audit reports/runtime/audit.jsonl --prefix "$P" --name "$SCENARIO"
+echo "code=$?" >> "$GITHUB_OUTPUT"
+cat "reports/monitoring/$SCENARIO/monitoring_report.md" >> "$GITHUB_STEP_SUMMARY"
+shell: /usr/bin/bash -e {0}
+env:
+  SCENARIO: iluminacion
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[CRITICAL ] psi_mean_intensity           valor=0.5778  (aviso 0.1 / crítico 0.25)  -> MLOps
+[CRITICAL ] psi_dynamic_range            valor=1.8328  (aviso 0.1 / crítico 0.25)  -> MLOps
+[CRITICAL ] psi_noise_sigma              valor=1.6844  (aviso 0.1 / crítico 0.25)  -> MLOps
+[CRITICAL ] psi_confidence               valor=0.3012  (aviso 0.1 / crítico 0.25)  -> Líder IA
+[OK       ] psi_predicted_class          valor=0.0628  (aviso 0.1 / crítico 0.25)  -> Calidad
+[CRITICAL ] manual_review_rate           valor=0.11  (aviso 0.05 / crítico 0.1)  -> Calidad
+[CRITICAL ] ood_rate                     valor=0.055  (aviso 0.02 / crítico 0.05)  -> MLOps
+[OK       ] latency_p95_ms               valor=19.95  (aviso 200 / crítico 300)  -> TI/OT
+[CRITICAL ] human_ai_agreement           valor=0.8  (aviso 0.95 / crítico 0.9)  -> Calidad
+ESTADO GLOBAL [iluminacion]: CRITICAL  (252 eventos)  -> reports/monitoring/iluminacion
+gh label create monitoreo --color B3261E --description "Alertas del monitoreo de VisionQ" --force
+gh issue create --title "[ALERTA CRÍTICA] Deriva en escenario $SCENARIO — run 1" \
+  --label monitoreo --body-file "reports/monitoring/$SCENARIO/monitoring_report.md"
+shell: /usr/bin/bash -e {0}
+env:
+  SCENARIO: iluminacion
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+  GH_TOKEN: ***
+https://github.com/edgdark80-lgtm/VisionQ/issues/2
+with:
+  name: monitoreo-iluminacion
+  path: reports/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  SCENARIO: iluminacion
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+With the provided path, there will be 5 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+Uploaded bytes 70600
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 8d9f70847e00e144d951c2593d473bca26cba47c0b39836880caa628cf16de9e
+Finalizing artifact upload
+Artifact monitoreo-iluminacion.zip successfully finalized. Artifact ID 15272709109
+Artifact monitoreo-iluminacion has been successfully uploaded! Final size is 70600 bytes. Artifact ID is 15272709109
+Artifact download URL: https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46169625176/artifacts/15272709109
+Post job cleanup.
+Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-371688821b1c53aabed693d0a7f15b7e7747ed823f52266a99b28afcbe2a4994, not saving cache.
+Post job cleanup.
+git version 2.56.1
+Cleaning up orphan processes
