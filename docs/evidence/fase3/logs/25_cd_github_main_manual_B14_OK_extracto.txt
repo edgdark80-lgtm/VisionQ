@@ -1,0 +1,26 @@
+CD en main lanzado manualmente (workflow_dispatch) tras fusionar el PR #3 — run 46172979060, commit 3cc1156 (2026-11-28 17:54 UTC)
+https://github.com/edgdark80-lgtm/VisionQ/actions/runs/46172979060
+Objetivo: comprobar la corrección B-14 (verificar que la imagen declarada en deploy/environments esté publicada antes de desplegar).
+
+Etiqueta deseada en staging: v3.0.0
+Login Succeeded!
+Digest: sha256:143335d4b4c736207f3b8532aa012484e49d66d9858382c85d128550737a3962
+{"status":"ok","version":"3.0.0","environment":"staging","uptime_s":0.9,"models":{"vision":true,"failure":true}}
+== VisionQ smoke test contra http://localhost:8000 (2026-11-28T17:55:04Z)
+  [OK]    GET  /api/v1/health -> HTTP 200
+  [OK]    GET  /api/v1/models -> HTTP 200
+  [OK]    GET  /ui/ (frontend) -> HTTP 200
+  [OK]    GET  /openapi.json -> HTTP 200
+  [OK]    POST /api/v1/inspect (scratches) -> HTTP 200
+  [OK]    POST /api/v1/inspect/batch (3 img) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (normal) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (riesgo) -> HTTP 200
+  [OK]    POST /api/v1/failure/predict (inválido -> 422) -> HTTP 422
+  [OK]    POST /api/v1/inspect (texto -> 415) -> HTTP 415
+  [OK]    GET  /api/v1/metrics -> HTTP 200
+== Resultado: 11 OK, 0 fallas
+Artifact despliegue-staging has been successfully uploaded! Final size is 10646 bytes. Artifact ID is 15274771654
+
+La verificación 'docker manifest inspect ghcr.io/edgdark80-lgtm/visionq:v3.0.0' pasó sin error (la imagen existe),
+el digest descargado coincide con el publicado por el CD del tag v3.0.0 (sha256:143335d4…) y staging respondió smoke 11/11.
+Comparar con el run 46168316268 (logs/21_*), que falló con 'not found' antes de la corrección.
