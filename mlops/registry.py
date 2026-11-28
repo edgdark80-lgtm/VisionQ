@@ -121,13 +121,16 @@ def cmd_promote(args) -> None:
     c = _client()
     mv = c.get_model_version_by_alias(NAMES[kind], "candidate")
     if prev:
-        c.set_registered_model_alias(NAMES[kind], "previous-champion", prev["registry_version"])
+        try:  # en CI el store de MLflow es efímero y puede no contener la versión anterior
+            c.set_registered_model_alias(NAMES[kind], "previous-champion", prev["registry_version"])
+        except Exception as exc:
+            print(f"Aviso: no se pudo asignar previous-champion en MLflow ({exc.__class__.__name__}); queda en registry.json")
     c.set_registered_model_alias(NAMES[kind], "champion", mv.version)
     c.delete_registered_model_alias(NAMES[kind], "candidate")
     c.set_model_version_tag(NAMES[kind], mv.version, "gate", "passed")
     entry = {"registry_version": mv.version, "model_version": metrics.get("model_version"),
              "mlflow_run_id": mv.run_id, "sha256": sha256_file(models / FILES[kind][0]),
-             "metrics": {k: metrics[k] for k in metrics if k.startswith("test_") or k == "cv_f1_macro"},
+             "metrics": {k: metrics[k] for k in metrics if (k.startswith("test_") and k != "test_files") or k == "cv_f1_macro"},
              "gate_report": str(Path(args.gate_report).relative_to(ROOT)) if Path(args.gate_report).is_absolute() else args.gate_report,
              "promoted_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "approved_by": args.approved_by, **git_info()}
     reg[kind]["previous_champion"] = prev
@@ -136,6 +139,23 @@ def cmd_promote(args) -> None:
     save_registry(reg)
     print(f"PROMOVIDO {NAMES[kind]} v{mv.version} ({entry['model_version']}) -> champion; "
           f"previous-champion = {prev['model_version'] if prev else '—'}")
+
+
+def cmd_reject(args) -> None:
+    """Deja constancia de un candidato rechazado por la compuerta (auditoría de decisiones)."""
+    gate = json.loads(Path(args.gate_report).read_text())
+    reg = load_registry()
+    reg[args.kind]["history"].append({
+        "event": "rejected", "model_version": gate["candidate"]["model_version"], "sha256_short": gate["candidate"]["sha256"],
+        "registry_version": args.registry_version, "failed_checks": gate.get("failed_checks", []),
+        "gate_report": args.gate_report, "reason": args.reason, "at": time.strftime("%Y-%m-%dT%H:%M:%S"), **git_info()})
+    save_registry(reg)
+    try:
+        c = _client()
+        c.set_model_version_tag(NAMES[args.kind], args.registry_version, "gate", "rejected")
+    except Exception as exc:
+        print(f"Aviso MLflow: {exc.__class__.__name__}")
+    print(f"RECHAZO registrado: {args.kind} {gate['candidate']['model_version']} -> {gate.get('failed_checks')}")
 
 
 def cmd_rollback(args) -> None:
@@ -184,12 +204,18 @@ def main() -> None:
     p.add_argument("--candidate-dir", required=True)
     p.add_argument("--gate-report", required=True)
     p.add_argument("--approved-by", default="pipeline")
+    p = sub.add_parser("reject")
+    p.add_argument("--kind", choices=["vision", "failure"], required=True)
+    p.add_argument("--gate-report", required=True)
+    p.add_argument("--registry-version", required=True)
+    p.add_argument("--reason", default="")
     p = sub.add_parser("rollback")
     p.add_argument("--kind", choices=["vision", "failure"], required=True)
     p.add_argument("--reason", default="")
     sub.add_parser("show")
     args = ap.parse_args()
-    {"import": cmd_import, "promote": cmd_promote, "rollback": cmd_rollback, "show": cmd_show}[args.cmd](args)
+    {"import": cmd_import, "promote": cmd_promote, "reject": cmd_reject, "rollback": cmd_rollback,
+     "show": cmd_show}[args.cmd](args)
 
 
 if __name__ == "__main__":
