@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "vision": {
+    "champion": {
+      "registry_version": "1",
+      "model_version": "2.0-aug",
+      "mlflow_run_id": "7c8166488d574ac3a066dc5f4c04e8aa",
+      "sha256": "bdf9680baae9cdee5ef21c519620e6fa25f94805ac8047c677bd5de4286f5360",
+      "metrics": {
+        "test_accuracy": 0.9774,
+        "test_f1_macro": 0.9773,
+        "cv_f1_macro": 0.9166
+      },
+      "registered_at": "2026-11-27T22:27:37",
+      "source": "import",
+      "note": "Registro retroactivo del modelo desplegado en la Fase II (v2.0.0)",
+      "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+      "git_branch": "fase3-mlops",
+      "git_dirty": true
+    },
+    "history": [
+      {
+        "registry_version": "1",
+        "model_version": "2.0-aug",
+        "mlflow_run_id": "7c8166488d574ac3a066dc5f4c04e8aa",
+        "sha256": "bdf9680baae9cdee5ef21c519620e6fa25f94805ac8047c677bd5de4286f5360",
+        "metrics": {
+          "test_accuracy": 0.9774,
+          "test_f1_macro": 0.9773,
+          "cv_f1_macro": 0.9166
+        },
+        "registered_at": "2026-11-27T22:27:37",
+        "source": "import",
+        "note": "Registro retroactivo del modelo desplegado en la Fase II (v2.0.0)",
+        "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true,
+        "event": "import"
+      }
+    ]
+  },
+  "failure": {
+    "champion": {
+      "registry_version": "1",
+      "model_version": "1.0-rf",
+      "mlflow_run_id": "289c97b7fd79436bb0f09b8b83d75000",
+      "sha256": "02fa218b1b2ac13044d41f2d2d6d43ea157c46c17b9c33bbcaf0a09478e08991",
+      "metrics": {
+        "test_roc_auc": 0.9839,
+        "test_pr_auc": 0.8748,
+        "test_f1": 0.8571,
+        "test_precision": 0.8769,
+        "test_recall": 0.8382
+      },
+      "registered_at": "2026-11-27T22:27:40",
+      "source": "import",
+      "note": "Random Forest de la Actividad 5 / Fase II",
+      "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+      "git_branch": "fase3-mlops",
+      "git_dirty": true
+    },
+    "history": [
+      {
+        "registry_version": "1",
+        "model_version": "1.0-rf",
+        "mlflow_run_id": "289c97b7fd79436bb0f09b8b83d75000",
+        "sha256": "02fa218b1b2ac13044d41f2d2d6d43ea157c46c17b9c33bbcaf0a09478e08991",
+        "metrics": {
+          "test_roc_auc": 0.9839,
+          "test_pr_auc": 0.8748,
+          "test_f1": 0.8571,
+          "test_precision": 0.8769,
+          "test_recall": 0.8382
+        },
+        "registered_at": "2026-11-27T22:27:40",
+        "source": "import",
+        "note": "Random Forest de la Actividad 5 / Fase II",
+        "git_commit": "c5b101305ad8d3adc7fb059a443d738a4e27fe28",
+        "git_branch": "fase3-mlops",
+        "git_dirty": true,
+        "event": "import"
+      }
+    ]
+  }
+}
