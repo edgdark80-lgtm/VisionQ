@@ -19,7 +19,8 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.inspection import permutation_importance
 from sklearn.metrics import (
     average_precision_score,
     confusion_matrix,
@@ -35,7 +36,7 @@ sys.path.insert(0, str(ROOT))
 from app.failure_features import FEATURES, RAW_COLUMNS, build_features  # noqa: E402
 
 SEED = 42
-MODEL_VERSION = "1.1-rf"
+MODEL_VERSION = "2.0-hgb-mono"
 SENSORS = ["air_temperature_k", "process_temperature_k", "rotational_speed_rpm", "torque_nm", "tool_wear_min"]
 
 
@@ -44,6 +45,8 @@ def main() -> None:
     ap.add_argument("--csv", default=str(ROOT / "data/ai4i2020.csv"))
     ap.add_argument("--out", default=str(ROOT / "models"))
     ap.add_argument("--model-version", default=MODEL_VERSION)
+    ap.add_argument("--algo", choices=["rf", "hgb-mono"], default="hgb-mono",
+                    help="rf = Random Forest de la Fase II; hgb-mono = gradient boosting con restricción monótona en desgaste")
     ap.add_argument("--mlflow", action="store_true")
     ap.add_argument("--register", action="store_true")
     ap.add_argument("--run-name", default=None)
@@ -59,8 +62,21 @@ def main() -> None:
     types_te = df.loc[X_te.index, "type"].values
     X_tr, X_va, y_tr, y_va = train_test_split(X_tmp, y_tmp, test_size=0.25, stratify=y_tmp, random_state=SEED)
 
-    rf = RandomForestClassifier(n_estimators=300, max_depth=None, min_samples_leaf=2,
-                                class_weight="balanced_subsample", n_jobs=-1, random_state=SEED)
+    def make_model():
+        if args.algo == "rf":
+            return RandomForestClassifier(n_estimators=300, max_depth=None, min_samples_leaf=2,
+                                          class_weight="balanced_subsample", n_jobs=-1, random_state=SEED)
+        # Fase III: la compuerta detectó que el RF no es monótono en el desgaste de herramienta
+        # (la probabilidad podía BAJAR al aumentar el desgaste). Se impone monotonía física (+1)
+        # en tool_wear_min y strain_min_nm (= par x desgaste).
+        cst = [0] * len(FEATURES)
+        cst[FEATURES.index("tool_wear_min")] = 1
+        cst[FEATURES.index("strain_min_nm")] = 1
+        return HistGradientBoostingClassifier(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=20,
+                                              l2_regularization=1.0, class_weight="balanced", monotonic_cst=cst,
+                                              random_state=SEED)
+
+    rf = make_model()
     rf.fit(X_tr, y_tr)
 
     p_va = rf.predict_proba(X_va)[:, 1]
@@ -69,6 +85,7 @@ def main() -> None:
     thr = float(grid[int(np.argmax(f1s))])
 
     # Reentrena con train+val y evalúa una única vez en prueba
+    rf = make_model()
     rf.fit(pd.concat([X_tr, X_va]), np.concatenate([y_tr, y_va]))
     p_te = rf.predict_proba(X_te)[:, 1]
     y_hat = (p_te >= thr).astype(int)
@@ -78,7 +95,8 @@ def main() -> None:
         "dataset": "AI4I 2020 Predictive Maintenance (Matzka, 2020) - 10 000 registros",
         "positive_rate": round(float(y.mean()), 4),
         "n_train_val": int(len(y_tmp)), "n_test": int(len(y_te)),
-        "model": "RandomForestClassifier(n_estimators=300, class_weight=balanced_subsample)",
+        "model": ("RandomForestClassifier(n_estimators=300, class_weight=balanced_subsample)" if args.algo == "rf" else
+                  "HistGradientBoostingClassifier(max_iter=400, lr=0.05, class_weight=balanced, monotonic_cst: wear+, strain+)"),
         "decision_threshold": thr, "threshold_selected_on": "validación (máx. F1)",
         "test_roc_auc": round(float(roc_auc_score(y_te, p_te)), 4),
         "test_pr_auc": round(float(average_precision_score(y_te, p_te)), 4),
@@ -87,8 +105,10 @@ def main() -> None:
         "test_f1": round(float(f1_score(y_te, y_hat)), 4),
         "confusion_matrix": {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)},
         "feature_importance": dict(sorted(
-            {f: round(float(i), 4) for f, i in zip(FEATURES, rf.feature_importances_)}.items(),
+            {f: round(float(i), 4) for f, i in zip(FEATURES, permutation_importance(
+                rf, X_te, y_te, scoring="average_precision", n_repeats=5, random_state=SEED).importances_mean)}.items(),
             key=lambda kv: -kv[1])),
+        "feature_importance_method": "permutación sobre prueba (average precision)",
         "training_ranges": {c: [float(df[c].min()), float(df[c].max())] for c in SENSORS},
         "model_version": args.model_version,
     }
@@ -126,8 +146,9 @@ def main() -> None:
     write_json(out / "failure_metrics.json", metrics)
     write_json(out / "failure_reference_profile.json", reference)
     if mlf is not None:
-        mlf.log_params({"model_version": args.model_version, "n_estimators": 300, "min_samples_leaf": 2,
-                        "class_weight": "balanced_subsample", "threshold": thr, "seed": SEED})
+        mlf.log_params({"model_version": args.model_version, "algo": args.algo, "threshold": thr, "seed": SEED,
+                        **{k: v for k, v in rf.get_params().items() if k in ("n_estimators", "max_iter", "learning_rate",
+                                                                             "min_samples_leaf", "class_weight", "monotonic_cst")}})
         mlf.log_metrics({k: metrics[k] for k in ("test_roc_auc", "test_pr_auc", "test_precision", "test_recall", "test_f1")})
         mlf.log_metrics({f"recall_type_{t}": v for t, v in metrics["recall_by_type"].items()})
         mlf.set_tags({**{k: str(v) for k, v in lineage.items()}, "sha256": metrics["sha256"][:12], "stage": "train"})

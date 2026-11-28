@@ -4,7 +4,7 @@ Uso:
     bash training/download_data.sh          # descarga NEU-DET (~260 MB)
     python training/train_vision.py --data-dir data/neu_det/IMAGES
     # Fase III: seguimiento en MLflow y registro en el Model Registry
-    python training/train_vision.py --mlflow --register --model-version 3.0-cn --out models/candidates/vision_v3
+    python training/train_vision.py --mlflow --register --model-version 3.0-aug2 --out models/candidates/vision_v3
 
 Incluye aumento de datos (ruido, desenfoque, rotación, brillo/contraste,
 compresión JPEG y reescalado) para robustez ante variaciones de captura en
@@ -41,7 +41,7 @@ from app.features import FEATURE_VERSION, extract_features, image_quality, load_
 
 CLASSES = ["crazing", "inclusion", "patches", "pitted_surface", "rolled-in_scale", "scratches"]
 SEED = 42
-MODEL_VERSION = "3.0-cn"
+MODEL_VERSION = "3.0-aug2"
 CONTRAST_MIN = 0.5  # se sobreescribe con --contrast-min
 
 
@@ -97,7 +97,7 @@ def main() -> None:
     # por lo que `--n-aug 0` fallaba con "unrecognized arguments" (ver docs/BITACORA.md, B-03).
     ap.add_argument("--n-aug", type=int, default=4, help="copias aumentadas por imagen (0 = sin aumento)")
     ap.add_argument("--feature-version", default=FEATURE_VERSION, help="1.0.0 (v2) o 1.1.0 (v3)")
-    ap.add_argument("--contrast-min", type=float, default=0.35, help="factor mínimo del aumento de contraste")
+    ap.add_argument("--contrast-min", type=float, default=0.3, help="factor mínimo del aumento de contraste (v2: 0.5)")
     ap.add_argument("--ood-trees", type=int, default=100, help="árboles del IsolationForest (v2 usaba 200)")
     ap.add_argument("--no-grid", action="store_true", help="omite la búsqueda de hiperparámetros (C=3, gamma=scale)")
     ap.add_argument("--model-version", default=MODEL_VERSION)

@@ -152,3 +152,29 @@ def test_gate_config_thresholds_are_sane():
     assert cfg["vision"]["max_latency_p95_ms"] <= 300
     assert 0 < cfg["vision"]["min_robust_accuracy"] <= 1
     assert cfg["failure"]["min_recall"] >= 0.75
+
+
+def test_rollback_artifact_still_servable():
+    """El campeón anterior (features 1.0.0) sigue cargando con el código actual: rollback sin redeploy de código."""
+    from app.services.vision import VisionService
+    arch = ROOT / "models/archive/vision_2.0-aug/vision_model.joblib"
+    if not arch.exists():
+        pytest.skip("sin archivo de rollback")
+    svc = VisionService(arch, confidence_threshold=0.6)
+    assert svc.feature_version == "1.0.0"
+    r = svc.predict_bytes(sample_files()[0].read_bytes(), "x.jpg")
+    assert r["model_version"] == "2.0-aug"
+
+
+def test_failure_model_monotonic_in_tool_wear():
+    """Hallazgo de Fase III: el RF no era monótono; el campeón 2.0 debe serlo en 100 lecturas reales."""
+    import pandas as pd
+
+    from app.failure_features import RAW_COLUMNS
+    from app.services.failure import FailureService
+    svc = FailureService(ROOT / "models/failure_model.joblib")
+    df = pd.read_csv(ROOT / "data/ai4i2020.csv", encoding="utf-8-sig").rename(columns=RAW_COLUMNS).sample(100, random_state=3)
+    cols = ["type", "air_temperature_k", "process_temperature_k", "rotational_speed_rpm", "torque_nm"]
+    for row in df[cols].to_dict(orient="records"):
+        p = [r["failure_probability"] for r in svc.predict([{**row, "tool_wear_min": w} for w in range(0, 241, 10)])]
+        assert all(b >= a - 1e-6 for a, b in zip(p, p[1:])), row

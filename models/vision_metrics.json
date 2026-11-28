@@ -1,7 +1,9 @@
 {
   "dataset": "NEU-DET (Song & Yan, 2013) - 6 clases, 200x200",
-  "model_version": "2.0-aug",
+  "model_version": "3.0-aug2",
   "n_augmented_per_image": 4,
+  "contrast_min": 0.3,
+  "ood_trees": 100,
   "n_images": 1770,
   "n_train_original": 1416,
   "n_train_with_aug": 7080,
@@ -12,10 +14,10 @@
     "clf__estimator__C": 3,
     "clf__estimator__gamma": "scale"
   },
-  "cv_f1_macro": 0.9166,
-  "test_accuracy": 0.9774,
-  "test_f1_macro": 0.9773,
-  "mean_confidence_test": 0.8733,
+  "cv_f1_macro": 0.9036,
+  "test_accuracy": 0.9718,
+  "test_f1_macro": 0.9717,
+  "mean_confidence_test": 0.8561,
   "per_class": {
     "crazing": {
       "precision": 1.0,
@@ -24,9 +26,9 @@
       "support": 59.0
     },
     "inclusion": {
-      "precision": 0.9483,
-      "recall": 0.9322,
-      "f1-score": 0.9402,
+      "precision": 0.931,
+      "recall": 0.9153,
+      "f1-score": 0.9231,
       "support": 59.0
     },
     "patches": {
@@ -36,9 +38,9 @@
       "support": 59.0
     },
     "pitted_surface": {
-      "precision": 0.9667,
-      "recall": 0.9831,
-      "f1-score": 0.9748,
+      "precision": 0.9661,
+      "recall": 0.9661,
+      "f1-score": 0.9661,
       "support": 59.0
     },
     "rolled-in_scale": {
@@ -48,9 +50,9 @@
       "support": 59.0
     },
     "scratches": {
-      "precision": 0.9655,
+      "precision": 0.9492,
       "recall": 0.9492,
-      "f1-score": 0.9573,
+      "f1-score": 0.9492,
       "support": 59.0
     }
   },
@@ -74,11 +76,11 @@
       ],
       [
         0,
-        55,
+        54,
         0,
         2,
         0,
-        2
+        3
       ],
       [
         0,
@@ -90,9 +92,9 @@
       ],
       [
         0,
-        1,
+        2,
         0,
-        58,
+        57,
         0,
         0
       ],
@@ -114,8 +116,8 @@
       ]
     ]
   },
-  "ood_threshold": -0.5926364472532758,
-  "zmax_threshold": 11.786217771276526,
+  "ood_threshold": -0.5960685620084001,
+  "zmax_threshold": 11.756618640433972,
   "test_files": [
     "pitted_surface_16.jpg",
     "patches_104.jpg",
@@ -471,5 +473,13 @@
     "pitted_surface_300.jpg",
     "rolled-in_scale_294.jpg",
     "scratches_108.jpg"
-  ]
+  ],
+  "sha256": "d9d0cb6d7d75f33c0878878335237110572fd065e4ddb663c8cb96b131abcc7e",
+  "lineage": {
+    "git_commit": "85eacfaa72119c8bce9fbc9c3f47cbb5155a8c61",
+    "git_branch": "fase3-mlops",
+    "git_dirty": true,
+    "data_fingerprint": "d37be0eeed021935"
+  },
+  "train_seconds": 317.9
 }

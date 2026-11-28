@@ -12,3 +12,4 @@ mlruns/
 models/candidates/
 data/neu_det/
 reports/tmp/
+reports/

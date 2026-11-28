@@ -18,3 +18,5 @@ docs/
 !README.md
 *.ipynb
 .DS_Store
+models/archive
+models/candidates

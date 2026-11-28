@@ -15,9 +15,11 @@ robustos para superficies metálicas:
 
 Versionado de features (Fase III):
   * 1.0.0 — versión de la Fase II (modelo v2.0).
-  * 1.1.0 — añade normalización de contraste por percentiles (p1–p99) antes de
-    extraer descriptores. Motivo: la evaluación de robustez mostró que el
-    modelo v2 caía a 78 % de exactitud con contraste −50 %.
+  * 1.1.0 — EXPERIMENTAL: normalización de contraste por percentiles (p1–p99)
+    antes de extraer descriptores. Corrigió contraste −50 % (78 % -> 95 %) pero
+    amplificó el ruido (σ=30: 84 % -> 69 %) y la compuerta de calidad la rechazó
+    (candidato 3.0-cn). Se conserva para trazabilidad y experimentos futuros.
+  * El campeón 3.0-aug2 usa 1.0.0 con un aumento de contraste más amplio.
 El servicio de inferencia selecciona la versión que indica el propio modelo,
 de modo que un modelo anterior sigue pudiendo servirse (rollback seguro).
 """
@@ -33,7 +35,7 @@ from skimage.filters import sobel
 from skimage.transform import resize
 
 IMG_SIZE = 200  # tamaño nativo de NEU-DET
-FEATURE_VERSION = "1.1.0"            # versión por defecto para modelos nuevos
+FEATURE_VERSION = "1.0.0"            # versión por defecto (la del campeón 3.0-aug2)
 SUPPORTED_FEATURE_VERSIONS = ("1.0.0", "1.1.0")
 NOISE_SIGMA_MAX = 40.0  # ~4x el p99.5 de NEU-DET (9.5); ruido gaussiano σ=30 da ≈31
 
